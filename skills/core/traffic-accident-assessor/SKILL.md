@@ -5,7 +5,7 @@ license: MIT
 compatibility: 通用（基于中国道路交通安全法体系）
 metadata:
   author: "PDD Team"
-  version: "1.0"
+  version: "3.5"
   triggers:
     - "/traffic" | "/accident" | "/事故评估"
     - "交通事故" | "车祸" | "责任判定"

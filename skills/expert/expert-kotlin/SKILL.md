@@ -5,7 +5,7 @@ license: MIT
 compatibility: Kotlin 1.9+ / 2.0+，JVM 与 Android 目标
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   stack: ["kotlin"]
   triggers:
     - "/kotlin" | "/协程"

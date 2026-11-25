@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要功能点代码和验收标准
 metadata:
   author: "neuqik@hotmail.com"
-  version: "4.1"
+  version: "3.5"
   parent: pdd-main
   triggers:
     - "验证功能" | "验收" | "/verify"

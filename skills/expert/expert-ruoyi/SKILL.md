@@ -5,7 +5,7 @@ license: MIT
 compatibility: 若依框架项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.0"
+  version: "3.5"
   triggers:
     - "/ruoyi" | "/若依"
     - "若依框架" | "RuoYi" | "权限配置" | "菜单路由"

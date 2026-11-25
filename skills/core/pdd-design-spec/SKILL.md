@@ -4,7 +4,7 @@ description: 生成界面设计规范（DESIGN.md）。在 PRD 与 specs 生成�
 license: MIT
 compatibility: 需要 PRD（第4章界面原型）+ specs/spec.md（第4章前端页面设计、第6章前端实现约定）；两者缺一可降级生成，但需标注缺失来源
 metadata:
-  version: "1.0"
+  version: "3.5"
   parent: pdd-main
   triggers:
     - "生成界面规范" | "设计规范" | "UI规范" | "/design"

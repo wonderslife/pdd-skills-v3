@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要业务分析报告和PRD文档
 metadata:
   author: "neuqik@hotmail.com"
-  version: "2.1"
+  version: "3.5"
   parent: pdd-main
   triggers:
     - "提取功能点" | "功能点矩阵" | "FP-"

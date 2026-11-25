@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 PRD 文档和代码库
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
 ---
 
 # 熵增审计 (expert-entropy-auditor)

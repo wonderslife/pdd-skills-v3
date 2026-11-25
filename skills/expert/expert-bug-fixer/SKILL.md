@@ -5,7 +5,7 @@ license: MIT
 compatibility: 已有代码的Bug修复和小范围功能微调
 metadata:
   author: "neuqik@hotmail.com"
-  version: "2.1.0"
+  version: "3.5"
   lastUpdated: "2026-05-06"
   triggers:
     - "/fix-bug" | "/修复Bug"

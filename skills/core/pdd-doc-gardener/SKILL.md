@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要文档目录 (docs/)
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   parent: pdd-entropy-reduction
 ---
 

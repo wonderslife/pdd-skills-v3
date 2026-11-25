@@ -1,9 +1,11 @@
-***
+---
 name: "official-doc-writer"
 description: "党政机关公文生成技能，符合GB/T 9704-2012，支持通知、报告、请示、函等10类公文，可导出Word。触发：公文生成、写报告、正式文件、通知、请示、official document、government doc。"
-author: "neuqik@hotmail.com"
+metadata:
+  author: "neuqik@hotmail.com"
+  version: "3.5"
 license: "MIT"
---------------
+---
 
 # 党政机关公文生成技能
 

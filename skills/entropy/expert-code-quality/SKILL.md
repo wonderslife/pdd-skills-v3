@@ -3,7 +3,7 @@ name: expert-code-quality
 description: "代码质量专家，整合Martin Fowler重构技术和GoF设计模式，系统提升代码质量。触发：代码审查、重构、设计模式、代码异味、SOLID原则、架构改进、code review、refactoring、design patterns。"
 license: "MIT"
 author: "neuqik@hotmail.com"
-version: "2.0"
+version: "3.5"
 ---
 
 # Code Quality Expert 代码质量专家

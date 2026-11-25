@@ -5,7 +5,7 @@ license: MIT
 compatibility: Spring Cloud / Spring Cloud Alibaba 微服务项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   triggers:
     - "/springcloud" | "/微服务"
     - "微服务" | "网关" | "服务注册" | "Nacos" | "Gateway"

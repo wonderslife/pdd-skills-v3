@@ -5,7 +5,7 @@ license: MIT
 compatibility: Activiti 7.x
 metadata:
   author: "neuqik@hotmail.com"
-  version: "2.0"
+  version: "3.5"
   triggers:
     - "/activiti" | "/bpmn" | "/workflow"
     - "工作流" | "流程设计" | "BPMN"

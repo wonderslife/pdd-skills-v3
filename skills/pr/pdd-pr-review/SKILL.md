@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 OpenSpec Change ID 或 PR 编号
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   parent: pdd-main
 ---
 

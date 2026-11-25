@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要功能点矩阵和业务分析报告
 metadata:
   author: "neuqik@hotmail.com"
-  version: "2.1"
+  version: "3.5"
   parent: pdd-main
   triggers:
     - "生成开发规格" | "生成spec" | "/spec"

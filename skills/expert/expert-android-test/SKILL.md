@@ -5,7 +5,7 @@ license: MIT
 compatibility: JUnit5 / Turbine / Robolectric 4.x / Compose UI Test
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   stack: ["android", "testing"]
   triggers:
     - "/android-test" | "/测试"

@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要PRD文档或业务需求描述
 metadata:
   author: "neuqik@hotmail.com"
-  version: "2.0"
+  version: "3.5"
   parent: pdd-main
   triggers:
     - "/analyze" | "/audit" | "/doc"

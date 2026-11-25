@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要已有的开发规格文档
 metadata:
   author: "neuqik@hotmail.com"
-  version: "1.0"
+  version: "3.5"
   parent: pdd-main
 ---
 
