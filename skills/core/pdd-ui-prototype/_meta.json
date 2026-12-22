@@ -1,0 +1,1 @@
+{"name": "pdd-ui-prototype", "version": "1.0.0", "category": "core", "description": "Web/iOS/Android 可交互原型预览生成技能，读取 PRD 与 ui/DESIGN.md，生成支持三端视口切换与状态切换的单文件 HTML 原型。当用户需要画 UI 原型、预览界面效果或做交互评审时调用。", "triggers": ["/ui-proto", "UI原型", "交互原型", "原型预览", "多端原型", "HTML原型", "线框预览"], "stack": ["web", "ios", "android"]}

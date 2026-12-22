@@ -29,7 +29,7 @@ pdd-main 依据用户输入自动路由两种模式：
 
 - **主入口层(pdd-main)**: 流程编排|状态管理|上下文传递|结果聚合 → 不直接实现代码
 - **PDD流程层**: pdd-ba→pdd-extract-features→pdd-generate-spec→pdd-implement-feature→pdd-code-reviewer→pdd-verify-feature
-- **专业支持层**: 架构师(system-architect/software-architect)|工程师(software-engineer)|专家(expert-ruoyi/expert-activiti/expert-mysql/expert-code-quality/**expert-bug-fixer**/expert-springcloud/expert-vue3)
+- **专业支持层**: 架构师(system-architect/software-architect)|工程师(software-engineer)|后端/Web专家(expert-ruoyi/expert-activiti/expert-mysql/expert-code-quality/**expert-bug-fixer**/expert-springcloud/expert-vue3)|Android专家(expert-kotlin/expert-android/expert-jetpack/expert-android-test)|iOS专家(expert-swift/expert-ios/expert-swiftui/expert-ios-test)
 - **工具支持层**: `pdd deps scan/impact/orphans`依赖链引擎|`pdd contract`契约发现(AST级)
 
 ## 完整流程（六阶段）
@@ -50,7 +50,13 @@ pdd-main 依据用户输入自动路由两种模式：
 - **标准PRD结构**: `docs/business-analysis/{business-domain}/`含 PRD-{module}.md | UseCase-{module}.md | BusinessFlow-{module}.md | StateDiagram-{module}.md | SequenceDiagram-{module}.md(可选) | FormDesign/(可选)
 
 ### Step 2-3 确认模块信息与技术栈
-提取模块编号和名称→分析项目技术栈确定技能调用策略: RuoYi框架→software-engineer+expert-ruoyi | 工作流→expert-activiti | 数据库密集型→expert-mysql | 架构设计→system-architect/software-architect
+提取模块编号和名称→调用 `lib/project-type/detector.js` 探测工程技术栈（或根据用户显式指定）确定技能调用策略，并将结果持久化到 `.pdd-state.json` 的 `platformStack` / `activeExperts` 字段：
+- RuoYi框架 → `software-engineer` + `expert-ruoyi` | 工作流 → `expert-activiti` | 数据库密集型 → `expert-mysql` | 架构设计 → `system-architect` / `software-architect`
+- `android-*` → `expert-kotlin` + `expert-android` + `expert-jetpack` + `expert-android-test`
+- `ios-*` / `swift-package` → `expert-swift` + `expert-ios` + `expert-swiftui` + `expert-ios-test`
+- `mixed`（多端/前后端混合）→ 按子目录（`javaBackendDir` / `androidDir` / `iosDir`）分别绑定 `activeExperts`，严禁跨端误调
+
+**确定性调用要求**: Step 9 执行每个功能点的实现/审查/验证前，必须先读取 `activeExperts` 并显式列出本次必调专家技能；命中移动端技术栈但未加载对应专家技能时触发 `EXEC-PDD-005` 警告并补调。
 
 ### Step 4-6 业务分析→功能提取→人工审核
 pdd-ba(5W1H/MECE/CRUD) → pdd-extract-features(feature-matrix.md) → **等待用户审核**功能点矩阵的完整性/复杂度/测试策略/AI角色分配
@@ -132,6 +138,7 @@ pdd-generate-spec(spec.md+checklist.md) → 架构咨询(按需) → **等待用
 - **EXEC-PDD-002**: 跳过功能点矩阵/规格人工审核 → 🔴 CRITICAL → 强制暂停并等待确认
 - **EXEC-PDD-003**: 调用子技能未传完整上下文 → 🟡 WARN → 记录警告补默认值，报告中标注
 - **EXEC-PDD-004**: 同一功能点重复标记完成 → 🟡 WARN → 检查状态文件是否损坏
+- **EXEC-PDD-005**: 命中 `android-*` / `ios-*` / `swift-package` 栈但未加载对应 `activeExperts` → 🟡 WARN → 立即补调对应平台专家技能并记录到报告
 
 ### Layer 3: 输出防护
 - **OUTPUT-PDD-001**: 开发报告缺功能点列表/验收状态 → 🔴 CRITICAL → 补充完整后输出

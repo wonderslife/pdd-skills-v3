@@ -1,0 +1,1 @@
+{"name": "expert-ui-review", "version": "1.0.0", "category": "expert", "description": "Web/iOS/Android UI 视觉与规范审查专家，自动检测硬编码色值、WCAG 对比度不足、无障碍标签缺失与边界态遗漏。当用户需要审查 UI 实现、检查设计规范一致性或做界面可用性体检时调用。", "triggers": ["/ui-review", "UI审查", "界面审查", "设计走查", "视觉审计", "对比度检查", "硬编码色值"], "stack": ["web", "ios", "android"]}

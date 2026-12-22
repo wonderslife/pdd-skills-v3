@@ -1,6 +1,6 @@
 # PDD-Skills v3.5.0
 
-> 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**53 个技能**、**14 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
+> 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**60 个技能**、**18 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **跨端 UI 设计闭环**（`pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review`）与 **Swift 原生 iOS 支持**；**Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
 >
 > **English**: End-to-end automation platform from PRD to code delivery — **7 Phases**, **53 Skills**, **14 Bug Patterns**, **30 PRD Rules**, **4-Level Quality Gates**; new **Token Optimization & Streaming Model Adaptation (v3.5.0)**: CAG context assembly, PSE unified streaming events, MSSA model adapters, budget streaming closure
 
@@ -116,8 +116,8 @@
 | 指标 / Metric                      | 数值 / Value                                                                                                      |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | **版本 / Version**                 | **v3.2.1**                                                                                                      |
-| **核心技能 / Core Skills**           | 12 个（全双语 / Full Bilingual 🇨🇳🇺🇸）                                                                             |
-| **专家技能 / Expert Skills**         | **18 个**（安全/性能/MySQL/若依/若依权限/Activiti/Vue3/微服务/Bug修复/测试用例建模/测试执行/架构/工程/系统/**Kotlin/Android/Jetpack/Android测试**） |
+| **核心技能 / Core Skills**           | 16 个（含跨端 UI 闭环：`pdd-design-spec` / `pdd-ui-tokens` / `pdd-ui-prototype`）                                                               |
+| **专家技能 / Expert Skills**         | **23 个**（安全/性能/MySQL/若依/若依权限/Activiti/Vue3/微服务/Bug修复/测试用例建模/测试执行/架构/工程/系统/**Kotlin/Android/Jetpack/Android测试/Swift/iOS/SwiftUI/iOS测试/UI审查**） |
 | **熵减技能 / Entropy Skills**        | 4 个（审计 + 架构约束 + 代码质量 + 自动重构）；扫描器支持 **JS/TS/Python/Java**，评分按 **KLOC 密度归一化**                                     |
 | **OpenSpec技能 / OpenSpec Skills** | 10 个（变更管理全生命周期 / Full Lifecycle）                                                                                |
 | **PR技能 / PR Skills**             | 7 个（模板引擎 + 多轮审查 + PR创建/审查/合并/批量/任务管理）                                                                           |
@@ -298,6 +298,10 @@ pdd vm export --format csv # 导出数据 / Export data
 | **system-architect**        | 系统架构设计/模块化设计/安全最佳实践                               | PEP8/ESLint 标准，项目初始化                       |
 | **expert-kotlin** ★         | Kotlin 语法/协程结构化并发/Flow选型/空安全                      | 6条协程审查清单 + Flow决策树 (NEW v3.4.0-dev)        |
 | **expert-android** ★        | 四大组件生命周期/运行时权限/Manifest审查/组件化                     | 路由清单 `pdd scan` + 组件化拆分路径 (NEW v3.4.0-dev) |
+| **expert-swift** ★          | Swift 5.9+/6.0 语法/async-await/actor/Sendable     | 并发审查清单 + 可选型与错误治理                      |
+| **expert-ios** ★            | App/Scene 生命周期/权限/Info.plist/PrivacyInfo/SPM   | 隐私清单与安全配置审查 + SPM 模块化拆分               |
+| **expert-swiftui** ★        | `@Observable`/`@StateObject`/`NavigationStack`/`.task` | 状态所有权审查清单 + 重绘性能优化                    |
+| **expert-ios-test** ★       | Swift Testing/XCTest/`URLProtocol` Mock/XCUITest   | 异步测试模板 + macOS `simctl` 执行器（非 macOS 优雅降级） |
 | **expert-jetpack** ★        | ViewModel/Room/Navigation/WorkManager/Compose重组性能 | UDF架构模板 + 副作用API选型 (NEW v3.4.0-dev)        |
 | **expert-android-test** ★   | JUnit5+Turbine/Compose UI Test/ADB自动化/Monkey      | adb.\* YAML用例DSL，与Web用例同构 (NEW v3.4.0-dev) |
 

@@ -1,0 +1,1 @@
+{"name": "expert-swift", "version": "1.0.0", "category": "expert", "description": "Swift 语言专家，精通 async/await、actor 隔离、Sendable、结构化并发与值类型建模。当用户涉及 Swift 语法特性、Swift 6 并发安全、可选型治理或协议面向编程时调用。支持中文触发：Swift、async/await、actor、Sendable、并发安全。", "triggers": ["/swift", "Swift", "async/await", "actor", "Sendable", "结构化并发", "可选型"], "stack": ["swift"]}

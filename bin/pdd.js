@@ -38,9 +38,15 @@ program
       if (/^android-/.test(detected.type)) {
         console.log(chalk.cyan(`🤖 检测到 Android 工程 (${detected.type})，模块: ${detected.modules.map(m => m.name).join(', ') || 'app'}`));
         console.log(chalk.gray('   可用: pdd scan（路由清单）| pdd verify（生命周期审查+detekt/ktlint）| pdd contract（Kotlin 契约产物）'));
+      } else if (/^(ios-|swift-package)/.test(detected.type)) {
+        console.log(chalk.cyan(`🍎 检测到 iOS/Swift 工程 (${detected.type})，模块: ${detected.modules.map(m => m.name).join(', ') || 'app'}`));
+        console.log(chalk.gray('   可用: pdd linter -t ios（SwiftLint/swift-format）| pdd contract（Swift Codable 契约产物）'));
       } else if (detected.type === 'mixed') {
-        console.log(chalk.cyan(`🤖 检测到混合工程（Java 后端 + Android 客户端）`));
-        console.log(chalk.gray(`   Android 目录: ${detected.androidDir} | pdd contract 将同时产出 TS 与 Kotlin 契约产物`));
+        const parts = [];
+        if (detected.androidDir) parts.push(`Android: ${detected.androidDir}`);
+        if (detected.iosDir) parts.push(`iOS: ${detected.iosDir}`);
+        console.log(chalk.cyan(`📱 检测到混合工程（${parts.join(' | ') || '多端'}）`));
+        console.log(chalk.gray('   pdd contract 将按探测到的端侧同时产出对应契约产物'));
       }
     } catch { /* 探测失败不影响 init */ }
   });
@@ -66,7 +72,7 @@ program
 program
   .command('linter')
   .description('运行代码质量门禁检查')
-  .option('-t, --type <type>', 'linter类型: java/js/python/sql/prd/skill/android/all', 'all')
+  .option('-t, --type <type>', 'linter类型: java/js/python/sql/prd/skill/android/ios/all', 'all')
   .option('-f, --file <path>', '指定文件或目录')
   .option('--incremental', '增量检查模式')
   .option('-o, --output <format>', '输出格式: text/json/html', 'text')
@@ -480,6 +486,7 @@ program
     // mixed 工程由探测器给出实际后端目录；Android 工程附加 Kotlin 契约产物。
     let backendDir = options.backendDir;
     let androidInfo = null;
+    let iosInfo = null;
     try {
       const detected = await detectProjectType(options.dir);
       if (!options.backendDir && detected.type !== 'unknown') {
@@ -487,6 +494,9 @@ program
       }
       if (/^(android-|mixed)/.test(detected.type) && detected.androidDir) {
         androidInfo = detected;
+      }
+      if (/^(ios-|swift-package|mixed)/.test(detected.type) && detected.iosDir) {
+        iosInfo = detected;
       }
     } catch { /* 探测失败不影响既有契约分析 */ }
 
@@ -528,6 +538,33 @@ program
         }
       } catch (e) {
         if (!options.json) console.log(chalk.yellow(`⚠ Android 契约产物生成失败: ${e.message}`));
+      }
+    }
+
+    // iOS/mixed 工程：附加生成 Swift Codable + async throws Service 契约产物
+    if (iosInfo && result.endpoints?.length > 0) {
+      try {
+        const { generate: generateSwift } = await import('../lib/ios/contract-bridge/index.js');
+        const pathMod = await import('path');
+        const fsMod = (await import('fs-extra')).default;
+        const iosRoot = pathMod.resolve(options.dir, pathMod.relative(options.dir, iosInfo.iosDir) || '.');
+        const generated = generateSwift(result.endpoints, {
+          serviceName: `${pathMod.basename(iosRoot).replace(/[^a-zA-Z0-9]/g, '') || 'App'}APIService`
+        });
+        for (const file of generated.files) {
+          const outPath = pathMod.join(iosRoot, file.path);
+          await fsMod.ensureDir(pathMod.dirname(outPath));
+          await fsMod.writeFile(outPath, file.content, 'utf-8');
+        }
+        if (!options.json) {
+          const relRoot = pathMod.relative(pathMod.resolve(options.dir), iosRoot);
+          console.log(chalk.green(`\n🍎 iOS 契约产物: ${generated.summary.dtos} DTO / ${generated.summary.endpoints} 端点 → ${relRoot}/`));
+          for (const file of generated.files) {
+            console.log(chalk.gray(`   ${pathMod.join(relRoot, file.path)}`));
+          }
+        }
+      } catch (e) {
+        if (!options.json) console.log(chalk.yellow(`⚠ iOS 契约产物生成失败: ${e.message}`));
       }
     }
 

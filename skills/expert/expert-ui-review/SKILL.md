@@ -1,0 +1,55 @@
+---
+name: expert-ui-review
+description: "Web/iOS/Android UI 视觉与规范审查专家，自动检测硬编码色值、WCAG 对比度不足、无障碍标签缺失与边界态遗漏。当用户需要审查 UI 实现、检查设计规范一致性或做界面可用性体检时调用。"
+license: MIT
+compatibility: 支持 Web (.vue/.css/.scss/.tsx/.jsx)、Android (.kt) 与 iOS (.swift) 源码静态审计
+metadata:
+  author: "PDD Team"
+  version: "1.0"
+  stack: ["web", "ios", "android"]
+  triggers:
+    - "/ui-review"
+    - "UI审查"
+    - "界面审查"
+    - "设计走查"
+    - "视觉审计"
+    - "对比度检查"
+    - "硬编码色值"
+---
+
+# UI 视觉与规范审查专家 / Cross-Platform UI Review Expert
+
+## 1. 技能概述
+
+对照 `ui/DESIGN.md`、WCAG AA 对比度及移动端人机交互规范（HIG / Material 3），对 **Web / Android / iOS** 三端 UI 实现代码执行静态走查与人工审查。
+
+## 2. 确定性审计脚本
+
+```bash
+node skills/expert/expert-ui-review/scripts/audit-ui.js \
+  --dir . \
+  --contrast "#1D2129:#FFFFFF"
+```
+
+自动检测项：
+| 规则 | 端侧 | 级别 | 说明 |
+|---|---|---|---|
+| `UI_HARDCODED_HEX` | Web | warning | CSS/Vue/TSX 中直接写死 `#xxxxxx` 色值（排除 `:root` 与 `tokens.css`） |
+| `UI_HARDCODED_COMPOSE_COLOR` | Android | warning | Compose 中直接写死 `Color(0x...)`（排除 `DesignTokens.kt`） |
+| `UI_HARDCODED_SWIFT_COLOR` | iOS | warning | SwiftUI/UIKit 中直接写死 `Color(red:...)` / `UIColor(red:...)`（排除 `DesignTokens.swift`） |
+| `UI_WEB_IMG_MISSING_ALT` | Web | warning | `<img>` 缺少 `alt` 属性 |
+| `UI_ANDROID_MISSING_CONTENT_DESC` | Android | info | `Image(` 调用缺少 `contentDescription` |
+| `UI_IOS_MISSING_A11Y_ID` | iOS | info | SwiftUI `Button` 缺少 `accessibilityIdentifier` / `accessibilityLabel` |
+| `UI_CONTRAST_LOW` | 通用 | error | `--contrast fg:bg` 对比度低于 WCAG AA 4.5:1 |
+
+## 3. 人工走查补充清单
+
+- **状态完整性**：列表/详情页是否同时实现 `loading` / `empty` / `error` / `normal`。
+- **热区尺寸**：iOS 点击热区 `>= 44×44pt`，Android `>= 48×48dp`。
+- **颜色非唯一编码**：业务状态是否同时配齐颜色 + 图标或文字标签。
+- **深色模式与动态字号**：避免硬编码固定高度截断多行文本。
+
+## 4. 与其他技能协作
+
+- 上游：`pdd-design-spec`、`pdd-ui-tokens`、`pdd-ui-prototype`
+- 并行：`pdd-code-reviewer`、`expert-vue3`、`expert-jetpack`、`expert-swiftui`

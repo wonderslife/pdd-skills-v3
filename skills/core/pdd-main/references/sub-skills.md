@@ -21,3 +21,14 @@
 | **expert-bug-fixer** | Bug修复/维护模式 | Bug描述 | 修复代码+发布单 | 维护模式 |
 | **expert-springcloud** | 微服务专家 | 技术问题 | 解决方案 | 按需触发 |
 | **expert-vue3** | Vue3前端专家 | 技术问题 | 解决方案 | 按需触发 |
+| **expert-kotlin** | Kotlin语言/协程/Flow专家 | 代码/并发问题 | 审查与模板 | Android/Kotlin工程 |
+| **expert-android** | Android平台/生命周期/组件化专家 | 平台/配置问题 | 审查与架构方案 | Android工程 |
+| **expert-jetpack** | Jetpack与Compose专家 | UI/状态/架构问题 | 最佳实践与模板 | Android/Compose工程 |
+| **expert-android-test** | Android测试专家 | 测试需求 | 测试用例/ADB脚本 | Android工程验证阶段 |
+| **expert-swift** | Swift语言/并发/Sendable专家 | 代码/并发问题 | 审查与模板 | iOS/Swift工程 |
+| **expert-ios** | iOS平台/权限/隐私清单/SPM专家 | 平台/配置问题 | 审查与架构方案 | iOS工程 |
+| **expert-swiftui** | SwiftUI状态/导航/重绘专家 | UI/状态/路由问题 | 最佳实践与模板 | iOS/SwiftUI工程 |
+| **expert-ios-test** | iOS测试专家(Swift Testing/XCTest/XCUITest) | 测试需求 | 测试用例/命令模板 | iOS工程验证阶段 |
+| **pdd-ui-tokens** | 跨端Design Token转译(Web/Android/iOS) | ui/DESIGN.md | tokens.css/DesignTokens.kt/swift | 设计规范确认后 |
+| **pdd-ui-prototype** | 三端可交互HTML原型预览生成 | PRD+ui/DESIGN.md | ui/prototypes/*.html | 实现前人工审核 |
+| **expert-ui-review** | 跨端UI视觉与规范审查专家 | Web/iOS/Android源码 | 审查报告/对比度结论 | UI实现后 |

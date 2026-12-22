@@ -1,0 +1,1 @@
+{"name": "expert-ios", "version": "1.0.0", "category": "expert", "description": "iOS 平台开发专家，精通 App/Scene 生命周期、权限申请、Info.plist、PrivacyInfo.xcprivacy 与 SPM 模块化架构。当用户涉及 iOS 原生工程配置、隐私清单、深链或模块拆分时调用。支持中文触发：iOS、Info.plist、PrivacyInfo、SPM、Xcode、深链。", "triggers": ["/ios", "iOS", "Info.plist", "PrivacyInfo", "SPM", "Xcode", "Universal Links"], "stack": ["ios", "swift"]}

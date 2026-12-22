@@ -293,7 +293,7 @@ categories:
         tags: ["ruoyi", "audit", "logging"]
 
       - id: PATTERN-R013
-        name: @DataScope注解缺失
+        name: "@DataScope注解缺失"
         description: 导致跨部门数据泄露
         trigger: 实现select*List() Mapper方法
         prevention: 所有列表查询必须添加注解
@@ -423,3 +423,75 @@ categories:
           List<EvalProject> selectByStatusAndDept(String status, Long deptId);
           // ✅ 正确: 每个参数加@Param
           List<EvalProject> selectByStatusAndDept(@Param("status") String status, @Param("deptId") Long deptId);
+
+  # ==================== iOS / Swift 专用模式 ====================
+  ios_swift:
+    name: "iOS/Swift专用模式"
+    name_en: "iOS/Swift-Specific Patterns"
+    patterns:
+      - id: PATTERN-I001
+        name: "SwiftUI @ObservedObject 视图内直接实例化"
+        name_en: "Direct initialization of @ObservedObject inside SwiftUI View"
+        description: "在 SwiftUI View 内用 @ObservedObject var vm = ViewModel() 直接实例化，父视图重绘时可能重建对象并丢失状态"
+        trigger: "在 SwiftUI View 中声明 ViewModel/ObservableObject"
+        prevention: "视图拥有生命周期的对象使用 @StateObject（iOS 17+ 推荐使用 @Observable + @State），外部传入对象才使用 @ObservedObject"
+        severity: critical
+        detection:
+          - "页面状态在父视图刷新后意外重置"
+          - "@ObservedObject 后直接跟 = TypeName()"
+        fix_example: |
+          // ❌ 错误: 视图重绘时可能重建丢失状态
+          @ObservedObject var vm = UserViewModel()
+          // ✅ 正确: 由视图拥有生命周期
+          @StateObject private var vm = UserViewModel()
+        related_rules: []
+        tags: ["ios", "swift", "swiftui", "state"]
+
+      - id: PATTERN-I002
+        name: "生产代码强制解包/强制 try 闪退"
+        name_en: "Force unwrap or force try crash in production Swift code"
+        description: "生产代码中使用 !、try!、as! 处理外部输入或异步数据，异常场景直接触发运行时崩溃"
+        trigger: "解析 JSON、URL、字典或类型转换"
+        prevention: "统一使用 guard let / if let / ?? / as? / do-catch，将异常转为可恢复 UI 状态"
+        severity: critical
+        detection:
+          - "代码中存在 try! / as! 或未保护的强制解包 !"
+        fix_example: |
+          // ❌ 错误
+          let data = try! JSONDecoder().decode(User.self, from: raw)
+          // ✅ 正确
+          let data = try JSONDecoder().decode(User.self, from: raw)
+        related_rules: []
+        tags: ["ios", "swift", "safety", "crash"]
+
+      - id: PATTERN-I003
+        name: "滥用 Task.detached 导致脱离结构化并发与主线程异常"
+        name_en: "Misuse of Task.detached breaking structured concurrency"
+        description: "Task.detached 不继承父任务取消语义与 actor 隔离，易导致后台任务泄漏或跨线程更新 UI"
+        trigger: "在 SwiftUI View 或 ViewModel 中启动异步任务"
+        prevention: "优先使用 .task(id:) 或结构化 Task { ... }，UI 状态更新显式隔离在 @MainActor"
+        severity: warning
+        detection:
+          - "业务代码中出现 Task.detached { ... }"
+        fix_example: |
+          // ❌ 错误
+          Task.detached { await viewModel.load() }
+          // ✅ 正确
+          .task { await viewModel.load() }
+        related_rules: []
+        tags: ["ios", "swift", "concurrency"]
+
+      - id: PATTERN-I004
+        name: "缺少 PrivacyInfo.xcprivacy 隐私清单"
+        name_en: "Missing PrivacyInfo.xcprivacy manifest"
+        description: "App 使用 UserDefaults、文件时间戳等 Required Reason API 但缺少 PrivacyInfo.xcprivacy，上架 App Store 会被拒审"
+        trigger: "创建或发布 iOS App 工程"
+        prevention: "在 App Target 中添加 PrivacyInfo.xcprivacy 并声明所需 API 原因码"
+        severity: critical
+        detection:
+          - "iOS App 工程根目录下不存在 PrivacyInfo.xcprivacy"
+        fix_example: |
+          // ✅ 在 Xcode App Target 中添加 PrivacyInfo.xcprivacy
+          // 并按实际使用的 API（如 NSPrivacyAccessedAPICategoryUserDefaults）声明原因码
+        related_rules: []
+        tags: ["ios", "privacy", "app-store"]

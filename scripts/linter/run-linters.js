@@ -34,11 +34,19 @@ const LINTER_REGISTRY = {
     name: 'Android Linter',
     description: 'Kotlin/Android 质量检查 (detekt/ktlint/AndroidLint)',
     runners: ['detekt', 'ktlint', 'android-lint']
+  },
+  ios: {
+    name: 'iOS / Swift Linter',
+    description: 'Swift/iOS 质量检查 (SwiftLint/swift-format)',
+    runners: ['swiftlint', 'swift-format']
   }
 };
 
 /** Android runners 仅在检测到 Android/mixed 工程时执行（向后兼容：老工程行为不变） */
 const ANDROID_RUNNERS = new Set(['detekt', 'ktlint', 'android-lint']);
+
+/** iOS runners 仅在检测到 iOS/Swift/mixed 工程时执行（向后兼容：老工程行为不变） */
+const IOS_RUNNERS = new Set(['swiftlint', 'swift-format']);
 
 export default async function runLinters(options = {}) {
   const startTime = Date.now();
@@ -90,10 +98,12 @@ export default async function runLinters(options = {}) {
 
   const results = [];
 
-  // Android 工程探测：仅当包含 Android runner 时才探测（避免普通工程额外 IO）
+  // Android / iOS 工程探测：仅当包含对应平台 runner 时才探测（避免普通工程额外 IO）
   let projectType = null;
   const needsAndroidDetect = types.some(t => t === 'android') ||
     types.some(t => LINTER_REGISTRY[t]?.runners?.some(r => ANDROID_RUNNERS.has(r)));
+  const needsIosDetect = types.some(t => t === 'ios') ||
+    types.some(t => LINTER_REGISTRY[t]?.runners?.some(r => IOS_RUNNERS.has(r)));
 
   for (const type of types) {
     const linterDef = LINTER_REGISTRY[type];
@@ -115,6 +125,25 @@ export default async function runLinters(options = {}) {
           if (!jsonMode) {
             console.log(chalk.cyan(`\n━━━ ${linterDef.name} ━━━`));
             console.log(chalk.gray(`  非Android工程(${projectType.type})，跳过\n`));
+          }
+          continue;
+        }
+      }
+    }
+
+    // 未检测到 iOS/Swift 工程时跳过 iOS runners
+    if (needsIosDetect) {
+      if (linterDef.runners.some(r => IOS_RUNNERS.has(r))) {
+        if (projectType === null) {
+          try {
+            const { detectProjectType } = await import('../../lib/project-type/detector.js');
+            projectType = await detectProjectType(projectRoot);
+          } catch { projectType = { type: 'unknown' }; }
+        }
+        if (!/^(ios-|swift-package|mixed)/.test(projectType.type) || (projectType.type === 'mixed' && !projectType.iosDir)) {
+          if (!jsonMode) {
+            console.log(chalk.cyan(`\n━━━ ${linterDef.name} ━━━`));
+            console.log(chalk.gray(`  非iOS/Swift工程(${projectType.type})，跳过\n`));
           }
           continue;
         }
@@ -173,6 +202,10 @@ async function executeLinter(runner, projectRoot, config, incremental, linterOpt
       return runKtLint(projectRoot, incremental);
     case 'android-lint':
       return runAndroidLint(projectRoot);
+    case 'swiftlint':
+      return runSwiftLint(projectRoot);
+    case 'swift-format':
+      return runSwiftFormat(projectRoot);
     default:
       throw new Error(`未知linter runner: ${runner}`);
   }
@@ -399,6 +432,75 @@ function parseAndroidLint(rawOutput, startTime, hasErrors = false) {
     issues: issues.slice(0, 50),
     duration: Date.now() - startTime
   };
+}
+
+/** SwiftLint：调用 PATH 中的 swiftlint，使用 JSON 输出；未安装时标记 skipped */
+function runSwiftLint(projectRoot) {
+  const start = Date.now();
+  try {
+    const output = execSync('swiftlint lint --reporter json', {
+      cwd: projectRoot,
+      encoding: 'utf-8',
+      timeout: 300000,
+      stdio: 'pipe'
+    });
+    return parseSwiftLintJson(output, start);
+  } catch (e) {
+    if (couldNotStart(e)) {
+      return skippedResult('swiftlint', e, start, '检查工具未就绪（未安装 swiftlint）');
+    }
+    if (e.stdout) {
+      return parseSwiftLintJson(e.stdout, start, e.status !== 0);
+    }
+    return parseLinterOutput('swiftlint', e.stderr || e.message || '', start, true);
+  }
+}
+
+function parseSwiftLintJson(rawOutput, startTime, hasErrors = false) {
+  let parsed = [];
+  try {
+    parsed = JSON.parse(String(rawOutput).trim() || '[]');
+    if (!Array.isArray(parsed)) parsed = [];
+  } catch {
+    return parseLinterOutput('swiftlint', rawOutput, startTime, hasErrors);
+  }
+  const issues = parsed.map(item => ({
+    file: item.file,
+    line: item.line,
+    column: item.character,
+    severity: item.severity === 'Error' ? 'error' : 'warning',
+    rule: item.rule_id,
+    message: item.reason
+  }));
+  const errorCount = issues.filter(i => i.severity === 'error').length;
+  return {
+    runner: 'swiftlint',
+    success: !hasErrors && errorCount === 0,
+    issueCount: issues.length,
+    errorCount,
+    warningCount: issues.length - errorCount,
+    issues: issues.slice(0, 50),
+    duration: Date.now() - startTime
+  };
+}
+
+/** swift-format：调用 PATH 中的 swift-format lint；未安装时标记 skipped */
+function runSwiftFormat(projectRoot) {
+  const start = Date.now();
+  try {
+    const output = execSync('swift-format lint --recursive .', {
+      cwd: projectRoot,
+      encoding: 'utf-8',
+      timeout: 300000,
+      stdio: 'pipe'
+    });
+    return parseLinterOutput('swift-format', output, start, false);
+  } catch (e) {
+    if (couldNotStart(e)) {
+      return skippedResult('swift-format', e, start, '检查工具未就绪（未安装 swift-format）');
+    }
+    return parseLinterOutput('swift-format', e.stdout || e.stderr || '', start, e.status !== 0);
+  }
 }
 
 async function runPRDLinter(projectRoot, linterOptions) {
