@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires openspec CLI.
 metadata:
   author: openspec
-  version: "3.5"
+  version: "3.6"
   generatedBy: "1.2.0"
 ---
 

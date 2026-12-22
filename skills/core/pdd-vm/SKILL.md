@@ -5,7 +5,7 @@ license: MIT
 compatibility: PDD-Skills v3.0+ 项目
 metadata:
   author: "PDD Team"
-  version: "3.5"
+  version: "3.6"
   triggers:
     - "/vm" | "/dashboard" | "/tui"
     - "可视化监控" | "Dashboard" | "看板" | "TUI"

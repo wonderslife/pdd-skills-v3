@@ -3,7 +3,7 @@ name: expert-ruoyi-permission
 description: "若依(RuoYi)框架权限配置专家，诊断权限校验失败、按钮/菜单不显示、@PreAuthorize 标识不匹配等问题。触发词：权限校验失败、Access Denied、按钮不显示、菜单不显示、权限配置、hasPermi。"
 metadata:
   author: neuqik@hotmail.com
-  version: "3.5"
+  version: "3.6"
 ---
 
 # 若依框架权限配置专家

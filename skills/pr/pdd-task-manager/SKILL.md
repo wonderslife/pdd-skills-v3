@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 .pdd/state-{moduleId}.json 状态文件，支持多模块并行执行
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.5"
+  version: "3.6"
 ---
 
 # PDD任务管理技能

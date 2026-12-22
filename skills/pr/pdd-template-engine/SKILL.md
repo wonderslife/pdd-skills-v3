@@ -6,7 +6,7 @@ license: MIT
 compatibility: 需要模板库 (.trae/templates/)
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.5"
+  version: "3.6"
 ---
 
 # PDD模板引擎技能

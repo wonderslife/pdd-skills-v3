@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires specification generation to be completed first
 metadata:
   author: neuqik@hotmail.com
-  version: "3.5"
+  version: "3.6"
   parent: pdd-main
 ---
 

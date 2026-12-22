@@ -3,7 +3,7 @@ name: expert-performance
 description: 性能优化专家，提供瓶颈识别、SQL调优、缓存策略设计、压测指导。触发：性能优化、瓶颈定位、JVM调优、压测、慢接口优化、performance optimization。
 license: MIT
 author: "neuqik@hotmail.com"
-version: "3.5"
+version: "3.6"
 triggers:
   - "性能优化"
   - "瓶颈定位"

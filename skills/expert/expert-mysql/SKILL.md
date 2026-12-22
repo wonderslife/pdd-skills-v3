@@ -3,7 +3,7 @@ name: expert-mysql
 description: MySQL数据库专家提供SQL优化、索引设计和表结构分析服务。当用户需要SQL优化或数据库设计时调用此技能。支持中文触发：SQL优化、数据库设计、索引优化、慢查询分析。
 license: MIT
 author: "neuqik@hotmail.com"
-version: "3.5"
+version: "3.6"
 ---
 
 # MySQL 数据库专家

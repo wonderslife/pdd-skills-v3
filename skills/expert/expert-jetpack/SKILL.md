@@ -5,7 +5,7 @@ license: MIT
 compatibility: Jetpack 最新稳定版 / Compose BOM 2024.x / Kotlin 2.0
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.5"
+  version: "3.6"
   stack: ["android"]
   triggers:
     - "/compose" | "/jetpack"

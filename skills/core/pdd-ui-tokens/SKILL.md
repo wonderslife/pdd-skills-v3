@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 ui/DESIGN.md（含 YAML front matter 中的 colors / spacing / radius 等语义 token）
 metadata:
   author: "PDD Team"
-  version: "1.0"
+  version: "3.6"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:

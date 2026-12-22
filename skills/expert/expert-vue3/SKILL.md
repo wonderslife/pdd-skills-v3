@@ -5,7 +5,7 @@ license: MIT
 compatibility: Vue 3 + Element Plus / Ant Design Vue 前端项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.5"
+  version: "3.6"
   triggers:
     - "/vue3" | "/前端"
     - "Vue组件" | "页面开发" | "前端问题" | "组件封装"

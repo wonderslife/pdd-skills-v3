@@ -6,7 +6,7 @@ license: MIT
 compatibility: 需要开发规格文档 (spec.md)
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.5"
+  version: "3.6"
 ---
 
 # PDD多轮审查技能

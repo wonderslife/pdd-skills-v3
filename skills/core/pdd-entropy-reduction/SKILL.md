@@ -4,7 +4,7 @@ description: "PDD熵减智能体，持续监控和偿还技术债务，防止系
 license: MIT
 metadata:
   author: neuqik@hotmail.com
-  version: "3.5"
+  version: "3.6"
   parent: pdd-main
   triggers:
     - "熵减" | "清理技术债务" | "代码清理"

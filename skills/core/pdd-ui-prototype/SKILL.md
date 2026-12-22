@@ -5,7 +5,7 @@ license: MIT
 compatibility: 建议提供 ui/DESIGN.md（缺省使用内置语义色板），输出纯静态 HTML 可直接用浏览器打开
 metadata:
   author: "PDD Team"
-  version: "1.0"
+  version: "3.6"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires complete PRD document system
 metadata:
   author: neuqik@hotmail.com
-  version: "3.5"
+  version: "3.6"
 ---
 
 # PDD Main / PDD主入口 - PRD驱动开发编排器

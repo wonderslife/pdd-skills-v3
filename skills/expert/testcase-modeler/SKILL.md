@@ -5,7 +5,7 @@ license: MIT
 compatibility: Chrome DevTools MCP + YAML 测试框架
 metadata:
   author: "PDD Team"
-  version: "3.5"
+  version: "3.6"
   lastUpdated: "2026-05-20"
   triggers:
     - "/testcase" | "/model" | "/录制"

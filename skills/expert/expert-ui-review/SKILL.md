@@ -5,7 +5,7 @@ license: MIT
 compatibility: 支持 Web (.vue/.css/.scss/.tsx/.jsx)、Android (.kt) 与 iOS (.swift) 源码静态审计
 metadata:
   author: "PDD Team"
-  version: "1.0"
+  version: "3.6"
   stack: ["web", "ios", "android"]
   triggers:
     - "/ui-review"
