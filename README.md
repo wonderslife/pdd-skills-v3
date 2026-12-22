@@ -1,4 +1,4 @@
-# PDD-Skills v3.5.0
+# PDD-Skills v3.6.0
 
 > 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**60 个技能**、**18 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **跨端 UI 设计闭环**（`pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review`）与 **Swift 原生 iOS 支持**；**Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
 >
@@ -1933,7 +1933,7 @@ python skills/core/pdd-entropy-reduction/scripts/entropy_scan.py \
 ***
 
 <p align="center">
-  <b>PDD-Skills v3.5.0 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
+  <b>PDD-Skills v3.6.0 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
   <br>
   <b>Let AI be your full-time pair programming partner 🤖</b>
 </p>

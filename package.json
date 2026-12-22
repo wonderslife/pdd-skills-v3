@@ -1,6 +1,6 @@
 {
   "name": "pdd-skills",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "type": "module",
   "description": "PDD Skills - PRD驱动开发框架 | 60个技能: 核心(16)/专家(23)/熵减(4)/OpenSpec(10)/PR管理(7) | AI原生开发工作流 | Bug模式库(18) | PRD规则(30) | 4级门控引擎 | 界面设计规范+跨端UI闭环 | Kotlin原生Android支持 | Swift原生iOS支持 | Token优化(CAG装配/PSE流式/MSSA适配/预算闭环)",
   "main": "index.js",
