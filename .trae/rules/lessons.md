@@ -235,6 +235,29 @@ verify:static PASS（167 js/58 SKILL.md）；TOKO 262/262 零回归；eval 严�
 
 ---
 
+## 2026-12-23: v3.6.5 发布记录——GitHub 推送、staged 延迟与 .npmrc 防护
+
+### Problem
+发版流程中三个新坑：① git push 直连 github.com 被 Connection reset（本机代理注册表写着 10808 但出口实际不通）；② npm publish 返回成功（+ pdd-skills@3.6.5、exit 0）但 registry 查询持续返回 3.5.0，一度误判"发布失败"；③ token 由会话中提供，项目根目录 .npmrc 新建时未防入 git。
+
+### Root Cause
+- GFW 对 GitHub 直连的 reset 是**间歇性**的：第一次失败、隔一次重试即成功——连续重试有价值，不应一次失败就判死
+- npmjs 新版发布流程是 **staged → public** 两阶段：PUT 返回 201（npm 显示成功）后版本先 staged，CDN/源站 packument 需数分钟才可见；期间重发同一版本得到 `409 Cannot publish over previously staged version`，**该错误恰恰证明首次发布成功**，不是故障
+- .gitignore 此前无 .npmrc 规则
+
+### Solution
+- 版本同步：package.json/README 7 处/58 个 SKILL.md frontmatter → 3.6.5（gen-docs-stats --check 绿）；git 提交 bd323e3、推送 main、打推 tag v3.6.5
+- npm publish --access public 成功；约 5 分钟后 dist-tags.latest = 3.6.5
+- .gitignore 增加 `.npmrc`/`.env.local`（token 一旦入 git 历史即视为泄漏须轮换）
+- registry 状态验证口径：curl 直查 `registry.npmjs.org/<pkg>?cb=<ts>` 绕本地与 CDN 缓存，不依赖 `npm view`（有本地缓存且可能命中旧 CDN 节点）
+
+### Prevention
+1. `npm publish` 成功后立即查不到属正常（staged），判定标准 = 409 staged 或等待 3~5 分钟复查，勿在 1 分钟内反复重发
+2. 对 GitHub 的 git 操作失败时先重试 1~2 次再怀疑网络/代理；系统代理注册表 ProxyEnable=1 不代表代理进程真的在转发
+3. `.npmrc` 永远不进 git；会话中出现的 token 用完即视为已暴露于聊天记录，建议在 npmjs 后台轮换
+4. registry 上 pdd-skills 的 3.6.0 当时未发布（版本历史 3.2.5→3.4.0→3.5.0→3.6.5），"bump version"与"npm publish"是两件事，发版核验必须以 `npm view <pkg> version`/packument 为准
+---
+
 ## 2026-12-27: v3.7.0 跨平台 UI 去 AI 味升级（方案 08 实施）
 
 ### Problem

@@ -4,6 +4,10 @@ __pycache__/
 *.pyc
 *.pyo
 
+# 凭据与本地环境（token 一旦入 git 历史即视为泄漏，须轮换）
+.npmrc
+.env.local
+
 # 非软件资产禁入 skills/：字体/手册 PDF/压缩包曾致 77MB 包体（2026-12-23 已清理）
 skills/**/*.zip
 skills/**/*.ttf
