@@ -69,7 +69,8 @@ export async function analyzeSkillCSO(skillDir) {
 
     if (description.length > CSO_RULES.description.maxLength) {
       issues.push({ level: 'warn', rule: 'CSO-D003', message: `description过长(${description.length}字)，建议不超过${CSO_RULES.description.maxLength}字` });
-      scores.description -= 10;
+      // Tier 0 常驻索引按 description ≤200 渲染，超长直接放大常驻上下文成本
+      scores.description -= 20;
     }
 
     const hasTriggerWords = CSO_RULES.description.mustContain.some(w =>
@@ -104,7 +105,9 @@ export async function analyzeSkillCSO(skillDir) {
     }
 
     if (allTriggers.length > CSO_RULES.triggers.maxCount) {
-      issues.push({ level: 'info', rule: 'CSO-T003', message: `触发词过多(${allTriggers.length})，可能降低精确度` });
+      issues.push({ level: 'warn', rule: 'CSO-T003', message: `触发词过多(${allTriggers.length})，超出${CSO_RULES.triggers.maxCount}个后精确度下降` });
+      // 触发词越多误命中面越宽（此前 19 个技能命中此问题却零扣分）
+      scores.triggers -= (allTriggers.length - CSO_RULES.triggers.maxCount) * 3;
     }
 
     const genericTriggers = allTriggers.filter(t =>
@@ -121,7 +124,9 @@ export async function analyzeSkillCSO(skillDir) {
     }
   }
 
-  scores.overall = Math.max(0, Math.min(100, (scores.description + scores.triggers) / 2));
+  // description 与 triggers 两项满分各 50，直接求和即为百分制
+  // （此前误除以 2，导致任何技能的总分都不可能超过 50）
+  scores.overall = Math.max(0, Math.min(100, scores.description + scores.triggers));
 
   return {
     skillName: path.basename(skillDir),
@@ -129,7 +134,7 @@ export async function analyzeSkillCSO(skillDir) {
     triggers: allTriggers,
     scores,
     score: scores.overall,
-    grade: scores.overall >= 80 ? 'A' : scores.overall >= 60 ? 'B' : scores.overall >= 40 ? 'C' : 'D',
+    grade: scores.overall >= 85 ? 'A' : scores.overall >= 60 ? 'B' : scores.overall >= 40 ? 'C' : 'D',
     issues,
     suggestions
   };
@@ -151,6 +156,23 @@ export async function analyzeAllSkills(category) {
     for (const entry of entries) {
       const result = await analyzeSkillCSO(path.join(catPath, entry));
       results.push(result);
+    }
+  }
+
+  // CSO-D006 描述同质化（Phase 4 新增）：描述前 60 字符相同的技能会互相干扰路由命中，
+  // 二次扫描统一扣分（同质技能的 description 截断展示只取前 100 字符，前缀相同即实质重复）
+  const DEDUP_PREFIX = 60;
+  const prefixSeen = new Map();
+  for (const r of results) {
+    if (!r.description) continue;
+    const key = r.description.replace(/\s+/g, '').slice(0, DEDUP_PREFIX);
+    if (prefixSeen.has(key)) {
+      r.issues.push({ level: 'warn', rule: 'CSO-D006', message: `description 与 ${prefixSeen.get(key)} 高度同质(前${DEDUP_PREFIX}字符相同)，路由易互相干扰` });
+      r.scores.description = Math.max(0, r.scores.description - 15);
+      r.score = Math.max(0, Math.min(100, r.scores.description + r.scores.triggers));
+      r.grade = r.score >= 85 ? 'A' : r.score >= 60 ? 'B' : r.score >= 40 ? 'C' : 'D';
+    } else {
+      prefixSeen.set(key, r.skillName);
     }
   }
 

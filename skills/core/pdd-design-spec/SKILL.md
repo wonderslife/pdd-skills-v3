@@ -4,11 +4,16 @@ description: 生成界面设计规范（DESIGN.md）。在 PRD 与 specs 生成�
 license: MIT
 compatibility: 需要 PRD（第4章界面原型）+ specs/spec.md（第4章前端页面设计、第6章前端实现约定）；两者缺一可降级生成，但需标注缺失来源
 metadata:
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   triggers:
-    - "生成界面规范" | "设计规范" | "UI规范" | "/design"
-    - "设计系统" | "DESIGN.md" | "界面原型规范"
+    - "生成界面规范"
+    - "设计规范"
+    - "UI规范"
+    - "/design"
+    - "设计系统"
+    - "DESIGN.md"
+    - "界面原型规范"
 ---
 
 # PDD-Design Spec - 界面设计规范生成技能
@@ -79,7 +84,9 @@ PRD 第4章是**逐页列举**，DESIGN.md 是**横向收敛**。同一批信息
 **先用脚本做确定性抽取，再由你组织成文。** 状态枚举是最容易漏的环节，不要凭印象写。
 
 ```bash
-node skills/core/pdd-design-spec/scripts/gen-design-scaffold.js \
+# pdd run-skill-script 自动在项目技能目录（.pdd/config.yaml 的 ide.skills_dir 或 .trae/.claude/…）
+# 与 pdd 安装目录中定位本技能脚本；未安装 pdd CLI 时可改用 node <本技能目录>/scripts/gen-design-scaffold.js
+pdd run-skill-script pdd-design-spec scripts/gen-design-scaffold.js \
   --prd <PRD> --spec <specs/spec.md> --out ui/DESIGN.md
 ```
 
@@ -159,7 +166,7 @@ Don'ts 必须是**可机器判定的**（"不要用 `primary` 填充按钮" 可�
 ### Step 8. 自检（必做）
 
 ```bash
-node skills/core/pdd-design-spec/scripts/check-design.js <项目根>/ui/DESIGN.md
+pdd run-skill-script pdd-design-spec scripts/check-design.js <项目根>/ui/DESIGN.md
 ```
 
 脚本检查 7 项：front matter 合法性 / 必需顶层键 / 裸 hex / token 引用完整性 / 状态色数量 / **状态色冲突（色相 × 明度双重判定）** / 对比度。退出码 0 通过、1 严重、2 有警告。

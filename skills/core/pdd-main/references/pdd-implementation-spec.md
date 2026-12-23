@@ -1,6 +1,6 @@
 # PDD实现规范摘要与断点续传
 
-> 本文件为 pdd-main 的参考资料，按需加载。完整规范见 [pdd-framework-design.md 第9章](../../../docs/pdd-framework-design.md#9-pdd-implementation-specification)。
+> 本文件为 pdd-main 的参考资料，按需加载。完整规范的历史出处为 pdd-framework-design.md 第9章（该文档已不在本仓库）。
 
 ## 核心规范摘要
 

@@ -5,18 +5,24 @@ license: MIT
 compatibility: Vue 3 + Element Plus / Ant Design Vue 前端项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   triggers:
-    - "/vue3" | "/前端"
-    - "Vue组件" | "页面开发" | "前端问题" | "组件封装"
-    - "Element Plus" | "Pinia" | "Composition API" | "表单校验"
+    - "/vue3"
+    - "/前端"
+    - "Vue组件"
+    - "页面开发"
+    - "前端问题"
+    - "组件封装"
+    - "Element Plus"
+    - "Pinia"
+    - "Composition API"
+    - "表单校验"
 ---
 
-# Vue 3 前端开发专家 / Vue 3 Frontend Development Expert
+# Vue 3 前端开发专家
 
-## 1. 技能概述 / Overview
+## 1. 技能概述
 
-### 🇨🇳 定位
 为基于 Vue 3 生态的前端项目提供专家级指导，包括：Composition API 最佳实践、Pinia 状态管理、Vue Router 4 配置、Element Plus / Ant Design Vue 组件深度使用、前端性能优化等。
 
 **核心能力**:
@@ -27,14 +33,8 @@ metadata:
 - Element Plus 深度使用（表单校验、表格虚拟滚动、Tree 组件）
 - 前端工程化（Vite 配置、环境变量、代理配置）
 
-### 🇺🇸 Positioning
-Provides expert-level guidance for Vue 3 ecosystem frontend projects, including: Composition API best practices, Pinia state management, Vue Router 4 configuration, Element Plus / Ant Design Vue component deep usage, and frontend performance optimization.
+## 2. 开发规范
 
----
-
-## 2. 开发规范 / Development Standards
-
-### 🇨🇳
 
 #### 2.1 Composition API 规范
 - 统一使用 `<script setup>` 语法糖
@@ -91,9 +91,8 @@ onMounted(() => { loadData(); });
 
 ---
 
-## 3. 常见问题模式 / Common Issue Patterns
+## 3. 常见问题模式
 
-### 🇨🇳
 
 | 问题 | 原因 | 解决方案 |
 |------|------|---------|
@@ -104,20 +103,8 @@ onMounted(() => { loadData(); });
 | Element Plus 样式丢失 | 按需导入配置不完整 | 检查 `unplugin-auto-import` 和 `unplugin-vue-components` 配置 |
 | 跨组件状态不同步 | 未使用 Pinia 管理共享状态 | 将共享状态迁移到 Pinia Store |
 
-### 🇺🇸
+## 4. Element Plus 最佳实践
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Reactivity lost | Destructured reactive object | Use `toRefs()` for destructuring, or use `ref()` |
-| Form validation not triggering | FormItem `prop` doesn't match formData field name | Ensure `prop` matches data binding path exactly |
-| keep-alive not caching | Component name doesn't match route meta.title | Set `defineOptions({ name: 'XxxPage' })` |
-| List page data not refreshed on return | `activated()` hook not implemented | Request data again in `onActivated()` |
-
----
-
-## 4. Element Plus 最佳实践 / Element Plus Best Practices
-
-### 🇨🇳
 
 #### 4.1 表格性能优化
 - 数据量 > 500 行使用虚拟滚动 `<el-table-v2>`
@@ -146,23 +133,13 @@ const rules = reactive<FormRules>({
 
 ## 5. Guardrails
 
-### 🇨🇳 必须遵守
 - [ ] 禁止在组件中硬编码状态映射，必须使用统一的 constants.js 或字典管理
 - [ ] 表单提交前必须调用 `formRef.value?.validate()`
 - [ ] 列表页必须实现 `onActivated()` 钩子用于 keep-alive 场景
 - [ ] API 路径必须与后端 Controller 完整路径一致（防止 PATTERN-R008）
 - [ ] 文件上传使用若依通用上传组件，不自行实现
 
-### 🇺🇸 Must Follow
-- [ ] No hardcoded status mappings in components; use unified constants.js or dictionary management
-- [ ] Must call `formRef.value?.validate()` before form submission
-- [ ] List pages must implement `onActivated()` hook for keep-alive scenarios
-- [ ] API paths must match backend Controller complete paths (prevent PATTERN-R008)
-- [ ] File uploads use RuoYi common upload component; do not implement custom upload
-
----
-
-## 6. 版本历史 / Version History
+## 6. 版本历史
 
 | 版本 / Version | 日期 / Date | 变更内容 / Changes |
 |------|------|---------|

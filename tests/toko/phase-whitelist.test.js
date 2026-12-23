@@ -49,7 +49,7 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
       ]);
     });
 
-    test('各阶段白名单解析结果均 ⊆ 53 技能清单（随包矩阵不失配）', () => {
+    test('各阶段白名单解析结果均 ⊆ 随包技能清单（随包矩阵不失配）', () => {
       for (const phase of ALL_PHASES) {
         for (const projectType of PROJECT_TYPES) {
           const config = getWhitelist(phase, projectType);
@@ -65,7 +65,7 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
   // ==================== B2 IMPL 收敛达标（R1） ====================
 
   describe('B2 IMPL expert 池收敛（R1：18 → 3–4）', () => {
-    test('ruoyi 工程：expert 池 18 → 4（expert-ruoyi 系）', () => {
+    test('ruoyi 工程：expert 池收敛到 4（expert-ruoyi 系）', () => {
       const config = getWhitelist('impl', 'ruoyi');
       assert.equal(config.expert_pool.before, expertDirSkills.length); // 18
       assert.equal(config.expert_pool.after, 4);
@@ -106,7 +106,7 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
       assert.doesNotMatch(source, /writeFileSync|appendFileSync|rmSync|mkdirSync|unlinkSync/);
     });
 
-    test('白名单不缩减 Tier 0 常驻索引（53 技能索引始终全量）', () => {
+    test('白名单不缩减 Tier 0 常驻索引（随包技能索引始终全量）', () => {
       const config = getWhitelist('impl', 'ruoyi');
       const { plan } = assemble({
         phase: 'impl',
@@ -115,7 +115,7 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
         triggeredSkills: ['pdd-implement-feature'],
         whitelist: config.skills
       });
-      assert.equal(plan.tiers.t0.index.length, 53); // 触发层全量常驻（R2/Tier 0）
+      assert.equal(plan.tiers.t0.index.length, manifest.skills.length); // 触发层全量常驻（R2/Tier 0）
     });
   });
 
@@ -269,8 +269,8 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
       }
     });
 
-    test('B2 量化证据：expert_pool 18 → 4（ruoyi）', () => {
-      assert.equal(report.expert_pool.before, 18);
+    test('B2 量化证据：expert 池收敛到 ruoyi 系 4 个（before = 随包 expert 实数）', () => {
+      assert.equal(report.expert_pool.before, expertDirSkills.length); // 3.4.x 为 18，3.6.0 新增 5 专家后为 23
       assert.equal(report.expert_pool.after, 4);
     });
 
@@ -284,7 +284,7 @@ describe('FP-TOKO-011 phase-aware-assembly', () => {
       assert.match(report.m3_note, /FP-TOKO-014/);
     });
 
-    test('unknown 栈报告：impl 行带降级标注且压缩最大（18→0 expert）', () => {
+    test('unknown 栈报告：impl 行带降级标注且压缩最大（expert → 0）', () => {
       const degradedReport = buildAssemblyScaleReport({
         sessionId: 't5-scale-degraded',
         projectType: 'unknown',

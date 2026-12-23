@@ -5,12 +5,20 @@ license: MIT
 compatibility: 已有代码的Bug修复和小范围功能微调
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   lastUpdated: "2026-05-06"
   triggers:
-    - "/fix-bug" | "/修复Bug"
-    - "修复Bug" | "线上问题" | "改一下" | "不对" | "报错"
-    - "显示异常" | "接口404" | "数据不对" | "页面空白"
+    - "/fix-bug"
+    - "/修复Bug"
+    - "修复Bug"
+    - "线上问题"
+    - "改一下"
+    - "不对"
+    - "报错"
+    - "显示异常"
+    - "接口404"
+    - "数据不对"
+    - "页面空白"
 ---
 
 # Bug 修复专家 v2.1 (精简优化版)

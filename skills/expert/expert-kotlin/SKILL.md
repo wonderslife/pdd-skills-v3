@@ -5,12 +5,19 @@ license: MIT
 compatibility: Kotlin 1.9+ / 2.0+，JVM 与 Android 目标
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["kotlin"]
   triggers:
-    - "/kotlin" | "/协程"
-    - "Kotlin" | "coroutine" | "suspend" | "挂起函数"
-    - "Flow" | "StateFlow" | "SharedFlow" | "空安全"
+    - "/kotlin"
+    - "/协程"
+    - "Kotlin"
+    - "coroutine"
+    - "suspend"
+    - "挂起函数"
+    - "Flow"
+    - "StateFlow"
+    - "SharedFlow"
+    - "空安全"
 ---
 
 # Kotlin 语言开发专家 / Kotlin Language Expert

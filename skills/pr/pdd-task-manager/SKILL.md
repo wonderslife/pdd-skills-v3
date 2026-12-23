@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 .pdd/state-{moduleId}.json 状态文件，支持多模块并行执行
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
 ---
 
 # PDD任务管理技能
@@ -24,14 +24,14 @@ PDD任务管理技能提供细粒度的任务清单管理和断点续传能力�
 
 ### 1. 分层任务清单
 任务层级: 模块级(Module) → 功能点级(Feature) → 任务组级(TaskGroup) → 原子任务级(Task)
-示例: ZCCZ-1 → FP-ZCCZ1-001 → database/backend/frontend 任务组 → 具体任务(create-table、generate-entity 等)
+示例: {MODULE}-1 → FP-{MODULE}1-001 → database/backend/frontend 任务组 → 具体任务(create-table、generate-entity 等)
 
 ### 2. 任务状态跟踪
 状态: `pending`(待执行) | `in_progress`(执行中) | `completed`(已完成) | `failed`(失败) | `skipped`(已跳过) | `blocked`(被阻塞)
 转换规则: pending→in_progress(开始) | in_progress→completed(成功) | in_progress→failed(失败) | in_progress→blocked(被阻塞) | failed→in_progress(重试) | pending→skipped(跳过)
 
 ### 3. 断点续传机制
-- **状态文件路径**: 单模块 `.pdd/state.json` | 多模块 `.pdd/state-{moduleId}.json`（如 state-ZCCZ-1.json）
+- **状态文件路径**: 单模块 `.pdd/state.json` | 多模块 `.pdd/state-{moduleId}.json`（如 state-{MODULE}-1.json）
 - **目录结构**: `.pdd/` 下每个模块独立状态文件 + `archive/` 归档已完成模块
 - **并发安全**: 每模块独立状态文件避免冲突 | 文件锁防并发写入 | 状态文件版本控制
 - **内容结构**: version | moduleId | currentPhase/currentFeature/currentTaskGroup/currentTask | progress | taskProgress | retryHistory | checkpoints | context

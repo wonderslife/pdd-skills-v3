@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要多个 OpenSpec Change ID
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
 ---
 
@@ -293,10 +293,10 @@ pdd-pr-batch
 
 ## PR管理规范
 
-详见 [pdd-pr-create SKILL.md](./pdd-pr-create/SKILL.md#pr管理规范)
+详见 [pdd-pr-create SKILL.md](../pdd-pr-create/SKILL.md#pr管理规范)
 
 ---
 
 ## PDD实施规范引用
 
-本Skill遵循PDD框架实施规范，详见 [pdd-framework-design.md 第9章](../docs/pdd-framework-design.md#9-pdd-实施规范)。
+本Skill遵循PDD框架实施规范（历史出处：pdd-framework-design.md 第9章，该文档已不在本仓库）。

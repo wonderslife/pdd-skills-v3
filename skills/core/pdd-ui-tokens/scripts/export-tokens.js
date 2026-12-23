@@ -3,7 +3,7 @@
  * export-tokens.js - 从 ui/DESIGN.md 的 YAML front matter 导出 Web / Android / iOS token 文件
  *
  * 用法:
- *   node skills/core/pdd-ui-tokens/scripts/export-tokens.js --input ui/DESIGN.md --out ui/tokens --platforms web,android,ios
+ *   pdd run-skill-script pdd-ui-tokens scripts/export-tokens.js --input ui/DESIGN.md --out ui/tokens --platforms web,android,ios
  */
 
 import fs from 'fs-extra';

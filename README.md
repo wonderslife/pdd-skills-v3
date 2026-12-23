@@ -1,8 +1,28 @@
-# PDD-Skills v3.6.0
+# PDD-Skills v3.6.5
 
-> 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**60 个技能**、**18 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **跨端 UI 设计闭环**（`pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review`）与 **Swift 原生 iOS 支持**；**Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
+> 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**60 个技能**（58 个随 npm 分发）、**24 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **跨端 UI 设计闭环**（`pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review`）与 **Swift 原生 iOS 支持**；**Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
 >
-> **English**: End-to-end automation platform from PRD to code delivery — **7 Phases**, **53 Skills**, **14 Bug Patterns**, **30 PRD Rules**, **4-Level Quality Gates**; new **Token Optimization & Streaming Model Adaptation (v3.5.0)**: CAG context assembly, PSE unified streaming events, MSSA model adapters, budget streaming closure
+> **English**: End-to-end automation platform from PRD to code delivery — **7 Phases**, **60 Skills** (58 shipped via npm), **24 Bug Patterns**, **30 PRD Rules**, **4-Level Quality Gates**; new **Token Optimization & Streaming Model Adaptation (v3.5.0)**: CAG context assembly, PSE unified streaming events, MSSA model adapters, budget streaming closure
+
+### 关键数据 / Key Stats（自动生成，勿手改）
+
+<!-- stats:start -->
+<!-- 本块由 scripts/gen-docs-stats.js 从 package.json / skills/ / config/*.yaml 自动统计生成，请勿手工修改 -->
+
+| 指标 | 值 | 来源 |
+|------|----|------|
+| 当前版本 | v3.6.5 | `package.json` |
+| 技能总数 | 58 | `skills/*/*/SKILL.md` |
+| core | 14 | `skills/core/*/SKILL.md` |
+| expert | 23 | `skills/expert/*/SKILL.md` |
+| openspec | 10 | `skills/openspec/*/SKILL.md` |
+| pr | 7 | `skills/pr/*/SKILL.md` |
+| entropy | 4 | `skills/entropy/*/SKILL.md` |
+| 随 npm 分发的技能 | 58 | `package.json#files`（skills/ 全量） |
+| Bug 模式 | 24 | `config/bug-patterns.yaml` |
+| PRD 规则 | 30（阻断 12） | `config/prd-rules.yaml` |
+| SKILL.md `metadata.version` 与包版本一致 | 58/58 | `skills/**/SKILL.md` frontmatter |
+<!-- stats:end -->
 
 ***
 
@@ -69,8 +89,8 @@
 | 行为塑造 / Behavior Shaping | ❌                  | ❌                 | ✅ **Iron Law + Red Flags**       |
 | 质量门禁 / Quality Gates    | 弱 / Weak           | 强 / Strong        | ✅ **5维评分 + Linter / 5D Scoring** |
 | 可视化监控 / Visualization   | ❌                  | ❌                 | ✅ **PDD Visual Manager**         |
-| 插件扩展 / Plugins          | 有限 / Limited       | 有限 / Limited      | ✅ **沙箱隔离插件系统 / Sandbox Plugins** |
-| 多协议 / Multi-Protocol    | 单一 / Single        | 无 / None          | ✅ **REST + MCP + gRPC**          |
+| 插件扩展 / Plugins          | 有限 / Limited       | 有限 / Limited      | 🧪 沙箱插件体系（实验性：同进程 Proxy 封装，子进程隔离规划中） |
+| 多协议 / Multi-Protocol    | 单一 / Single        | 无 / None          | ✅ **REST + MCP** ＋ 🧪 gRPC（实验性，CLI 暴露规划中）          |
 
 ***
 
@@ -78,11 +98,11 @@
 
 ### 🎯 七大能力矩阵 / Seven Capability Matrix
 
-> **English**: **PDD-Skills v3.2.1 Capability Panorama**
+> **English**: **PDD-Skills v3.6.5 Capability Panorama**
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│                       PDD-Skills v3.2.1 能力全景图 / Capability Panorama        │
+│                       PDD-Skills v3.6.5 能力全景图 / Capability Panorama        │
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                 │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐                        │
@@ -115,16 +135,16 @@
 
 | 指标 / Metric                      | 数值 / Value                                                                                                      |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **版本 / Version**                 | **v3.2.1**                                                                                                      |
+| **版本 / Version**                 | **v3.6.5**                                                                                                      |
 | **核心技能 / Core Skills**           | 16 个（含跨端 UI 闭环：`pdd-design-spec` / `pdd-ui-tokens` / `pdd-ui-prototype`）                                                               |
 | **专家技能 / Expert Skills**         | **23 个**（安全/性能/MySQL/若依/若依权限/Activiti/Vue3/微服务/Bug修复/测试用例建模/测试执行/架构/工程/系统/**Kotlin/Android/Jetpack/Android测试/Swift/iOS/SwiftUI/iOS测试/UI审查**） |
 | **熵减技能 / Entropy Skills**        | 4 个（审计 + 架构约束 + 代码质量 + 自动重构）；扫描器支持 **JS/TS/Python/Java**，评分按 **KLOC 密度归一化**                                     |
 | **OpenSpec技能 / OpenSpec Skills** | 10 个（变更管理全生命周期 / Full Lifecycle）                                                                                |
 | **PR技能 / PR Skills**             | 7 个（模板引擎 + 多轮审查 + PR创建/审查/合并/批量/任务管理）                                                                           |
-| **Bug模式库 / Bug Patterns**        | 14 个（7通用 + 7若依专用），集中式管理 `config/bug-patterns.yaml`                                                              |
-| **PRD规则 / PRD Rules**            | 30 条（6大类 / 6 Categories），集中式管理 `config/prd-rules.yaml`，其中 7 条为阻断规则                                              |
+| **Bug模式库 / Bug Patterns**        | 24 个（7通用 + 13若依专用 + 4通用增强），集中式管理 `config/bug-patterns.yaml`                                                       |
+| **PRD规则 / PRD Rules**            | 30 条（6大类 / 6 Categories），集中式管理 `config/prd-rules.yaml`，其中 12 条为阻断规则（severity: error）                          |
 | **质量门控 / Quality Gates**         | 4级（Blocker/Critical/Warning/Info）+ 0-100评分 + **静默失效防护**（跳过≠通过，豁免必计数）                                            |
-| **协议支持 / Protocols**             | RESTful + MCP + gRPC + SSE                                                                                      |
+| **协议支持 / Protocols**             | RESTful + MCP + SSE ＋ gRPC（实验性，CLI 暴露规划中）                                                            |
 | **SDK 语言 / SDK Languages**       | JavaScript + Python                                                                                             |
 
 ***
@@ -255,9 +275,9 @@ pdd vm export --format csv # 导出数据 / Export data
 
 ### Phase 2: 核心能力增强 / Core Capabilities
 
-14 个核心技能 + 五大行为塑造机制。
+16 个核心技能（其中 2 个非软件工程技能不随 npm 分发）+ 五大行为塑造机制。
 
-> **English**: 14 core skills + 5 behavior shaping mechanisms.
+> **English**: 16 core skills (2 non-software ones excluded from the npm package) + 5 behavior shaping mechanisms.
 
 #### 核心技能列表 / Core Skills List
 
@@ -274,9 +294,9 @@ pdd vm export --format csv # 导出数据 / Export data
 | `pdd-doc-change`            | 变更文档管理 / Document change management                                        | ✅              |
 | `pdd-doc-gardener`          | 文档清理与维护 / Document maintenance                                             | ✅              |
 | `pdd-entropy-reduction`     | 技术债务治理 / Technical debt governance                                         | ✅              |
-| `official-doc-writer`       | 党政机关公文生成 / Official document generation                                    | ✅              |
-| `traffic-accident-assessor` | 交通事故定责辅助评估 / Traffic accident liability assessment                         | ✅              |
 | `pdd-vm`                    | PDD Visual Manager 可视化监控 / Visual monitoring                               | ✅              |
+
+> 注：`official-doc-writer`（公文生成）与 `traffic-accident-assessor`（交通事故评估）为非软件工程技能，2026-12-23 起移出技能体系至 `extensions/`（不随 npm 分发，捆绑的商业字体与测试样本已移除，字体改由 `install_fonts.py` 从系统获取）。
 
 ### Phase 3: 专家系统扩展 / Expert Systems
 
@@ -442,7 +462,7 @@ PluginBase (抽象基类 / Abstract Base)
 
 ```
 skills/
-├── core/                    # 14 个核心技能 / 14 Core Skills (必装 / Required)
+├── core/                    # 16 个核心技能 / 16 Core Skills (必装 / Required)
 │   ├── pdd-main/           # 主协调器 / Main coordinator
 │   ├── pdd-ba/             # 业务分析 / Business analysis
 │   ├── pdd-extract-features/   # 特征提取 / Feature extraction
@@ -454,9 +474,11 @@ skills/
 │   ├── pdd-doc-change/         # 变更文档 / Document change
 │   ├── pdd-doc-gardener/       # 文档维护 / Document maintenance
 │   ├── pdd-entropy-reduction/  # 技术债务 / Technical debt
-│   ├── official-doc-writer/    # 公文生成 / Official documents
-│   ├── traffic-accident-assessor/ # 交通事故评估 / Traffic accident assessor
 │   └── pdd-vm/                 # 可视化监控 / Visual monitoring
+│
+├── extensions/              # 非软件工程扩展技能 / Non-software extensions (不随 npm 分发)
+│   ├── official-doc-writer/    # 公文生成 / Official documents
+│   └── traffic-accident-assessor/ # 交通事故评估 / Traffic accident assessor
 │
 ├── expert/                  # 专家技能 / Expert Skills (18个)
 │   ├── expert-security/    # 安全审计 / Security audit
@@ -648,7 +670,7 @@ skills/core/pdd-design-spec/
 
 | 配置文件 / Config File                | 用途 / Purpose                                       | 消费方 / Consumers                                                                                 |
 | --------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `config/bug-patterns.yaml`        | Bug模式库（14个模式 / 14 patterns）                        | pdd-code-reviewer, pdd-verify-feature, pdd-implement-feature, pdd-template-engine, expert-ruoyi |
+| `config/bug-patterns.yaml`        | Bug模式库（24个模式 / 24 patterns）                        | pdd-code-reviewer, pdd-verify-feature, pdd-implement-feature, pdd-template-engine, expert-ruoyi |
 | `config/prd-rules.yaml`           | PRD检测规则（30条 / 30 rules，其中 7 条为阻塞规则 / 7 blocking）   | pdd-linter, run-linters.js                                                                      |
 | `config/gate-config.yaml`         | 质量门控配置（4级 / 4 levels + `grade_thresholds` A\~D 分档） | gate-engine.js                                                                                  |
 | **`config/test-actions.yaml`**    | **测试动作库（30+ 动作 / 30+ actions）**                    | **testcase-modeler, testcase-agent**                                                            |
@@ -850,7 +872,7 @@ export BASE_URL="http://your-system"
 "帮我写个统一门户登录的测试用例"
 
 # 方式 2：自然语言描述操作流程
-"先打开 uniportal.sjjk.com.cn，然后用 yuanye/yuanye 登录，验证首页是否正常显示"
+"先打开 uniportal.sjjk.com.cn，然后用 your_username/your_password 登录，验证首页是否正常显示"
 
 # 方式 3：场景化需求
 "实习生不会写代码，帮我录制一下资产评估核准的申请流程"
@@ -1651,16 +1673,15 @@ pdd-skills-v3/
 │   ├── iteration/              # 迭代优化 / Iteration
 │   └── vm/                     # ★ PDD Visual Manager (~38 文件 / files)
 │
-├── skills/                     # 技能文件 / Skill Files (53 个)
-│   ├── core/                   # 14 个核心技能 / Core Skills
+├── skills/                     # 技能文件 / Skill Files (60 个)
+│   ├── core/                   # 16 个核心技能 / Core Skills
 │   │                           #   pdd-main · pdd-ba · pdd-extract-features
 │   │                           #   pdd-generate-spec · pdd-design-spec ★v3.3.0
 │   │                           #   pdd-implement-feature · pdd-verify-feature
 │   │                           #   pdd-code-reviewer · pdd-doc-change
 │   │                           #   pdd-doc-gardener · pdd-entropy-reduction
-│   │                           #   pdd-vm · official-doc-writer
-│   │                           #   traffic-accident-assessor
-│   ├── expert/                 # 18 个专家技能 / Expert Skills（含 4 个 Android 专家 ★v3.4.0-dev）
+│   │                           #   pdd-vm
+│   ├── expert/                 # 23 个专家技能 / Expert Skills（含 4 个 Android 专家 ★v3.4.0-dev）
 │   ├── entropy/                # 4 个熵减技能 / Entropy Skills
 │   ├── openspec/               # 10 个 OpenSpec 技能 / OpenSpec Skills
 │   └── pr/                     # 7 个 PR 技能 / PR Skills
@@ -1682,7 +1703,7 @@ pdd-skills-v3/
 │
 ├── templates/                  # 项目模板 / Project Templates
 ├── config/                     # 配置中心 / Configuration Center (Single Source of Truth)
-│   ├── bug-patterns.yaml      # Bug模式库 / Bug Patterns (14个模式)
+│   ├── bug-patterns.yaml      # Bug模式库 / Bug Patterns (24个模式)
 │   ├── prd-rules.yaml         # PRD检测规则 / PRD Rules (30条)
 │   ├── gate-config.yaml       # 质量门控配置 / Quality Gates (4级)
 │   ├── bpmn-rules.yaml        # BPMN校验规则 / BPMN Rules
@@ -1692,7 +1713,7 @@ pdd-skills-v3/
 │   ├── ruff.toml              # Python Ruff配置
 │   └── sqlfluff.cfg           # SQL SQLFluff配置
 ├── hooks/                      # Hook 配置 / Hook Configuration
-└── package.json                # v3.1.2
+└── package.json                # v3.6.5
 ```
 
 ***
@@ -1933,11 +1954,11 @@ python skills/core/pdd-entropy-reduction/scripts/entropy_scan.py \
 ***
 
 <p align="center">
-  <b>PDD-Skills v3.6.0 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
+  <b>PDD-Skills v3.6.5 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
   <br>
   <b>Let AI be your full-time pair programming partner 🤖</b>
 </p>
 
 <p align="center">
-  <sub>53 Skills ✅ · 14 Bug Patterns ✅ · 30 PRD Rules ✅ · 4-Level Gate ✅ · 4 Entropy Skills ✅ · ★ Testcase System ✅ · ★ Token Optimization & Streaming ✅</sub>
+  <sub>60 Skills ✅ · 24 Bug Patterns ✅ · 30 PRD Rules ✅ · 4-Level Gate ✅ · 4 Entropy Skills ✅ · ★ Testcase System ✅ · ★ Token Optimization & Streaming ✅</sub>
 </p>

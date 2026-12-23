@@ -1,11 +1,11 @@
 ---
 name: pdd-main
-description: "PRD驱动开发的主入口Skill，协调pdd-ba/实现/审查等子技能完成从需求分析到代码交付的全流程。当用户基于PRD文档开发功能、从需求文档生成代码、执行PDD方法论、开发业务模块、'搞个功能'、'开发ZCCZ'时触发。支持中文触发：PRD驱动开发、PDD开发、功能开发、启动PDD、开发ZCCZ、搞个功能。"
+description: "PRD驱动开发的主入口Skill，协调pdd-ba/实现/审查等子技能完成从需求分析到代码交付的全流程。当用户基于PRD文档开发功能、从需求文档生成代码、执行PDD方法论、开发业务模块、'搞个功能'时触发。支持中文触发：PRD驱动开发、PDD开发、功能开发、启动PDD、开发新模块、搞个功能。"
 license: MIT
 compatibility: Requires complete PRD document system
 metadata:
   author: neuqik@hotmail.com
-  version: "3.6"
+  version: "3.6.5"
 ---
 
 # PDD Main / PDD主入口 - PRD驱动开发编排器
@@ -45,7 +45,7 @@ pdd-main 依据用户输入自动路由两种模式：
 ## 工作步骤
 
 ### Step 1 解析输入与发现PRD文档
-- **Mode A 模块编号自动发现**: 输入`ZCCZ-2`→扫描`docs/business-analysis/`匹配目录名→自动聚合设计文档
+- **Mode A 模块编号自动发现**: 输入`{MODULE}-{N}`（如 ZCCZ-2 形式，真实示例见 `examples/ruoyi-asset-demo/`）→扫描`docs/business-analysis/`匹配目录名→自动聚合设计文档
 - **Mode B 手动指定文档**: 指定单个/多个设计文档路径(逗号或换行分隔)或目录(自动发现所有.md)
 - **标准PRD结构**: `docs/business-analysis/{business-domain}/`含 PRD-{module}.md | UseCase-{module}.md | BusinessFlow-{module}.md | StateDiagram-{module}.md | SequenceDiagram-{module}.md(可选) | FormDesign/(可选)
 
@@ -65,7 +65,7 @@ pdd-ba(5W1H/MECE/CRUD) → pdd-extract-features(feature-matrix.md) → **等待�
 pdd-generate-spec(spec.md+checklist.md) → 架构咨询(按需) → **等待用户审核**接口设计/数据模型/业务逻辑/测试用例
 
 ### Step 8.1 生成代码目录结构
-**⚠️ 重要原则**: 新业务功能应创建独立Maven模块(命名`asset-{business-domain}`)，不要放在`asset-system`。模块编号→代码路径映射与前后端目录结构详见 `references/code-structure.md`。
+**⚠️ 重要原则**: 新业务功能应创建独立业务模块（命名遵循项目约定，如 `{project}-{business-domain}`），不要混入系统管理模块。模块编号→代码路径映射与前后端目录结构详见 `references/code-structure.md`；真实项目示例见仓库 `examples/ruoyi-asset-demo/`。
 
 ### Step 9 循环实现每个功能
 每功能(按P0→P1→P2): a.实现(pdd-implement-feature)→b.工程师执行(software-engineer)→c.专家咨询(按需)→d.代码审查(pdd-code-reviewer)→e.架构审查(按需)→f.处理审查结果(无Critical继续/有Critical修复重审)→g.功能验证(pdd-verify-feature)→h.处理验收结果(通过→完成|有条件通过→修复重验|未通过→重新开发)
@@ -101,7 +101,7 @@ pdd-generate-spec(spec.md+checklist.md) → 架构咨询(按需) → **等待用
 
 ## PDD实现规范
 
-完整规范见 [pdd-framework-design.md 第9章](../docs/pdd-framework-design.md#9-pdd-implementation-specification)。核心规范摘要(技能边界/上下文传递/人工审核/错误处理/PR管理/文档系统)与断点续传详见 `references/pdd-implementation-spec.md`。
+完整规范的历史出处为 pdd-framework-design.md 第9章（该文档已不在本仓库）。核心规范摘要(技能边界/上下文传递/人工审核/错误处理/PR管理/文档系统)与断点续传详见 `references/pdd-implementation-spec.md`。
 
 ## Iron Law / 核心铁律
 
@@ -131,7 +131,7 @@ pdd-generate-spec(spec.md+checklist.md) → 架构咨询(按需) → **等待用
 ### Layer 1: 输入防护
 - **INPUT-PDD-001**: PRD路径不存在或无.md → 🔴 CRITICAL → 终止并提示检查路径
 - **INPUT-PDD-002**: 模块编号格式不符 → 🟡 WARN → 提示确认，支持手动指定路径
-- **INPUT-PDD-003**: 缺少PRD文档(唯一必填) → 🔴 CRITICAL → 提示至少提供PRD
+- **INPUT-PDD-003**: 开发模式下缺少PRD文档(唯一必填) → 🔴 CRITICAL → 提示至少提供PRD。**维护模式豁免**：Bug描述/报错信息即有效输入，转交 expert-bug-fixer 处理，不要求 PRD
 
 ### Layer 2: 执行防护
 - **EXEC-PDD-001**: 在pdd-main直接写代码 → 🔴 CRITICAL → 阻止并委托实现类技能

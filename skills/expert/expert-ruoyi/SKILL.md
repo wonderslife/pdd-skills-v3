@@ -5,12 +5,20 @@ license: MIT
 compatibility: 若依框架项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   triggers:
-    - "/ruoyi" | "/若依"
-    - "若依框架" | "RuoYi" | "权限配置" | "菜单路由"
-    - "@PreAuthorize" | "@DataScope" | "sys_menu"
-    - "代码生成器" | "代码生成" | "权限校验"
+    - "/ruoyi"
+    - "/若依"
+    - "若依框架"
+    - "RuoYi"
+    - "权限配置"
+    - "菜单路由"
+    - "@PreAuthorize"
+    - "@DataScope"
+    - "sys_menu"
+    - "代码生成器"
+    - "代码生成"
+    - "权限校验"
 ---
 
 # 若依框架开发专家
@@ -117,7 +125,7 @@ metadata:
 - **样式方案**: `docs/plans/若依框架样式修改方案.md`
 - **数据库**: mysql6.sqlpub.com:3311/asset_ruoyi
 
-历史问题参考：菜单路由配置问题(新增页面404→需在sys_menu配置) | API方法命名规范问题(前后端命名不一致→设计文档先行) | FP-ZCCZ1-001 Code Review(缺少参数校验/XSS/数据权限→添加@Validated/@Xss/@DataScope)。
+历史问题参考：菜单路由配置问题(新增页面404→需在sys_menu配置) | API方法命名规范问题(前后端命名不一致→设计文档先行) | 业务功能Code Review典型案例(缺少参数校验/XSS/数据权限→添加@Validated/@Xss/@DataScope，完整案例见仓库 `examples/ruoyi-asset-demo/`)。
 
 ## 10. 外部参考文档
 

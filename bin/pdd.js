@@ -84,12 +84,14 @@ program
 program
   .command('generate')
   .description('基于开发规格生成代码')
-  .option('-s, --spec <path>', '规格文件路径', 'dev-specs/spec.md')
+  .option('-s, --spec <path>', '规格文件路径（默认: .pdd/config.yaml 的功能规格目录，回退 specs/features/spec.md）')
   .option('-o, --output <dir>', '输出目录', './generated')
   .option('-f, --feature <name>', '指定功能点名称')
   .option('--dry-run', '仅显示将要执行的操作，不实际生成')
   .action(async (options) => {
     const { generateCode } = await import('../lib/generate.js');
+    const { resolveSpecFile } = await import('../lib/utils/project-config.js');
+    options.spec = resolveSpecFile(process.cwd(), options.spec);
     console.log(chalk.blue('\n🔨 基于开发规格生成代码...\n'));
     await generateCode(options);
     console.log(chalk.green('\n✅ 代码生成完成!'));
@@ -138,9 +140,13 @@ program
   .command('cso')
   .description('CSO分析 - 评估技能触发准确率和Token效率')
   .option('-c, --category <name>', '分析指定分类')
-  .option('--token-analyze', 'Token效率分析模式')
-  .option('--fix', '自动优化description和triggers')
+  .option('--token-analyze', 'Token效率分析模式（等价于 pdd token）')
   .action(async (options) => {
+    if (options.tokenAnalyze) {
+      const { analyzeTokenEfficiency } = await import('../scripts/token-analyzer.js');
+      await analyzeTokenEfficiency(options.category);
+      return;
+    }
     const { analyzeAllSkills, printCSOReport } = await import('../scripts/cso-analyzer.js');
     const results = await analyzeAllSkills(options.category);
     printCSOReport(results);
@@ -580,6 +586,42 @@ program
         console.log(report);
       }
     }
+  });
+
+// === run-skill-script 子命令：技能脚本的可移植调用 ===
+// `pdd init` 会把技能目录拍平复制到宿主技能目录（如 .trae/skills/<skill>/），
+// SKILL.md 中硬编码的仓库路径 skills/<cat>/<skill>/scripts/x.js 在消费者项目中不可用，
+// 统一经本命令定位：项目技能目录（.pdd/config.yaml ide.skills_dir 或 .trae/.claude/.cursor/.codex/.skills）
+// → pdd 安装目录。脚本参数原样透传，退出码透传。
+program
+  .command('run-skill-script <skill> <script> [args...]')
+  .description('运行技能自带脚本（自动在项目技能目录与 pdd 安装目录中定位，参数原样透传）')
+  .allowUnknownOption()
+  .action(async (skill, command, args) => {
+    const { runSkillScript } = await import('../lib/run-skill-script.js');
+    process.exitCode = await runSkillScript(process.cwd(), skill, command, args);
+  });
+
+// === assemble 子命令：CAG 上下文装配网关 CLI 接线（FP-TOKO-003/004/011） ===
+// 把 lib/context-assembly 从"仅单测可达"变为 CLI 可达：阶段白名单收敛、Tier 0 预算红线
+//（TIER_OVERFLOW 拒绝装配）、工件摘要化（digest → Tier 3）、报价单输出/落盘。
+program
+  .command('assemble')
+  .description('CAG 上下文装配：产出 Tier 0/1/2/3 装配计划与报价单（manifest）')
+  .requiredOption('--phase <phase>', '装配阶段（analysis/design/impl/review/verify）')
+  .option('--session <id>', '会话 ID（Tier 1/2 不可逆并集按会话聚合；CLI 单进程内存态）', 'cli-default')
+  .option('--family <family>', 'tokenizer family（FP-TOKO-001，缺省 openai）', 'openai')
+  .option('--project-type <type>', '工程类型（提供时注入阶段白名单，FP-TOKO-011）')
+  .option('--triggered <skills>', '触发命中的技能名，逗号分隔')
+  .option('--tier2 <refs>', 'Tier 2 引用 "{skill}/{references/...}"，逗号分隔')
+  .option('--artifact <spec>', '工件 ref=文件路径（经 FP-TOKO-004 摘要化后进 Tier 3），可与 --digest 配对多次逗号分隔')
+  .option('--digest <profile>', 'Digest Profile（contract-report/health-report/route-table），--artifact 必配')
+  .option('--plan-out <path>', '装配计划 JSON 落盘路径')
+  .option('--manifest-out <path>', '报价单 JSON 落盘路径')
+  .option('--json', 'stdout 输出完整 manifest JSON')
+  .action(async (options) => {
+    const { runAssembleCommand } = await import('../lib/assemble-cli.js');
+    process.exitCode = await runAssembleCommand(options);
   });
 
 program.parse();

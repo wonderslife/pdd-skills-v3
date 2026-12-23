@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires specification generation to be completed first
 metadata:
   author: neuqik@hotmail.com
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
 ---
 
@@ -16,25 +16,25 @@ metadata:
 
 ## 技能集成
 - **software-engineer**：代码实现、单元测试、重构、缺陷修复
-- **专家（按需）**：expert-ruoyi（若依）、expert-activiti（工作流/BPMN）、expert-mysql（SQL）、expert-code-quality（质量）
+- **专家（按栈委派）**：expert-ruoyi（若依）、expert-springcloud（Spring 微服务）、expert-vue3（Vue3 前端）、expert-activiti（工作流/BPMN）、expert-mysql（SQL）、expert-kotlin/expert-android/expert-jetpack（Android/Kotlin）、expert-swift/expert-ios/expert-swiftui（iOS/Swift）、expert-code-quality（质量）
 
 ## 流程步骤
-1. **读取开发规格**：从 `dev-specs/FP-{序号}/spec.md` 读接口/数据模型/业务逻辑/测试用例
+1. **读取开发规格**：从功能规格目录读 `FP-{module}-{NNN}-{name}/spec.md`（目录以 `.pdd/config.yaml` 的 `pdd.features.output_dir` 为准，默认 `specs/features/`）——接口/数据模型/业务逻辑/测试用例
 2. **读取界面设计规范（前端前置，v3.3.0）**：检查项目根 `ui/DESIGN.md` 是否存在——存在则前端编码前必须通读：颜色 token、状态色板（状态→色族映射）、间距密度（4px 基准）、组件模式、Element Plus `--el-*` 变量覆盖；生成的前端必须与 DESIGN.md 对齐，状态值显示用「彩色圆点+中性文字」而非色字。不存在则输出一次提示 `未找到 ui/DESIGN.md，建议先运行 /pdd-design-spec 生成界面设计规范`（WARN，不阻塞后端实现）
 3. **上下文注入（关键）**：生成代码前扫描项目已有代码，避免孤岛效应——扫描 models/ 的Model、api/ 的路由、schemas/ 的Schema、`config/bug-patterns.yaml` 的Bug模式、PRD命名约定；建立{后端路径→前端调用文件}映射、{状态值→使用文件}映射。确保 new代码正确import、路由不冲突、Schema字段一致、前端API路径与后端Controller一致、新增状态值各映射文件同步（防 PATTERN-C4/C3/002/R008/R011）。
 4. **读取验收标准**：checklist.md
 5. **确定实现顺序**：数据模型→数据库脚本→后端接口→前端页面
 6. **生成数据库脚本**：SQL 含审计字段 create_time/update_time/create_by/update_by/del_flag/status
-7. **生成后端代码**（委托 software-engineer）：Domain(@Data/@TableName) | Mapper(@Mapper/BaseMapper) | Service(@Service/ServiceImpl) | Controller(@RestController/@RequestMapping)
+7. **生成后端代码**（委托 software-engineer，按项目技术栈分层：实体/数据访问/服务/控制器）：Java/若依栈注解与分层参考 expert-ruoyi（@Data/@TableName/@Mapper/BaseMapper/@RestController），Spring 微服务参考 expert-springcloud，Kotlin/Android 参考 expert-kotlin，iOS/Swift 参考 expert-swift；命名与注解以项目现有同类模块为准
 8. **生成前端代码**（委托 software-engineer，遵循 DESIGN.md）：API(request封装) | Vue组件——布局密度/间距用 DESIGN.md spacing token、状态标签用状态色板映射表、交互模式用 pattern-library 对应模式
 9. **实现业务逻辑**：处理流程/校验规则/状态转换/异常处理
-10. **微验证（关键）**：每完成一个功能点立即执行（约30秒）——①后端启动 `python -m uvicorn app.main:app --reload` 无报错 ②`GET /docs` 可见Swagger ③Schema创建+查询各1次确认datetime/Enum序列化 ④`npm run build` 无报错 ⑤`curl GET /{module}/options` 返回非空。失败必须立即修复，不得继续下一个功能点。
+10. **微验证（关键）**：每完成一个功能点立即执行（约30秒），命令随所选技术栈——①后端启动无报错（如 Spring Boot `mvn spring-boot:run`、FastAPI `python -m uvicorn app.main:app --reload`、若依 `mvn compile`）②API 文档/健康检查可达（如 Swagger `/docs`、SpringDoc swagger-ui）③数据模型创建+查询各 1 次确认序列化（datetime/Enum 等）④前端栈执行 `npm run build` 无报错 ⑤核心查询接口返回非空。失败必须立即修复，不得继续下一个功能点。
 11. **运行完整测试**：单元/接口/集成测试
 12. **更新验收状态**：更新 checklist.md
 13. **生成验收报告**：业务验收/技术验收/问题日志/结论
 
 ## 代码标准
-- 后端：类名PascalCase、方法camelCase、常量UPPER_SNAKE_CASE、Javadoc注释
+- 后端：类名PascalCase、方法camelCase、常量UPPER_SNAKE_CASE、文档注释按栈选用（Javadoc/docstring/KDoc）
 - 前端：组件PascalCase、方法camelCase、CSS类kebab-case、ES6+
 - software-engineer 标准：先读现有代码风格、错误处理优先、保持最小化、PR-ready
 
@@ -45,7 +45,7 @@ metadata:
 - 错误分级：Critical(阻塞)/Warning(非阻塞)/Suggestion(可选)
 - 重试策略：每功能点最多3次，超限暂停等人工决策
 - 回退：code-reviewer审查失败→返回重新实现；verify-feature验证失败→返回重新验证
-- 失败记录：`dev-specs/FP-{模块}-{序号}/review-report.md`（时间/阶段/原因/次数/日志）
+- 失败记录：`<功能规格目录>/FP-{module}-{NNN}-{name}/review-report.md`（目录以 `.pdd/config.yaml` 为准；时间/阶段/原因/次数/日志）
 
 ## Guardrails
 - 代码符合项目标准；实现规格所有接口与异常；通过全部验收项才算完成；变更后同步更新规格文档
@@ -61,13 +61,13 @@ metadata:
 7. **微验证即时反馈**：每功能点必须微验证，不得跳过。
 8. **Bug模式库约束**：遵守 `config/bug-patterns.yaml`，已知陷阱不重复触犯。
 9. **设计规范对齐（v3.3.0）**：`ui/DESIGN.md` 存在时前端必须对齐其 token/状态色/密度/模式；不得凭感觉自造颜色与间距。
-- 违规：❌功能蔓延 ❌不调expert-ruoyi ❌只写正常流程 ❌命名风格不一致 ❌写完才运行发现编译错 ❌不扫已有代码 ❌跳过微验证 ❌datetime声明为str(PATTERN-001) ❌/options在/{id}后(PATTERN-002) ❌无视DESIGN.md自造样式
-- 合规：✅按spec接口列表逐一实现 ✅调expert-ruoyi ✅Service方法开头校验参数 ✅先读TransferApplyController保持风格 ✅逐个Controller方法测试 ✅生成前扫models/、schemas/ ✅每功能点微验证 ✅datetime用field_serializer ✅/options在/{id}前 ✅前端编码前先读ui/DESIGN.md
+- 违规：❌功能蔓延 ❌不按栈调对应expert ❌只写正常流程 ❌命名风格不一致 ❌写完才运行发现编译错 ❌不扫已有代码 ❌跳过微验证 ❌datetime/枚举声明为str(PATTERN-001) ❌/options在/{id}后(PATTERN-002) ❌无视DESIGN.md自造样式
+- 合规：✅按spec接口列表逐一实现 ✅按栈调对应expert ✅服务层方法开头校验参数 ✅先读同类Controller/模块保持风格 ✅逐个接口方法测试 ✅生成前扫数据模型/路由 ✅每功能点微验证 ✅datetime用框架推荐的序列化处理 ✅/options在/{id}前 ✅前端编码前先读ui/DESIGN.md
 
 ## Rationalization 陷阱
 - "规格偏离"：实现逐渐偏离规格→建立实现清单逐项打勾对照
 - "框架硬扛"：反复尝试不求助→"3次尝试规则"，3次未解决必须调expert
-- "快乐路径"：只实现正常流程→每个public方法必须有try-catch
+- "快乐路径"：只实现正常流程→参数校验/边界/异常路径与正常路径同等实现；异常交给项目统一异常处理机制，禁止在每个方法内 try-catch 吞异常
 - "风格割裂"：新代码与项目风格不一致→"先读后写"
 
 ## Red Flags 红旗

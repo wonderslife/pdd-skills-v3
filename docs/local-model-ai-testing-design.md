@@ -763,8 +763,8 @@ User:   页面元素: {elements}
 
 | 变量名 | 默认值 | 说明 |
 |--------|--------|------|
-| `TEST_USER` | `yuanye` | 测试账号用户名 |
-| `TEST_PASS` | `yuanye` | 测试账号密码 |
+| `TEST_USER` | `your_username` | 测试账号用户名 |
+| `TEST_PASS` | `your_password` | 测试账号密码 |
 | `TEST_PROJECT_NAME` | `AI自动测试项目-001` | 测试项目名称 |
 | `TEST_AMOUNT` | `1000000` | 测试金额（资产评估场景） |
 

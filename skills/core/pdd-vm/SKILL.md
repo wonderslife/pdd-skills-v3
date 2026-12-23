@@ -5,12 +5,22 @@ license: MIT
 compatibility: PDD-Skills v3.0+ 项目
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   triggers:
-    - "/vm" | "/dashboard" | "/tui"
-    - "可视化监控" | "Dashboard" | "看板" | "TUI"
-    - "项目状态" | "流水线" | "质量评分" | "pdd vm"
-    - "Web Dashboard" | "Terminal TUI" | "SSE"
+    - "/vm"
+    - "/dashboard"
+    - "/tui"
+    - "可视化监控"
+    - "Dashboard"
+    - "看板"
+    - "TUI"
+    - "项目状态"
+    - "流水线"
+    - "质量评分"
+    - "pdd vm"
+    - "Web Dashboard"
+    - "Terminal TUI"
+    - "SSE"
 ---
 
 # PDD Visual Manager / PDD 可视化监控
@@ -105,3 +115,32 @@ Project (业务项目)
 > PDD Visual Manager 用于可视化监控使用 PDD 方法开发的**业务项目**的运行状态，而非管理 PDD-Skills 自身的开发任务。
 
 Web Dashboard 和 Terminal TUI 共享同一数据模型和 API 层，可根据使用场景自由切换。
+
+## Iron Law / 核心铁律
+
+1. **真实数据源**: 展示数据必须来自 provider/状态文件的真实读取结果，不得用 mock 数据冒充真实项目状态（示例数据必须显式标注为模拟）。
+2. **监控只读**: VM 是只读监控面，不写项目状态文件、不改业务数据；状态变更只能由各阶段技能落盘。
+3. **缺失显式化**: 数据缺失必须显示"缺失/未采集"，不得静默渲染 0 或空表误导判断。
+
+## Rationalization Table / 合理化防御表
+
+| 陷阱 | 正确做法 |
+|------|---------|
+| "演示时用假数据好看" | 示例数据显式标注"模拟"，不与真实状态混排 |
+| "接口失败就显示 0 吧" | 失败/缺失显示为缺失态，0 是一个真实值不是兜底值 |
+| "顺手把状态文件修一下" | VM 只读，状态修复交回对应阶段技能 |
+| "刷新慢就多轮询几次" | 遵循配置的刷新间隔，轮询风暴会拖慢被监控项目 |
+
+## Red Flags / 三层防御体系
+
+### Layer 1: 输入防护
+- 状态文件不存在或格式损坏 → 🟡 WARN → 显示初始化引导，不伪造空面板
+- 非本项目目录启动 VM → 🔴 CRITICAL → 终止并提示先执行 pdd init
+
+### Layer 2: 执行防护
+- provider 读取异常被 try/catch 吞掉后渲染旧数据 → 🟡 WARN → 显式标注数据时间戳与失效态
+- 界面层内置真实业务数据 → 🔴 CRITICAL → 全部改为 provider 数据源
+
+### Layer 3: 输出防护
+- 面板出现无法溯源的数字 → 🔴 CRITICAL → 逐项核对数据源后重新渲染
+- 导出数据与面板展示不一致 → 🔴 CRITICAL → 修复同源后再交付导出

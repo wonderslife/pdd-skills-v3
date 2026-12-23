@@ -39,9 +39,9 @@ testcases/examples/
 
 `.env` 文件格式：
 ```env
-TEST_USER=yuanye
-TEST_PASS=yuanye
-TEST_DISPLAY_NAME=袁野
+TEST_USER=your_username
+TEST_PASS=your_password
+TEST_DISPLAY_NAME=YourChineseName
 TEST_PROJECT_NAME=AI自动测试项目-001
 TEST_AMOUNT=1000000
 ```

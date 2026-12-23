@@ -5,11 +5,15 @@ license: MIT
 compatibility: 需要功能点矩阵和业务分析报告
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   triggers:
-    - "生成开发规格" | "生成spec" | "/spec"
-    - "技术设计" | "接口设计" | "数据模型"
+    - "生成开发规格"
+    - "生成spec"
+    - "/spec"
+    - "技术设计"
+    - "接口设计"
+    - "数据模型"
 ---
 
 # PDD-Generate Spec - 开发规格生成技能

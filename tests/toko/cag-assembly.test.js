@@ -1,5 +1,5 @@
 // tests/toko/cag-assembly.test.js - FP-TOKO-003 cag-tier-assembly 单元测试
-// 覆盖验收项：B1（默认只装 Tier 0）、B2（Tier 0 ≤7100）、B3（manifest Schema）、
+// 覆盖验收项：B1（默认只装 Tier 0）、B2（Tier 0 ≤ R6 复标阈值）、B3（manifest Schema）、
 //             T1（估算经 profile）、T2（R2 不可逆追加）、T3（Tier 3 可替换）、
 //             I1（budget_state 数据源）、I2（Android 4 技能装配）、I3（白名单注入点）、
 //             T5（MCP resource 新增，旧 client 无感）
@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { PHASES } from '../../lib/token/budget-manager.js';
 import { recordConsumption } from '../../lib/token/estimation-track.js';
@@ -27,17 +28,32 @@ import { PDD_RESOURCES } from '../../lib/mcp-server.js';
 
 const RFC3339 = '2026-11-25T00:00:00Z';
 
+/** 独立于 assemble 的随包技能计数（目录遍历口径），技能增减时本测试零改动 */
+function countPackagedSkills() {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'skills');
+  let n = 0;
+  for (const cat of fs.readdirSync(root)) {
+    const d = path.join(root, cat);
+    if (!fs.statSync(d).isDirectory()) continue;
+    for (const name of fs.readdirSync(d)) {
+      if (fs.existsSync(path.join(d, name, 'SKILL.md'))) n++;
+    }
+  }
+  return n;
+}
+
 // ==================== B1/R1: 默认只装 Tier 0 ====================
 
 test('B1/R1: 未触发任何技能时仅 Tier 0 有内容', () => {
   const sid = 'fp003-b1-default';
+  const skillCount = countPackagedSkills();
   try {
     const { plan, manifest } = assemble({ phase: 'impl', sessionId: sid, family: 'qwen' });
-    assert.equal(manifest.tiers.t0.skills, 53, 'Tier 0 索引覆盖全部 53 技能');
+    assert.equal(manifest.tiers.t0.skills, skillCount, `Tier 0 索引覆盖全部 ${skillCount} 技能`);
     assert.deepEqual(manifest.tiers.t1.skills, [], 'Tier 1 无显式触发依据不装配');
     assert.deepEqual(manifest.tiers.t2.references, [], 'Tier 2 无步骤声明不装配');
     assert.deepEqual(manifest.tiers.t3.artifacts, [], 'Tier 3 无产物不装配');
-    assert.equal(plan.tiers.t0.index.length, 53);
+    assert.equal(plan.tiers.t0.index.length, skillCount);
     assert.equal(plan.tiers.t1.skills.length, 0);
     // Tier 0 索引行含 name + description（doc 03 Layer 0 口径）
     const line = plan.tiers.t0.index.find(i => i.name === 'pdd-main');
@@ -50,7 +66,7 @@ test('B1/R1: 未触发任何技能时仅 Tier 0 有内容', () => {
 
 // ==================== B2: Tier 0 规模阈值 ====================
 
-test('B2: 8 家族口径 Tier 0 估算均 ≤7100（R6 阈值）', () => {
+test('B2: 8 家族口径 Tier 0 估算均 ≤ R6 复标阈值（TIER0_TOKEN_LIMIT）', () => {
   let i = 0;
   try {
     for (const family of FAMILIES) {

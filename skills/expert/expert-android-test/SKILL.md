@@ -5,11 +5,17 @@ license: MIT
 compatibility: JUnit5 / Turbine / Robolectric 4.x / Compose UI Test
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["android", "testing"]
   triggers:
-    - "/android-test" | "/测试"
-    - "Android测试" | "Compose测试" | "ADB" | "单元测试" | "UI测试" | "Monkey"
+    - "/android-test"
+    - "/测试"
+    - "Android测试"
+    - "Compose测试"
+    - "ADB"
+    - "单元测试"
+    - "UI测试"
+    - "Monkey"
 ---
 
 # Android 测试专家 / Android Testing Expert

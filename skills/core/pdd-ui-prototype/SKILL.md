@@ -5,7 +5,7 @@ license: MIT
 compatibility: 建议提供 ui/DESIGN.md（缺省使用内置语义色板），输出纯静态 HTML 可直接用浏览器打开
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:
@@ -34,7 +34,8 @@ metadata:
 ### Step 1. 生成原型骨架
 
 ```bash
-node skills/core/pdd-ui-prototype/scripts/gen-prototype-shell.js \
+# pdd run-skill-script 自动在项目技能目录与 pdd 安装目录中定位脚本；未安装 pdd CLI 时可改用 node <本技能目录>/scripts/gen-prototype-shell.js
+pdd run-skill-script pdd-ui-prototype scripts/gen-prototype-shell.js \
   --title "用户列表" \
   --design ui/DESIGN.md \
   --out ui/prototypes/user-list.html

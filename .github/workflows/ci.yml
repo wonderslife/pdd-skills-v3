@@ -1,0 +1,69 @@
+# PDD-Skills CI 门禁（Phase 4：机械门禁固化，消除"全靠人工偶然发现"）
+#
+# 三层：
+#   1. static   —— verify:static（全库语法/断链/frontmatter/packaging/assets）+ README 统计块 --check
+#   2. toko     —— tests/toko 全量回归（262 用例）
+#   3. eval     —— 技能评估（fail-closed 基线：通过率不低于当前基线 69.6% 减 1pp 容差）
+#
+# 触发：push/PR 到 main；发布前另跑 prepublishOnly（package.json）。
+# 注意：eval 已于 Phase 4 清零（104/125，通过率 83.2%，21 skip 为无 evals 定义的技能），
+#       ci-eval-gate 为严格门禁（fail=0 且 error=0），新增失败直接红。
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 静态门禁（语法/导入断链/SKILL.md 链接与 frontmatter/packaging/assets）
+        run: npm run verify:static
+      - name: README 统计块与实际统计一致
+        run: npm run docs:stats -- --check
+
+  toko:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TOKO 全量回归
+        run: node --test "tests/toko/*.test.js"
+
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 技能评估（fail-closed，基线容差门禁）
+        run: node scripts/ci-eval-gate.js
+
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: npm pack 体积与文件数红线
+        run: node scripts/ci-pack-gate.js

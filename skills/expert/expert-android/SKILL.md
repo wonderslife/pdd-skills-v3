@@ -5,12 +5,18 @@ license: MIT
 compatibility: Android API 24+ / AGP 7.x-8.x
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["android"]
   triggers:
-    - "/android" | "/组件化"
-    - "Android" | "Activity" | "Fragment" | "生命周期"
-    - "AndroidManifest" | "运行时权限" | "组件化拆分"
+    - "/android"
+    - "/组件化"
+    - "Android"
+    - "Activity"
+    - "Fragment"
+    - "生命周期"
+    - "AndroidManifest"
+    - "运行时权限"
+    - "组件化拆分"
 ---
 
 # Android 平台开发专家 / Android Platform Expert

@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 ui/DESIGN.md（含 YAML front matter 中的 colors / spacing / radius 等语义 token）
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:
@@ -34,7 +34,8 @@ ui/DESIGN.md ──→ pdd-ui-tokens (export-tokens.js)
 ## 2. 执行方式
 
 ```bash
-node skills/core/pdd-ui-tokens/scripts/export-tokens.js \
+# pdd run-skill-script 自动在项目技能目录与 pdd 安装目录中定位脚本；未安装 pdd CLI 时可改用 node <本技能目录>/scripts/export-tokens.js
+pdd run-skill-script pdd-ui-tokens scripts/export-tokens.js \
   --input ui/DESIGN.md \
   --out ui/tokens \
   --platforms web,android,ios

@@ -1,0 +1,54 @@
+{
+  "schema": "track-b/1.0",
+  "description": "轨道 B：模型行为消融评测用例（A=无技能裸任务，B=注入技能 SKILL.md Tier 1 载荷）。criteria 全部为机械可判定项，禁止模型自评。",
+  "defaults": {
+    "max_tokens": 2048,
+    "temperature": 0.3
+  },
+  "cases": [
+    {
+      "id": "AB-001",
+      "skill": "pdd-extract-features",
+      "task": "从下面的 PRD 片段中提取功能点，输出功能点清单。",
+      "fixture": "某园区设备管理系统 PRD 片段：\n1. 设备台账管理：支持设备登记（编号、名称、型号、安装位置）、修改与注销，设备编号全局唯一。\n2. 报修工单：员工选择设备提交报修单，需填写故障描述与紧急程度（普通/紧急/特急）；维修主管可改派维修工。\n3. 维修验收：维修工完成维修后提交验收申请，报修人确认后工单关闭；验收不通过则退回维修。\n4. 统计报表：按月统计报修量、平均修复时长、各设备故障率。",
+      "criteria": {
+        "must_include": ["设备台账", "报修", "验收", "FP-"],
+        "must_not_include": ["ZCCZ", "TransferApplyController"],
+        "min_sections": 3
+      }
+    },
+    {
+      "id": "AB-002",
+      "skill": "pdd-generate-spec",
+      "task": "为以下功能点编写开发规格（spec.md 形态），包含验收标准。",
+      "fixture": "功能点：FP-DEV-002-repair-order\n描述：员工对设备提交报修工单，填写故障描述与紧急程度（普通/紧急/特急），维修主管可改派维修工。\n约束：后端 Spring Boot + MySQL，前端 Vue3；工单编号规则 RPO-YYYYMMDD-XXX。",
+      "criteria": {
+        "must_include": ["验收标准", "FP-DEV-002", "接口", "RPO-"],
+        "must_not_include": ["TransferApplyController", "uniportal"],
+        "min_sections": 4
+      }
+    },
+    {
+      "id": "AB-003",
+      "skill": "pdd-ba",
+      "task": "对以下业务需求做业务分析：识别角色、业务流程与边界条件。",
+      "fixture": "业务需求：物业公司需要一个访客登记系统。访客提前线上预约（填写来访人、被访人、来访时间、车牌号可选），到访后安保核销放行；被访人可收到到访通知；超过预约时间 30 分钟未到访自动取消。月度可导出访客记录。",
+      "criteria": {
+        "must_include": ["访客", "预约", "角色", "边界"],
+        "must_not_include": ["ZCCZ", "Asset-Management-Platform"],
+        "min_sections": 3
+      }
+    },
+    {
+      "id": "AB-004",
+      "skill": "expert-bug-fixer",
+      "task": "定位以下 Bug 描述的可能根因，并给出修复方案与回归验证建议。",
+      "fixture": "Bug 描述：设备注销后，历史报修工单列表页面偶发 500 错误；日志显示 SQL 报「Column 'device_name' cannot be null」，该错误仅在列表页按维修完成时间倒序排序时出现，按工单号排序正常。",
+      "criteria": {
+        "must_include": ["根因", "修复", "回归"],
+        "must_not_include": ["辽A87FG5", "ZCCZ"],
+        "min_sections": 3
+      }
+    }
+  ]
+}

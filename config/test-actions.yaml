@@ -122,7 +122,7 @@ fill:
       required: true
       description: "要输入的值（敏感信息使用环境变量 ${VAR}）"
   examples:
-    - "输入 yuanye 到用户名输入框"
+    - "输入 ${TEST_USER} 到用户名输入框"
     - "在密码框输入 ${TEST_PASS}"
 
 fill_form:

@@ -156,7 +156,7 @@ steps:
   desc: 填写'联系人姓名及电话'
   action: fill
   target: 请输入联系人姓名及电话
-  value: '袁野 13888888888'
+  value: '张三 13888888888'
   assertion:
     type: field_filled
     expected: 字段已填写

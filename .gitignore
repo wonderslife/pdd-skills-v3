@@ -1,108 +1,15 @@
-# ============================================================
-# AI Test Framework - Git 忽略配置
-# ============================================================
-
-# ---- 环境变量和敏感信息（绝对禁止提交！）----
-.env.local
-.env.production
-*.env.secret
-.npmrc
-.npmrc.local
-npm-debug.log*
-
-# ---- Python ----
+# 依赖与字节码
+node_modules/
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+*.pyc
+*.pyo
 
-# ---- 虚拟环境 ----
-venv/
-ENV/
-env/
-.venv/
+# 非软件资产禁入 skills/：字体/手册 PDF/压缩包曾致 77MB 包体（2026-12-23 已清理）
+skills/**/*.zip
+skills/**/*.ttf
+skills/**/*.ttc
+skills/**/*.otf
+skills/**/*.pdf
 
-# ---- IDE ----
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-.project
-.pydevproject
-.settings/
-
-# ---- 测试产物 ----
-test-result/
-snapshots/
-*.png
-*.jpg
-screenshots/
-coverage/
-htmlcov/
-.coverage
-.pytest_cache/
-
-# ---- 日志 ----
-*.log
-logs/
-
-# ---- 操作系统 ----
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# ---- 临时文件 ----
-*.tmp
-*.temp
-*.bak
-*.swp
-*~
-
-# ---- 回收目录与本地备份（回收式删除的中转目录，不入库）----
-_trash_*/
-.pdd/backup/
-
-# ---- MCP 和浏览器数据 ----
-.mcp_cache/
-browser-data/
-user-data/
-
-# ---- 本地项目实例 / 业务产出（不入库，2026-09-30 从线上移除）----
-# 这些是各业务线的实际项目目录与产出文档，不属于 PDD 框架本体，
-# 已用 git rm --cached 从仓库移除。本机文件保留，仅不再提交。
-# 如需恢复追踪：git add -f <路径>
-PDD需求执行流程.md
-YUQING-System-Project/
-Inspection-System-Project/
-BDRM-APP-Project/
-BDRM-TEST-SYSTEM/
-pre-sale-demo/
-ruoyi-project/
-
-# Linter 生成的报告产物（每次运行都会新增一份，不应进版本库）
-.pdd/cache/reports/linter-report-*.md
-
-# 熵减扫描输出的报告（含本机绝对路径，且每次运行都会重新生成）
-/entropy-report.md
-entropy-report*.md
-project/Converged-Publishing-Platform/
-project/BDRM-TEST-SYSTEM/
-
-# ---- WorkBuddy 本地工作区数据（不入库）----
-.workbuddy/
+# 轨道 B 消融评测运行时产物（用例 evals/track-b/cases.json 入库，报告不入库）
+evals/track-b/last-report.json

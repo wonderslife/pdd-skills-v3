@@ -4,11 +4,15 @@ description: "PDD熵减智能体，持续监控和偿还技术债务，防止系
 license: MIT
 metadata:
   author: neuqik@hotmail.com
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   triggers:
-    - "熵减" | "清理技术债务" | "代码清理"
-    - "文档更新" | "技术债务管理" | "架构对齐"
+    - "熵减"
+    - "清理技术债务"
+    - "代码清理"
+    - "文档更新"
+    - "技术债务管理"
+    - "架构对齐"
 ---
 
 # PDD Entropy Reduction Agent - 熵减智能体

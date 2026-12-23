@@ -5,6 +5,8 @@ export { listSkills } from './lib/list.js';
 export { log, loadConfig, findProjectRoot, resolveConfigPath } from './lib/utils/logger.js';
 export { HookExecutor } from './hooks/hook-executor.js';
 export { ReportGenerator } from './scripts/linter/report-generator.js';
+// JS SDK（README 承诺的编程入口；Phase 4 从"无消费者"接线为 package main 的正式导出面）
+export { PDDJS, createPDDJS } from './lib/sdk-js.js';
 
 import fs from 'fs-extra';
 import path from 'path';

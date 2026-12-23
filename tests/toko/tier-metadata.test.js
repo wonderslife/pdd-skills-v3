@@ -1,5 +1,5 @@
 // tests/toko/tier-metadata.test.js - FP-TOKO-009 tier-metadata 单元测试
-// 覆盖验收项：B1（53 技能全覆盖）、B2（推导映射）、B3（Schema 双态）、
+// 覆盖验收项：B1（随包技能全覆盖）、B2（推导映射）、B3（Schema 双态）、
 //             T2（冲突裁决）、T3（非法值回退）、T5（tokens_char 自动回填）、
 //             R1/R3/R4（只读零改写）、§2.1（references 参考层）
 // 运行：node --test tests/toko/tier-metadata.test.js
@@ -8,6 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 import {
   TIER_DERIVATION_MAP,
@@ -18,6 +19,20 @@ import {
   resolveTier,
   buildTierManifest
 } from '../../lib/streaming/tier-metadata.js';
+
+const SKILLS_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'skills');
+/** 独立于 buildTierManifest 的随包技能计数（目录遍历口径），技能增减时本测试零改动 */
+function countPackagedSkills() {
+  let n = 0;
+  for (const cat of fs.readdirSync(SKILLS_ROOT)) {
+    const d = path.join(SKILLS_ROOT, cat);
+    if (!fs.statSync(d).isDirectory()) continue;
+    for (const name of fs.readdirSync(d)) {
+      if (fs.existsSync(path.join(d, name, 'SKILL.md'))) n++;
+    }
+  }
+  return n;
+}
 
 /** 构造临时技能目录（front matter 追加键 / _meta.json / references 可选） */
 function mkSkill(root, category, name, { fmExtra = '', meta = null, refs = {}, bodyExtra = '' } = {}) {
@@ -47,12 +62,13 @@ function listFilesRecursive(root) {
   return files.sort();
 }
 
-// ==================== B1: 53 技能 tier 全覆盖（真实技能树） ====================
+// ==================== B1: 随包技能 tier 全覆盖（真实技能树） ====================
 
-test('B1/R2: 53 技能全部有确定 tier（显式或推导），分布可汇总', () => {
+test('B1/R2: 随包技能全部有确定 tier（显式或推导），分布可汇总', () => {
+  const expected = countPackagedSkills();
   const manifest = buildTierManifest();
-  assert.equal(manifest.total, 53, `技能总数应为 53，实际 ${manifest.total}`);
-  assert.equal(manifest.skills.length, 53);
+  assert.equal(manifest.total, expected, `技能总数应为 ${expected}，实际 ${manifest.total}`);
+  assert.equal(manifest.skills.length, expected);
   for (const skill of manifest.skills) {
     assert.ok(isValidTier(skill.tier), `${skill.name}: tier=${skill.tier} 非法`);
     assert.ok(['front-matter', '_meta.json', 'derived'].includes(skill.tier_source), `${skill.name}: tier_source 非法`);
@@ -60,7 +76,7 @@ test('B1/R2: 53 技能全部有确定 tier（显式或推导），分布可汇�
     assert.equal(typeof skill.description, 'string');
   }
   const sum = Object.values(manifest.tier_distribution).reduce((s, v) => s + v, 0);
-  assert.equal(sum, 53, 'tier 分布之和必须等于 53');
+  assert.equal(sum, expected, 'tier 分布之和必须等于随包技能总数');
 });
 
 test('B2: 缺省推导映射表覆盖全部目录类别（core/expert/pr/openspec→1，entropy→2）', () => {

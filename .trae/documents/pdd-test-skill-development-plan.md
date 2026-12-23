@@ -438,8 +438,8 @@ env_mapping:
 
 ```yaml
 env_mapping:
-  TEST_USER: "yuanye"       # ❌ 硬编码用户名
-  TEST_PASS: "yuanye"       # ❌ 明文密码！绝对禁止！
+  TEST_USER: "test_user"       # ❌ 硬编码用户名
+  TEST_PASS: "test_password"   # ❌ 明文密码！绝对禁止！
 ```
 
 ***

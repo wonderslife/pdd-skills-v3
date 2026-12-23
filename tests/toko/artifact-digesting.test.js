@@ -17,7 +17,7 @@ import { assemble, clearSession } from '../../lib/context-assembly/index.js';
 function mkContractReport(issueCount) {
   return {
     artifact_ref: '/tmp/reports/contract-scan-001.json',
-    summary: '扫描 53 技能契约：发现 3 处描述漂移与 2 处前置缺失。',
+    summary: '扫描 58 技能契约：发现 3 处描述漂移与 2 处前置缺失。',
     issues: Array.from({ length: issueCount }, (_, i) => ({
       id: `ISSUE-${String(i + 1).padStart(3, '0')}`,
       skill: `skill-${(i % 10) + 1}`,

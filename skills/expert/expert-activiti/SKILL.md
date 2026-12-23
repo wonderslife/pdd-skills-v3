@@ -5,11 +5,17 @@ license: MIT
 compatibility: Activiti 7.x
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   triggers:
-    - "/activiti" | "/bpmn" | "/workflow"
-    - "工作流" | "流程设计" | "BPMN"
-    - "流程部署" | "任务管理" | "Activiti"
+    - "/activiti"
+    - "/bpmn"
+    - "/workflow"
+    - "工作流"
+    - "流程设计"
+    - "BPMN"
+    - "流程部署"
+    - "任务管理"
+    - "Activiti"
 ---
 
 # Activiti工作流引擎专家
@@ -110,11 +116,11 @@ try {
 
 ## 8. 本地开发指南
 **规则文件**: `.trae/rules/project_rules.md`(目录/命名/开发规范) | `.trae/rules/lessons.md`(历史问题方案)
-**本地文档**: `Asset-Management-Platform/docs/activiti7/` 下完整中文文档(README/01概述/02快速入门/03组件架构/04-BPMN支持/05常见问题)
+**中文文档**: 开发所用私有项目中曾整理过完整中文文档(README/01概述/02快速入门/03组件架构/04-BPMN支持/05常见问题)，该资料不随本仓库分发；请以 [Activiti 官方文档](https://www.activiti.org/) 为准
 **检查项**: [ ]查lessons.md [ ]遵循project_rules.md [ ]参考现有代码模式 [ ]确认数据库 mysql6.sqlpub.com:3311/asset_ruoyi
 
 ## 9. 参考文档
-- 本地: [Activiti 7开发指南](Asset-Management-Platform/docs/activiti7/README.md) | [后端技术架构](Asset-Management-Platform/docs/architect/02-后端技术架构.md)
+- 官方: [Activiti 官网](https://www.activiti.org/)（原私有项目内的本地文档链接已随去泄漏整改移除）
 - 外部: [Activiti 7 Developers Guide](https://activiti.gitbook.io/activiti-7-developers-guide) | [BPMN 2.0 规范](https://www.omg.org/spec/BPMN/2.0/)
 
 ## 10. 版本历史

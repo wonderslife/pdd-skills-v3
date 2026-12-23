@@ -20,7 +20,7 @@ tags:
   - reactivity
   - event-binding
   - method-conflict
-project: Asset-Management-Platform
+project: {project-name}
 module: equity-transfer-new
 affected_files:
   - asset-ui/src/views/equity-transfer-new/approval/detail.vue

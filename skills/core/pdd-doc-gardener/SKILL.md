@@ -5,29 +5,21 @@ license: MIT
 compatibility: 需要文档目录 (docs/)
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-entropy-reduction
 ---
 
-# 文档园丁 / Document Gardener (pdd-doc-gardener)
+# 文档园丁
 
-## 核心理念 / Core Philosophy
+## 核心理念
 
-### 🇨🇳 中文
 
 > "文档即代码，保持同步。文档过时即视为技术债务。" —— PDD 黄金原则
 
 定期扫描代码仓库中的 `docs/` 目录,识别不再反映真实代码行为的过时或废弃文档。
 
-### 🇺🇸 English
+## 检测项
 
-> "Documentation is code — keep it in sync. Outdated documentation is technical debt." —— PDD Golden Principle
-
-Periodically scan the `docs/` directory in the code repository to identify outdated or deprecated documents that no longer reflect actual code behavior.
-
-## 检测项 / Detection Items
-
-### 🇨🇳 中文
 
 ### 1. 代码与文档不一致
 解析文档中的代码引用(文件路径/函数名/API端点) → 检查代码是否存在及行为是否一致
@@ -49,41 +41,13 @@ Periodically scan the `docs/` directory in the code repository to identify outda
 
 **示例**: API文档:"POST /api/users,参数{name,email}" | 实际代码:"{name,email,phone}" → 检测结果:文档缺失phone参数
 
-### 🇺🇸 English
+## 执行流程
 
-### 1. Code-Documentation Inconsistency
-Parse code references in documentation (file paths / function names / API endpoints) → Check whether code exists and behavior is consistent
-
-**Example**: Document states "API /api/users returns user list" | Actual code returns user details (including orders) → Result: Documentation outdated
-
-### 2. Outdated Comments
-Scan TODO/FIXME/HACK comments → Check creation time → Mark comments older than N days as stale
-
-**Example**: Code comment "// TODO: implement this later" (created 30 days ago) → Result: Comment outdated
-
-### 3. Referenced Code Deleted
-Parse file path references in documentation → Check if files exist → Flag documents referencing deleted files
-
-**Example**: Document references "see src/utils/helper.js" | Actual status: File deleted → Result: Broken reference
-
-### 4. API Documentation Mismatch
-Parse API endpoint definitions in docs → Scan actual code implementation → Compare parameters / return values / error codes
-
-**Example**: API doc: "POST /api/users, params {name,email}" | Actual code: "{name,email,phone}" → Result: Doc missing phone parameter
-
-## 执行流程 / Execution Workflow
-
-### 🇨🇳 中文
 
 扫描(文档目录/代码注释/API文档) → 对比(代码引用/API定义/行为描述) → 分类(问题类型/严重程度/优先级) → 执行(更新文档/创建PR/删除废弃)
 
-### 🇺🇸 English
+## 输出格式
 
-Scan (documentation directory / code comments / API docs) → Compare (code references / API definitions / behavior descriptions) → Classify (issue type / severity / priority) → Execute (update documentation / create PR / delete deprecated)
-
-## 输出格式 / Output Format
-
-### 🇨🇳 中文
 
 ### 文档园丁报告
 
@@ -97,23 +61,8 @@ Scan (documentation directory / code comments / API docs) → Compare (code refe
 ## 执行结果: 更新X项 | 创建PR X项 | 跳过X项
 ```
 
-### 🇺🇸 English
+## 配置选项
 
-### Document Gardener Report
-
-```markdown
-# Document Gardener Report - YYYY-MM-DD
-## Scan Scope: docs/(XX files) / src/
-## Issues Found
-### Critical(Must Fix): File | Issue | Suggestion
-### Warning(Should Fix): File | Issue | Suggestion
-### Info(Optional Fix): File | Issue | Suggestion
-## Execution Results: Updated X items | Created PR X items | Skipped X items
-```
-
-## 配置选项 / Configuration Options (`doc-gardener-config.yaml`)
-
-### 🇨🇳 中文
 
 ```yaml
 doc_gardener:
@@ -130,42 +79,15 @@ doc_gardener:
     max_pr_per_run: 3
 ```
 
-### 🇺🇸 English
+## 与其他技能协作
 
-```yaml
-doc_gardener:
-  scan:
-    docs_paths: ["docs/", "*.md"]
-    code_paths: ["src/"]
-    exclude: ["node_modules/", "dist/"]
-  staleness:
-    todo_max_age_days: 30
-    doc_max_age_days: 90
-  execution:
-    auto_update: true
-    create_pr: true
-    max_pr_per_run: 3
-```
-
-## 与其他技能协作 / Integration with Other Skills
-
-### 🇨🇳 中文
 
 - **pdd-entropy-reduction**: 作为子技能被协调调用
 - **pdd-doc-change**: 调用此技能创建文档变更PR
 - **expert-entropy-auditor**: 接收审计结果,执行文档修复
 
-### 🇺🇸 English
+## 铁律
 
-- **pdd-entropy-reduction**: Invoked as a sub-skill by the coordinator
-- **pdd-doc-change**: Called to create documentation change PRs
-- **expert-entropy-auditor**: Receives audit results, executes documentation fixes
-
----
-
-## Iron Law / 铁律
-
-### 🇨🇳 中文
 
 1. **证据先行**: 标记文档为"过时"前必须有明确证据(代码已删除/API已变更/行为已修改),不得基于猜测判定。
 
@@ -181,25 +103,7 @@ doc_gardener:
 
 **合规示例**: ✅ 标记过时时附证据:"引用的src/utils/helper.js在commit abc123中被删除" | ✅ 只更新过时参数,保留其余部分 | ✅ Critical=影响功能运行,Warning=误导理解,Info=形式问题 | ✅ 先归档到deprecated/目录 | ✅ 报告每个问题都有状态列
 
-### 🇺🇸 English
-
-1. **Evidence First**: Before marking a document as "outdated", there must be clear evidence (code deleted / API changed / behavior modified). Never mark based on speculation.
-
-2. **Minimal Intervention**: Document fixes follow the principle of minimal changes — only update truly outdated parts. Do not use this as an opportunity to rewrite the entire document.
-
-3. **Classified Disposition**: Classify into three levels: Critical / Warning / Info. Critical = fix immediately, Warning = create task, Info = record and observe.
-
-4. **Mark, Don't Delete**: Deprecated documents should be marked "Deprecated" rather than directly deleted. Deletion requires user confirmation.
-
-5. **Closed-Loop Tracking**: Every issue must have a clear status (fixed / pending / ignored) and disposition record.
-
-**Violation Examples**: ❌ Mark as outdated because "looks like it hasn't been updated in a while" | ❌ Rewrite entire document upon finding one outdated item | ❌ Mark everything as Critical | ❌ Directly delete paragraphs referencing deleted files | ❌ Generate issue list without tracking
-
-**Compliant Examples**: ✅ When marking outdated, attach evidence: "Referenced src/utils/helper.js was deleted in commit abc123" | ✅ Only update outdated parameters, preserve the rest | ✅ Critical = affects functionality, Warning = misleading understanding, Info = formatting issue | ✅ Archive to deprecated/ directory first | ✅ Report includes status column for every issue
-
----
-
-## Rationalization Table / 理性化对照表
+## 理性化对照表
 
 | # | Trap / 陷阱 | Question | Action |
 |---|-------------|----------|--------|
@@ -221,28 +125,57 @@ doc_gardener:
 
 ---
 
-## Red Flags / 红旗警告
+## 红旗警告
 
-### Layer 1: 输入检查 / Input Validation Guards
+### Layer 1: 输入检查
 - **INPUT-DG-001**: docs/目录不存在或为空 → 🔴 CRITICAL → 终止并提示目录不存在 / Terminate and report directory does not exist
 - **INPUT-DG-002**: src/目录不存在无法交叉验证 → 🟡 WARN → 降级为仅检查文档内部一致性 / Degrade to internal documentation consistency check only
 - **INPUT-DG-003**: doc-gardener-config.yaml缺失 → 🔵 INFO → 使用默认配置 / Use default configuration
 
-### Layer 2: 执行检查 / Execution Validation Guards
+### Layer 2: 执行检查
 - **EXEC-DG-001**: 标记过时但未提供具体证据 → 🔴 CRITICAL → 补充证据或移除标记 / Provide evidence or remove the mark
 - **EXEC-DG-002**: 单次修改超过文档内容的30% → 🟡 WARN → 警告可能属重构范畴,建议拆分 / Warning: may be refactoring scope, suggest splitting
 - **EXEC-DG-003**: 直接删除文档而非先归档 → 🔴 CRITICAL → 先移至deprecated/并添加Deprecated标记 / Move to deprecated/ first and add Deprecated marker
 - **EXEC-DG-004**: Critical问题未生成修复建议 → 🟡 WARN → 为每个Critical补充人工修复指导 / Add manual fix guidance for each Critical issue
 
-### Layer 3: 输出检查 / Output Validation Guards
+### Layer 3: 输出检查
 - **OUTPUT-DG-001**: 报告缺少分级统计(Critical/Warning/Info数量) → 🔴 CRITICAL → 补充分级汇总 / Add severity classification summary
 - **OUTPUT-DG-002**: 报告缺少处置建议或后续计划 → 🟡 WARN → 补充建议处理方式 / Add suggested disposition actions
 - **OUTPUT-DG-003**: 执行结果与问题清单不匹配 → 🔴 CRITICAL → 说明未处理原因和状态 / Explain reasons and status for unaddressed items
 
-### 触发Red Flag时的处理流程 / Trigger Handling Workflow
+### 触发Red Flag时的处理流程
 
 🔴 **CRITICAL** → 立即停止,报告问题详情,等待指示 / Stop immediately, report problem details, await instructions
 
 🟡 **WARN** → 记录警告,尝试自动修复,在报告中标注 / Log warning, attempt auto-fix, annotate in report
 
 🔵 **INFO** → 记录信息,正常继续 / Log information, continue normally
+
+## Iron Law / 核心铁律
+
+1. **只标记不擅删**: 对疑似过时文档只输出判定证据与处置建议（保留/更新/归档/删除），删除类操作必须留给文档所有者确认。
+2. **判定必有对照**: "过时"结论必须给出对照证据（对应规格已变更/代码已重构/被新文档取代），不得凭直觉打标签。
+3. **证据链可复查**: 每条判定附文件路径、证据位置、建议动作三要素，任何人按证据链都能复核结论。
+
+## Rationalization Table / 合理化防御表
+
+| 陷阱 | 正确做法 |
+|------|---------|
+| "这文档一看就过时了" | 给出具体对照证据（哪份规格/哪段代码证明它过时） |
+| "删掉算了，反正没人看" | 只出建议不执行删除，归档优先于删除 |
+| "全量重写一遍更快" | 园丁职责是诊断与修剪，重写属变更管理（pdd-doc-change）范畴 |
+| "扫描结果太长，只报结论" | 结论必须带证据链，无证据的结论不输出 |
+
+## Red Flags / 三层防御体系
+
+### Layer 1: 输入防护
+- 扫描范围未定义（全库/单技能/单目录）→ 🟡 WARN → 先确认范围再扫描
+- 项目根路径不存在 → 🔴 CRITICAL → 终止并确认路径
+
+### Layer 2: 执行防护
+- 无对照证据即判定"过时" → 🔴 CRITICAL → 撤回该判定，补齐证据链
+- 把活跃文档误判为废弃 → 🟡 WARN → 重新核对规格与代码引用后修正
+
+### Layer 3: 输出防护
+- 处置建议缺失（只报问题不给动作）→ 🟡 WARN → 每条问题补齐建议动作
+- 证据链不可复查（无路径/无出处）→ 🔴 CRITICAL → 补全证据后重新输出报告

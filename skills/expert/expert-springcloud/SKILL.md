@@ -5,18 +5,26 @@ license: MIT
 compatibility: Spring Cloud / Spring Cloud Alibaba 微服务项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   triggers:
-    - "/springcloud" | "/微服务"
-    - "微服务" | "网关" | "服务注册" | "Nacos" | "Gateway"
-    - "熔断" | "Sentinel" | "链路追踪" | "Feign" | "OpenFeign"
+    - "/springcloud"
+    - "/微服务"
+    - "微服务"
+    - "网关"
+    - "服务注册"
+    - "Nacos"
+    - "Gateway"
+    - "熔断"
+    - "Sentinel"
+    - "链路追踪"
+    - "Feign"
+    - "OpenFeign"
 ---
 
-# Spring Cloud 微服务专家 / Spring Cloud Microservice Expert
+# Spring Cloud 微服务专家
 
-## 1. 技能概述 / Overview
+## 1. 技能概述
 
-### 🇨🇳 定位
 为基于 Spring Cloud / Spring Cloud Alibaba 的微服务架构项目提供专家级指导，包括：服务治理、配置管理、API 网关、熔断降级、分布式事务、链路追踪等。
 
 **核心能力**:
@@ -28,14 +36,8 @@ metadata:
 - 链路追踪（Sleuth + Zipkin/SkyWalking）
 - 分布式事务（Seata）
 
-### 🇺🇸 Positioning
-Provides expert-level guidance for Spring Cloud / Spring Cloud Alibaba microservice architecture projects, including: service governance, config management, API gateway, circuit breaking, distributed transactions, and distributed tracing.
+## 2. 微服务架构规范
 
----
-
-## 2. 微服务架构规范 / Microservice Architecture Standards
-
-### 🇨🇳
 
 #### 2.1 服务拆分原则
 - 按业务域拆分，每个服务对应一个限界上下文
@@ -64,30 +66,8 @@ Provides expert-level guidance for Spring Cloud / Spring Cloud Alibaba microserv
 - 核心业务流必须有降级兜底方案
 - 慢调用/异常比例达到阈值时自动熔断
 
-### 🇺🇸
+## 3. 常见问题模式
 
-#### 2.1 Service Split Principles
-- Split by business domain, each service maps to a bounded context
-- Direct database access between services is forbidden; must use API calls
-- Shared code published as Maven packages through common modules
-
-#### 2.2 API Design Standards
-- Service-to-service calls use OpenFeign clients uniformly
-- Feign interface definitions in separate `xxx-api` modules
-- Return values wrapped uniformly in `R<T>` wrapper class
-- Version management through URL paths (`/v1/`, `/v2/`)
-
-#### 2.3 Config Management Standards
-- All configurations managed by Nacos Config centrally
-- Config files separated by environment: `xxx-dev.yml`, `xxx-prod.yml`
-- Sensitive configs (DB passwords, keys) must be encrypted
-- Config changes must have change logs
-
----
-
-## 3. 常见问题模式 / Common Issue Patterns
-
-### 🇨🇳
 
 | 问题 | 原因 | 解决方案 |
 |------|------|---------|
@@ -97,21 +77,8 @@ Provides expert-level guidance for Spring Cloud / Spring Cloud Alibaba microserv
 | 分布式事务不回滚 | 未配置 Seata 全局事务管理器 | 添加 `@GlobalTransactional` 注解 |
 | 链路追踪断裂 | 异步线程未传递 Trace Context | 使用 `TraceableExecutorService` 包装线程池 |
 
-### 🇺🇸
-
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Feign call 404 | Service name typo or not registered in Nacos | Check `spring.application.name` and Nacos console |
-| Config not effective | Missing `@RefreshScope` or Group mismatch | Check annotation and Nacos config group |
-| Gateway route failure | Route predicate misconfigured | Check `predicates` and `filters` configuration |
-| Distributed TX no rollback | Seata global TX manager not configured | Add `@GlobalTransactional` annotation |
-| Trace chain broken | Async threads not passing Trace Context | Wrap thread pools with `TraceableExecutorService` |
-
----
-
 ## 4. Guardrails
 
-### 🇨🇳 必须遵守
 - [ ] 服务间调用必须使用 OpenFeign，禁止 RestTemplate 硬编码 URL
 - [ ] 所有 Feign 客户端必须配置降级 Fallback
 - [ ] 配置变更必须先在 dev 环境验证
@@ -120,7 +87,7 @@ Provides expert-level guidance for Spring Cloud / Spring Cloud Alibaba microserv
 
 ---
 
-## 5. 版本历史 / Version History
+## 5. 版本历史
 
 | 版本 / Version | 日期 / Date | 变更内容 / Changes |
 |------|------|---------|

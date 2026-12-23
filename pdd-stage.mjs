@@ -13,7 +13,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { StateStore } from '../lib/vm/state-store.js';
+import { StateStore } from './lib/vm/state-store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = process.cwd();
@@ -54,6 +54,7 @@ async function main() {
     // 只允许向前推进，不允许回退（除非显式指定更低阶段）
     if (currentIndex === -1 || currentIndex < targetIndex || targetStage === f.stage) {
       if (f.stage !== targetStage) {
+        const prevStage = f.stage;
         f.stage = targetStage;
         f.updatedAt = Date.now();
         if (!Array.isArray(f.timeline)) f.timeline = [];
@@ -63,7 +64,7 @@ async function main() {
           note: `通过 pdd-stage 工具推进至 ${targetStage}`
         });
         changed++;
-        console.log(`  ✓ ${f.id} ${f.name}: ${f.stage} -> ${targetStage}`);
+        console.log(`  ✓ ${f.id} ${f.name}: ${prevStage} -> ${targetStage}`);
       }
     } else {
       console.log(`  - ${f.id} ${f.name}: 当前 ${f.stage}，已在 ${targetStage} 之后，跳过`);

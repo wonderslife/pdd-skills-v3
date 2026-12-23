@@ -3,7 +3,7 @@
  * gen-prototype-shell.js - 生成支持 Web / iOS / Android 视口切换与四态切换的单文件 HTML 原型骨架
  *
  * 用法:
- *   node skills/core/pdd-ui-prototype/scripts/gen-prototype-shell.js --title "订单列表" --design ui/DESIGN.md --out ui/prototypes/order-list.html
+ *   pdd run-skill-script pdd-ui-prototype scripts/gen-prototype-shell.js --title "订单列表" --design ui/DESIGN.md --out ui/prototypes/order-list.html
  */
 
 import fs from 'fs-extra';

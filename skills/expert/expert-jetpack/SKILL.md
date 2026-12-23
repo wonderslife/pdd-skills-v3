@@ -5,12 +5,20 @@ license: MIT
 compatibility: Jetpack 最新稳定版 / Compose BOM 2024.x / Kotlin 2.0
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["android"]
   triggers:
-    - "/compose" | "/jetpack"
-    - "Jetpack" | "Compose" | "Composable" | "重组"
-    - "ViewModel" | "StateFlow" | "Room" | "Navigation" | "WorkManager"
+    - "/compose"
+    - "/jetpack"
+    - "Jetpack"
+    - "Compose"
+    - "Composable"
+    - "重组"
+    - "ViewModel"
+    - "StateFlow"
+    - "Room"
+    - "Navigation"
+    - "WorkManager"
 ---
 
 # Jetpack 与 Compose 专家 / Jetpack & Compose Expert

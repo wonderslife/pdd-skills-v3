@@ -5,13 +5,21 @@ license: MIT
 compatibility: Chrome DevTools MCP + YAML 测试框架
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   lastUpdated: "2026-05-20"
   triggers:
-    - "/testcase" | "/model" | "/录制"
-    - "写个测试用例" | "生成测试用例" | "录制测试流程"
-    - "零基础写测试" | "自然语言转测试"
-    - "回归测试" | "冒烟测试" | "UI自动化" | "E2E自动化"
+    - "/testcase"
+    - "/model"
+    - "/录制"
+    - "写个测试用例"
+    - "生成测试用例"
+    - "录制测试流程"
+    - "零基础写测试"
+    - "自然语言转测试"
+    - "回归测试"
+    - "冒烟测试"
+    - "UI自动化"
+    - "E2E自动化"
 ---
 
 # Testcase Modeler Skill - 测试用例建模师
@@ -84,7 +92,7 @@ el-select→`select_option`(中文option名) | el-input-number→`fill`(spinbutt
 ## 参考资料
 
 - [yaml-format-guide.md](examples/yaml-format-guide.md) - 完整格式参考
-- [设计文档](../../docs/superpowers/specs/) - 架构设计
+- [设计文档](../../../docs/superpowers/specs/) - 架构设计
 - 示例: [examples/asset-eval-apply.yaml](examples/asset-eval-apply.yaml) + .env | [examples/login-flow.yaml](examples/login-flow.yaml) + .env
 
 ## 版本历史
@@ -104,3 +112,32 @@ el-select→`select_option`(中文option名) | el-input-number→`fill`(spinbutt
 - `references/output-spec.md` - 文件命名、目录组织、YAML 格式速查、FAQ 与最佳实践
 
 **加载策略**: 常规建模用SKILL.md内置规则；需要具体 YAML 模板/组件细节时加载 `iron-rules-detail.md`；需要录制模式细节时加载 `recording-mode.md`；需要输出规范/FAQ 时加载 `output-spec.md`。
+
+## Iron Law / 核心铁律
+
+1. **语义化选择器**: 元素定位一律用人类可读语义描述（文本内容/ARIA 标签/语义组合），禁止 CSS 类名/XPath/nth-child 硬编码。
+2. **断言必配**: 每个步骤必须有可判定的 assertion，提交/保存/删除类操作必须含 network_called 级断言，无断言的步骤视为无效用例。
+3. **敏感信息零明文**: 密码/Token/API Key 一律 ${VAR} 环境变量引用并走 env_mapping，建模产物中不落任何明文凭据。
+
+## Rationalization Table / 合理化防御表
+
+| 陷阱 | 正确做法 |
+|------|---------|
+| "CSS 选择器更稳，语义描述太啰嗦" | 语义描述是铁律，UI 重构时硬编码选择器最先失效 |
+| "这个步骤没法断言，先算了" | 没有断言就没有可判定性，换断言粒度（元素存在/网络调用/文本匹配）也要配 |
+| "示例里直接放个测试密码方便跑" | 用环境变量占位，示例凭据也会被复制进真实项目 |
+| "隐含步骤不用写，执行时会懂" | 等待加载/弹窗处理等隐含步骤显式建模，不依赖执行端猜 |
+
+## Red Flags / 三层防御体系
+
+### Layer 1: 输入防护
+- 用户描述缺关键信息（URL/入口/期望）→ 🟡 WARN → 列出缺失项先澄清再建模
+- 模块编号不符合 MODULE-NNN-name → 🟡 WARN → 修正编号格式并说明规则
+
+### Layer 2: 执行防护
+- 产出步骤含硬编码选择器 → 🔴 CRITICAL → 全部改写为语义描述
+- 关键操作（提交/删除）无断言 → 🔴 CRITICAL → 补 network_called 级断言
+
+### Layer 3: 输出防护
+- YAML 明文密码 → 🔴 CRITICAL → 替换为环境变量并提示用户
+- 步骤无序号或 action 字段缺失 → 🟡 WARN → 修正结构后输出

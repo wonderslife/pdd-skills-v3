@@ -5,7 +5,7 @@ license: MIT
 compatibility: 支持 Web (.vue/.css/.scss/.tsx/.jsx)、Android (.kt) 与 iOS (.swift) 源码静态审计
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["web", "ios", "android"]
   triggers:
     - "/ui-review"
@@ -26,7 +26,9 @@ metadata:
 ## 2. 确定性审计脚本
 
 ```bash
-node skills/expert/expert-ui-review/scripts/audit-ui.js \
+# pdd run-skill-script 会在项目技能目录（.pdd/config.yaml 的 ide.skills_dir，或 .trae/.claude/.cursor/.codex/.skills）
+# 与 pdd 安装目录中自动定位本技能的脚本；未安装 pdd CLI 时可改用 node <本技能目录>/scripts/audit-ui.js 直接执行
+pdd run-skill-script expert-ui-review scripts/audit-ui.js \
   --dir . \
   --contrast "#1D2129:#FFFFFF"
 ```

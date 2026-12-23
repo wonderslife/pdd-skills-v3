@@ -5,11 +5,14 @@ license: MIT
 compatibility: 需要业务分析报告和PRD文档
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   triggers:
-    - "提取功能点" | "功能点矩阵" | "FP-"
-    - "从PRD提取" | "功能点分析"
+    - "提取功能点"
+    - "功能点矩阵"
+    - "FP-"
+    - "从PRD提取"
+    - "功能点分析"
 ---
 
 # PDD-Extract Features - 功能点提取技能

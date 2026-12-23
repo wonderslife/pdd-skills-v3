@@ -5,7 +5,7 @@ license: MIT
 compatibility: iOS 16+ / SwiftUI（iOS 17+ 推荐 @Observable）
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["ios", "swift", "swiftui"]
   triggers:
     - "/swiftui"

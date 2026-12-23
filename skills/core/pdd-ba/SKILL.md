@@ -5,12 +5,18 @@ license: MIT
 compatibility: 需要PRD文档或业务需求描述
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
   triggers:
-    - "/analyze" | "/audit" | "/doc"
-    - "分析业务流程" | "需求建模" | "PRD审核"
-    - "业务分析" | "5W1H" | "MECE"
+    - "/analyze"
+    - "/audit"
+    - "/doc"
+    - "分析业务流程"
+    - "需求建模"
+    - "PRD审核"
+    - "业务分析"
+    - "5W1H"
+    - "MECE"
 ---
 
 # PDD-Business Analysis / 业务分析技能

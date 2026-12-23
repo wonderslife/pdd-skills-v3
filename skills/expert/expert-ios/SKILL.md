@@ -5,7 +5,7 @@ license: MIT
 compatibility: iOS 16+ / Xcode 15+ / SPM
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   stack: ["ios", "swift"]
   triggers:
     - "/ios"

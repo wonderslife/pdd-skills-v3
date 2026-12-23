@@ -1,0 +1,10 @@
+## Latest page snapshot
+uid=7_0 RootWebArea "资产处置及评估系统" url="http://pgcz.sjjk.com.cn:8088/index?mkCode=CmAz4RLs"
+  uid=7_1 ignored
+    uid=7_2 ignored
+      uid=7_3 generic
+        uid=7_4 ignored
+      uid=7_5 generic
+        uid=7_6 generic
+          uid=7_7 generic
+

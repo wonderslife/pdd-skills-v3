@@ -72,7 +72,7 @@ function findEvalTargets(skillName, category) {
 async function runSkillEvals(target, verbose) {
   const start = Date.now();
   const evalDir = path.join(target.path, 'evals');
-  const testCases = loadTestCases(evalDir);
+  const testCases = loadTestCases(evalDir, target.name);
 
   const skillResult = {
     skill: target.name,
@@ -132,7 +132,7 @@ async function runSkillEvals(target, verbose) {
   return skillResult;
 }
 
-function loadTestCases(evalDir) {
+function loadTestCases(evalDir, skillName = '') {
   if (!fs.existsSync(evalDir)) return [];
 
   const cases = [];
@@ -146,7 +146,10 @@ function loadTestCases(evalDir) {
       } else if (content.name && content.expect) {
         cases.push({ ...content, _source: file });
       }
-    } catch {}
+    } catch (e) {
+      // 损坏的 eval 定义不得静默吞掉（曾致 testcase-agent 的用例整体消失、回退默认用例）
+      console.warn(chalk.yellow(`  ⚠ ${skillName}: ${file} JSON 解析失败，已跳过 — ${e.message}`));
+    }
   }
 
   return cases.length > 0 ? cases : getDefaultTestCases();
@@ -184,9 +187,10 @@ function getDefaultTestCases() {
           const meta = JSON.parse(fs.readFileSync(metaPath, 'utf-8'));
           const valid = meta.name && meta.version;
           const hasTriggers = Array.isArray(meta.triggers) && meta.triggers.length > 0;
+          const pass = valid && hasTriggers;
           return {
-            pass: valid,
-            message: valid ? '元数据格式正确' : '元数据缺少必要字段',
+            pass,
+            message: pass ? '元数据格式正确' : (valid ? '元数据缺少触发词(triggers)' : '元数据缺少必要字段'),
             details: { name: !!meta.name, version: !!meta.version, triggersCount: meta.triggers?.length || 0 }
           };
         } catch (e) {
@@ -254,7 +258,55 @@ async function executeTestCase(tc, skillPath) {
     return runContentCheck(tc, skillPath);
   }
 
-  return { pass: true, message: `未实现的测试类型: ${tc.type}` };
+  if (tc.type === 'quality') {
+    return runQualityCheck(tc, skillPath);
+  }
+
+  if (tc.type === 'cso') {
+    return runCsoCheck(tc, skillPath);
+  }
+
+  // fail-closed：未实现的测试类型不得默认通过，否则评估结果会出现假绿灯
+  return { pass: false, message: `未实现的测试类型: ${tc.type}（请补充实现或修正用例）` };
+}
+
+/**
+ * quality 类型：行为塑造结构检查（Phase 4 实装，消除 15 个"未实现类型"幽灵失败）
+ * contains 列表为 AND 语义——全部命中才通过（与 has-iron-law/has-red-flags 等用例的
+ * 设计意图一致：如 redFlags 用例要求 Red Flags + Layer 1/2/3 四项齐备）。
+ */
+function runQualityCheck(tc, skillPath) {
+  return runContentCheck({ ...tc, minMatches: Array.isArray(tc.contains) ? tc.contains.length : 1 }, skillPath);
+}
+
+/**
+ * cso 类型：触发词有效性检查（Phase 4 实装）
+ * 口径与 getDefaultTestCases 的内置 triggers-effective 一致：triggers ≥ minTriggers（默认 3）
+ * 且不含过泛触发词（maxGeneric 默认 0，过泛词表 help/do/make/create）。
+ */
+function runCsoCheck(tc, skillPath) {
+  const metaPath = path.join(skillPath, '_meta.json');
+  if (!fs.existsSync(metaPath)) {
+    return { pass: false, message: '_meta.json 不存在，无触发词可校验' };
+  }
+  let triggers;
+  try {
+    triggers = JSON.parse(fs.readFileSync(metaPath, 'utf-8')).triggers || [];
+  } catch (e) {
+    return { pass: false, message: `_meta.json 解析失败: ${e.message}` };
+  }
+  const minTriggers = tc.expect?.minTriggers ?? 3;
+  const maxGeneric = tc.expect?.maxGeneric ?? 0;
+  const GENERIC_WORDS = ['help', 'do', 'make', 'create'];
+  const generic = triggers.filter(t => GENERIC_WORDS.includes(String(t).toLowerCase()));
+  const pass = triggers.length >= minTriggers && generic.length <= maxGeneric;
+  return {
+    pass,
+    message: pass
+      ? `${triggers.length} 个触发词，无过泛词`
+      : `${triggers.length} 个触发词（要求 ≥${minTriggers}）${generic.length ? `，过泛词 ${generic.length} 个（${generic.join('/')}, 上限 ${maxGeneric}）` : ''}`,
+    details: { triggerCount: triggers.length, minTriggers, genericTriggers: generic }
+  };
 }
 
 function runStructureCheck(tc, skillPath) {

@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要架构约束配置
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
 ---
 
 # 架构约束强制 (expert-arch-enforcer)

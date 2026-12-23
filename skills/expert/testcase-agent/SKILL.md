@@ -5,14 +5,23 @@ license: MIT
 compatibility: Chrome DevTools MCP + YAML 测试框架
 metadata:
   author: "PDD Team"
-  version: "3.6"
+  version: "3.6.5"
   lastUpdated: "2026-05-08"
   triggers:
-    - "/test" | "/replay" | "/execute"
-    - "执行测试" | "运行测试" | "回放测试"
-    - "跑一下这个yaml" | "重放刚才的测试"
-    - "开始自动化" | "E2E执行" | "浏览器自动化"
-    - "单步调试" | "带截图执行" | "生成测试报告"
+    - "/test"
+    - "/replay"
+    - "/execute"
+    - "执行测试"
+    - "运行测试"
+    - "回放测试"
+    - "跑一下这个yaml"
+    - "重放刚才的测试"
+    - "开始自动化"
+    - "E2E执行"
+    - "浏览器自动化"
+    - "单步调试"
+    - "带截图执行"
+    - "生成测试报告"
 ---
 
 # Testcase Agent - 自动化测试执行专家
@@ -30,7 +39,7 @@ metadata:
 
 **文件触发**: YAML文件路径(`pdd test replay ./tests/xxx.yaml`) | YAML内容(含test_id:/steps:/action:) | Modeler输出引用
 
-## 五条 Iron Law 铁律
+## Iron Law / 核心铁律（五条）
 > 完整实现见 `references/iron-rules-detail.md`
 
 **铁律1 状态感知优先**: 执行 steps 前先检查登录状态。读取 context_check→获取页面URL/快照→判断登录(home_indicator)→已登录跳过/未登录执行登录。Session 过期立即停止。
@@ -93,3 +102,30 @@ pdd test replay ./tests/ --rerun-failed
 - **CI/CD集成**: CLI 命令+JUnit XML 输出，见 cli-reference.md
 
 > 版本历史: v1.0.0(774行) → v1.0.1(三层重构<300行,详情移references/)
+
+## Rationalization Table / 合理化防御表
+
+| 陷阱 | 正确做法 |
+|------|---------|
+| "步骤很简单，不用每步截图" | 截图是强制留痕，简单步骤同样执行 |
+| "UI 显示成功，API 就不用查了" | 提交/删除/上传类操作必须网络校验，UI 假阳性是常见陷阱 |
+| "自愈失败就跳过这一步" | 走 4 级降级链，失败记录诊断信息后按失败处理，不静默跳过 |
+| "报告最后一起生成" | 数据随执行实时落盘，事后补记必失真 |
+| "登录态上次验证过，这次直接跑" | 每次执行都检查 context_check 与登录态，Session 随时可能过期 |
+
+## Red Flags / 三层防御体系
+
+### Layer 1: 输入防护
+- YAML 用例缺失 context_check → 🟡 WARN → 按"未登录"保守处理并记录
+- 用例引用的环境变量未定义 → 🔴 CRITICAL → 终止并列出缺失变量
+
+### Layer 2: 执行防护
+- 连续步骤无截图 → 🔴 CRITICAL → 暂停补截图，说明原因
+- 元素反复定位失败 → 🟡 WARN → 进入 4 级降级链，记录每级尝试
+- 改数据操作未挂网络监控 → 🔴 CRITICAL → 补网络校验再执行
+
+### Layer 3: 输出防护
+- 报告缺执行摘要或断言统计 → 🔴 CRITICAL → 补齐后输出
+- 失败步骤无诊断建议 → 🟡 WARN → 按错误分类补诊断信息
+- UI 通过但网络校验失败被标为 PASS → 🔴 CRITICAL → 修正为 FAILED 并复核
+

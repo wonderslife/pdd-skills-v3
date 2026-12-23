@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要先完成代码实现
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6"
+  version: "3.6.5"
   parent: pdd-main
 ---
 
