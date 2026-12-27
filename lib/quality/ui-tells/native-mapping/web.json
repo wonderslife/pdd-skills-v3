@@ -1,0 +1,46 @@
+{
+  "platform": "web",
+  "designSystem": "品牌设计系统 + WCAG 2.2 AA",
+  "typography": {
+    "stack": "品牌 display + body 字体配对（≤3 家族）；禁止 Inter/Roboto/Arial 作为主字体",
+    "scale": "明确 modular scale（如 1.25）；使用 DESIGN.md typography 字阶 token"
+  },
+  "navigation": {
+    "primary": "顶栏 / 侧栏按信息架构选择；移动视口主导航用底部 Tab 而非汉堡",
+    "rules": ["桌面端保持导航层级 ≤2", "移动端汉堡仅承载次级设置项"]
+  },
+  "icons": {
+    "system": "统一一套线性/面性图标体系（固定网格、描边、圆角）",
+    "forbidden": ["emoji 当图标", "同一项目混用多个图标库"]
+  },
+  "feedback": {
+    "hover": "明确的 hover 态",
+    "focus": ":focus-visible 可见焦点环",
+    "active": "按压态反馈"
+  },
+  "motion": {
+    "duration": "<300ms",
+    "easing": "ease-out",
+    "animateOnly": ["transform", "opacity"],
+    "reducedMotion": "@media (prefers-reduced-motion: reduce) 必须生效"
+  },
+  "darkMode": {
+    "strategy": "语义 token 驱动 + prefers-color-scheme / [data-theme=dark]",
+    "rules": ["近黑非纯黑、近白非纯白", "用明度做层级", "降低饱和度", "重新设计而非简单反色"]
+  },
+  "safeArea": {
+    "viewport": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+    "zoom": "200% 缩放不裁切、不横向溢出"
+  },
+  "touchTarget": {
+    "min": 24,
+    "recommended": 44,
+    "unit": "px",
+    "ruleId": "FLOOR_TOUCH_TARGET_WEB"
+  },
+  "antiPatterns": [
+    "NATIVE_WEBSITE_IN_PHONE",
+    "NATIVE_HAMBURGER_PRIMARY_NAV",
+    "NATIVE_FAKE_TABBAR"
+  ]
+}

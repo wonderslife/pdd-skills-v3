@@ -232,3 +232,23 @@ verify:static PASS（167 js/58 SKILL.md）；TOKO 262/262 零回归；eval 严�
 3. JSON 配置文件的 catch {} 一律改告警日志；本次两个损坏文件各静默存活了至少一个版本
 4. 行为塑造三段（Iron Law/Rationalization Table/Red Flags）是技能结构约定：标题必须用标准 `## Iron Law`（`## 五条 Iron Law 铁律` 这类变体不满足校验正则）
 5. README 能力承诺与 lib 实际接线必须经 audit:reach 对照——先承诺后实现的能力在 README 用 🧪 实验性标注，豁免登记制保证每个"不可达但保留"都有书面理由与解除条件
+
+---
+
+## 2026-12-27: v3.7.0 跨平台 UI 去 AI 味升级（方案 08 实施）
+
+### Problem
+跨平台（Web/Android/iOS）UI 生成「AI 味过重」：无方向先行协议导致生成物落入训练分布中位数（紫蓝渐变 / Inter / 居中 hero + 三卡片）；无 AI-Tell 规则目录，最明显指纹无检测；审查无分级与豁免；无渲染证据闭环与三端 parity 校验；Token 模型缺 typography/motion/elevation/dark；移动端原生反模式与中文 AI 文案无规则。
+
+### Solution
+按 docs/plans/08-cross-platform-ui-de-ai-upgrade.md 四阶段全部 additive 实施：
+- **Phase 1**：`check-design.js` 支持可选 Schema v2（direction 4 问字段 / platforms / 二阶默认 `DIRECTION_SECOND_ORDER_DEFAULT`，v1 行为冻结）；`export-tokens.js` 扩展 typography/motion/elevation/colors-dark 三端转译 + `collectTokenKeys` / `verifyTokenParity`；`pdd-design-spec` / `pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review` 与三端 expert 技能补 4 问拦截与方案先行。
+- **Phase 2**：新建 `lib/quality/ui-tells/`（引擎 + 4 份规则 JSON 共 44 条：Floor 8 / Reflex 21 / Finish 10 / Native 5；分级、行内 `pdd-ui-ignore` 与 `direction.waivers` 豁免、Tell Score、unverified 不计 P0、只读审计）；`audit-ui.js` 接入 tells（既有 7 项输出不变，`--fix` 需 `--confirm`）；`ci-eval-gate.js` 追加可选 UI 门禁（P0=0，否则 exit 1）。
+- **Phase 3**：`native-mapping/{web,android,ios}.json`；`scripts/ui-parity-check.js`（token parity + 视口/状态/文案键覆盖 → consistency）；`gen-prototype-shell.js` 三端并排对比 + data-copy-key + parity 标注 + reduced-motion/focus-visible。
+- **Phase 4**：`scripts/ui-evidence.js`（Playwright 可选，缺失降级 static-fallback；320/768/1440/1920 + 移动视口 + 200% 缩放 + 焦点顺序 + `--before/--kept` 接线保真）；`testcases/ui-fixture/{web,android,ios}` + DESIGN v1/v2 样例；`tests/ui-de-ai.test.js` 25 用例；复审模板 `expert-ui-review/references/ui-review-template.md`；版本 3.7.0（58 SKILL.md 同步 + README 统计块 + 版本历史）。
+
+### Prevention
+1. 规则引擎文件级 `pattern + missingPattern` 语义必须是「命中 pattern 且缺失 missingPattern 才报」——首版误写为 `else if (missingPattern)` 导致无表格/无 tabbar 的干净文件全部误报，fixture 干净样例（score=100）是必要护栏
+2. 自生成产物也要过自己的规则：prototype 骨架首版因提示文案含 "PRD 第 4 章" 命中 `REFLEX_PRD_LEAK`、`0.2s` 被秒级正则误匹配，均已修正；新产物一律跑 `scanUiTells` 自检
+3. 技能脚本被 `pdd init` 拍平复制后无法相对导入仓库 `lib/`：audit-ui 采用多候选路径加载 ui-tells，且 `init.js#copySkills` 同步复制 `lib/quality/ui-tells → <skillsDir>/_shared/ui-tells`
+4. 发版前必跑：`node --test tests/toko/*.test.js tests/ui-de-ai.test.js`、`npm run verify:static`、`node scripts/gen-docs-stats.js --check`、`node scripts/ci-eval-gate.js`

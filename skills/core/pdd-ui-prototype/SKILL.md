@@ -5,7 +5,7 @@ license: MIT
 compatibility: 建议提供 ui/DESIGN.md（缺省使用内置语义色板），输出纯静态 HTML 可直接用浏览器打开
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:
@@ -26,8 +26,10 @@ metadata:
 
 核心特性：
 - **三端视口切换**：内置 `Web (1280px)` / `iOS (390×844)` / `Android (412×915)` 预览框一键切换。
+- **三端并排对比**：工具栏「三端并排」模式同屏展示三视口，并带 token parity 标注。
 - **四态切换栏**：内置 `normal` / `loading` / `empty` / `error` 交互态预览，避免实现阶段遗漏边界态。
-- **Token 对齐**：自动复用 `ui/DESIGN.md` 中的 CSS 变量。
+- **Token 对齐**：自动复用 `ui/DESIGN.md` 中的 CSS 变量（含 typography / motion / elevation / dark）。
+- **方案先行**：进入整页实现前，先输出 3 个方向（或 hero 单屏方案）并排对比，经冷评审/用户确认后再落整页。
 
 ## 2. 执行步骤
 

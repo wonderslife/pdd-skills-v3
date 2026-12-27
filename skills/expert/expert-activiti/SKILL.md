@@ -5,7 +5,7 @@ license: MIT
 compatibility: Activiti 7.x
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   triggers:
     - "/activiti"
     - "/bpmn"

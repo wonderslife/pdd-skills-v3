@@ -5,7 +5,7 @@ license: MIT
 compatibility: 支持 Web (.vue/.css/.scss/.tsx/.jsx)、Android (.kt) 与 iOS (.swift) 源码静态审计
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   stack: ["web", "ios", "android"]
   triggers:
     - "/ui-review"
@@ -44,12 +44,28 @@ pdd run-skill-script expert-ui-review scripts/audit-ui.js \
 | `UI_IOS_MISSING_A11Y_ID` | iOS | info | SwiftUI `Button` 缺少 `accessibilityIdentifier` / `accessibilityLabel` |
 | `UI_CONTRAST_LOW` | 通用 | error | `--contrast fg:bg` 对比度低于 WCAG AA 4.5:1 |
 
+### 2.1 AI-Tell 规则引擎（3.7.0 新增，`lib/quality/ui-tells/`）
+
+`audit-ui.js` 的 `tells` 字段输出规则引擎结果（既有 7 项规则输出格式不变）：
+
+- **分级**：`Floor`（P0，error，CI 阻断）/ `Reflex`（P1，warning，默认提示）/ `Finish`（P2，info，不阻断）
+- **Tell Score**：0–100，`100 - 15×Floor - 5×Reflex - 2×Finish`（豁免与未验证项不计罚分）
+- **豁免**：行内注释 `// pdd-ui-ignore RULE_ID: 理由`（同行或下一行生效）+ `ui/DESIGN.md` 的 `direction.waivers` 全局豁免
+- **检测纪律**：默认 `--readonly` 只读审计、不修改任何文件；修复必须先按编号确认（`--fix --confirm RULE_ID[,RULE_ID]`，未确认退出码 2）；无法从代码验证的规则标记 `unverified`，不计入 P0 阻断
+- **三端原生反模式**：`NATIVE_WEBSITE_IN_PHONE` / `NATIVE_HAMBURGER_PRIMARY_NAV` / `NATIVE_FAKE_TABBAR` / `NATIVE_ANDROID_M2_IMPORT` / `NATIVE_IOS_IGNORE_SAFE_AREA`，映射表见 `lib/quality/ui-tells/native-mapping/{web,android,ios}.json`
+
+```bash
+# 只读审计 + AI-Tell 评分
+pdd run-skill-script expert-ui-review scripts/audit-ui.js --dir . --readonly --design ui/DESIGN.md
+```
+
 ## 3. 人工走查补充清单
 
 - **状态完整性**：列表/详情页是否同时实现 `loading` / `empty` / `error` / `normal`。
-- **热区尺寸**：iOS 点击热区 `>= 44×44pt`，Android `>= 48×48dp`。
+- **热区尺寸**：iOS 点击热区 `>= 44×44pt`，Android `>= 48×48dp`，Web `>= 24px`。
 - **颜色非唯一编码**：业务状态是否同时配齐颜色 + 图标或文字标签。
 - **深色模式与动态字号**：避免硬编码固定高度截断多行文本。
+- **去 AI 味验收**：Tell Score ≥85、P0=0、P1 ≤3 条/页且全部有豁免理由；遮 logo 冷评审仍能识别为「这个产品」；三端 token parity 100%、结构/状态/文案键一致率 ≥95%（`scripts/ui-parity-check.js`）；渲染证据包（320/768/1440/1920 + 移动视口 + 200% 缩放 + 焦点顺序）由 `scripts/ui-evidence.js` 产出。
 
 ## 4. 与其他技能协作
 

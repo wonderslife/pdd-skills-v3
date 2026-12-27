@@ -1,0 +1,101 @@
+{
+  "level": "Finish",
+  "description": "P2 工艺打磨：info，不阻断。",
+  "rules": [
+    {
+      "id": "FINISH_TRANSITION_LONG",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "(?:transition(?:-duration)?\\s*:\\s*|\\bduration-)(\\d+)(?:ms)?",
+      "numeric": { "group": 1, "gt": 300 },
+      "message": "动效时长超过 300ms —— 交互反馈应快速克制",
+      "fix": "默认动效 <300ms ease-out；仅动画 transform / opacity"
+    },
+    {
+      "id": "FINISH_TRANSITION_LONG_SECONDS",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "transition[^;\\n]*(?<![\\d.])(?:0\\.[4-9]\\d*|[1-9](?:\\.\\d+)?)s\\b",
+      "message": "动效时长超过 0.4s —— 交互反馈应快速克制",
+      "fix": "默认动效 <300ms ease-out"
+    },
+    {
+      "id": "FINISH_BOUNCE_EASING",
+      "level": "Finish",
+      "platforms": ["all"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "cubic-bezier\\([^)]*-\\s*0\\.\\d+|\\banimate-bounce\\b",
+      "flags": "i",
+      "message": "回弹/过冲缓动（bounce / 负值 cubic-bezier）",
+      "fix": "改用 ease-out 或标准 spring 默认参数"
+    },
+    {
+      "id": "FINISH_TABLE_TABULAR_NUMS",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "scope": "file",
+      "pattern": "<td[^>]*>[^<]*\\d",
+      "missingPattern": "tabular-nums|font-variant-numeric",
+      "message": "表格含数字列但未声明 tabular-nums —— 数字未右对齐/等宽对齐",
+      "fix": "数字列右对齐并加 font-variant-numeric: tabular-nums"
+    },
+    {
+      "id": "FINISH_HARDCODED_ZINDEX",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "z-index\\s*:\\s*(?:[1-9]\\d{2,})",
+      "message": "硬编码超大 z-index —— 层级体系失控信号",
+      "fix": "使用统一的层级 token（如 --z-modal / --z-popover）"
+    },
+    {
+      "id": "FINISH_INLINE_STYLE",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "pattern": "style=\"[^\"]*(?:font-size|color)\\s*:",
+      "message": "内联 style 写死字号/颜色 —— 绕过 token 体系",
+      "fix": "改用 class + CSS 变量 / 语义 token"
+    },
+    {
+      "id": "FINISH_STOCK_IMAGE",
+      "level": "Finish",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "via\\.placeholder|placehold\\.co|picsum\\.photos|unsplash\\.com|source\\.unsplash",
+      "flags": "i",
+      "message": "使用占位图/库存图服务 —— 优先真实产品画面",
+      "fix": "替换为真实产品截图或品牌素材"
+    },
+    {
+      "id": "FINISH_HEAVY_SHADOW",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "box-shadow\\s*:\\s*0\\s+(?:[2-9]\\d|\\d{3,})px",
+      "message": "大偏移弥散阴影 —— 检查是否符合 DESIGN.md「描边或浮起二选一」策略",
+      "fix": "收敛阴影分级；避免发丝边框 + 弥散阴影叠加与彩色发光阴影"
+    },
+    {
+      "id": "FINISH_UPPERCASE_LABEL",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "text-transform\\s*:\\s*uppercase",
+      "message": "uppercase 标签 —— 中文语境无效且易造成双语印章感",
+      "fix": "中文界面避免 uppercase；英文标签也需确认必要"
+    },
+    {
+      "id": "FINISH_FORM_INPUT_NO_TYPE",
+      "level": "Finish",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "pattern": "<input(?![^>]*\\btype=)[^>]*>",
+      "message": "<input> 未声明 type —— 移动端键盘与校验行为不明确",
+      "fix": "显式声明 type（email / tel / number / password / search 等）"
+    }
+  ]
+}

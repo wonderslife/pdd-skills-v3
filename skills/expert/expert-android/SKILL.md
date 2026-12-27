@@ -5,7 +5,7 @@ license: MIT
 compatibility: Android API 24+ / AGP 7.x-8.x
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   stack: ["android"]
   triggers:
     - "/android"

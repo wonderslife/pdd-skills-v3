@@ -13,3 +13,6 @@ skills/**/*.pdf
 
 # 轨道 B 消融评测运行时产物（用例 evals/track-b/cases.json 入库，报告不入库）
 evals/track-b/last-report.json
+
+# npm 本地认证配置（含 _authToken，禁止提交）
+.npmrc

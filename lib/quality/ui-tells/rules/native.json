@@ -1,0 +1,57 @@
+{
+  "level": "Reflex",
+  "description": "跨端原生反模式（NATIVE_*）：Web 思维污染移动端、平台原生语言不合规。映射表见 native-mapping/*.json。",
+  "rules": [
+    {
+      "id": "NATIVE_WEBSITE_IN_PHONE",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "scope": "file",
+      "pattern": "(?=[\\s\\S]*(?:max-width\\s*:\\s*|width\\s*[:=]\\s*[\"']?)(?:3\\d\\d|4\\d\\d)px)(?=[\\s\\S]*(?:text-(?:4xl|5xl|6xl)|font-size\\s*:\\s*(?:3[2-9]|[4-9]\\d)px))",
+      "flags": "i",
+      "message": "移动视口出现 Web 式 hero 大标题 —— 「手机里的网站」反模式",
+      "fix": "移动端使用原生导航与信息密度；首屏聚焦唯一主任务，避免 hero 级大标题"
+    },
+    {
+      "id": "NATIVE_HAMBURGER_PRIMARY_NAV",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "pattern": "☰|aria-label=[\"'](?:Open|Toggle|打开|展开)\\s*(?:menu|菜单)[\"']|\\bmenu-toggle\\b",
+      "flags": "i",
+      "message": "移动端用汉堡菜单承载主导航 —— 应使用底部 TabBar / NavigationBar",
+      "fix": "主导航改为底部 Tab（≤5 项），汉堡仅承载次级设置项"
+    },
+    {
+      "id": "NATIVE_FAKE_TABBAR",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "scope": "file",
+      "pattern": "class=[\"'][^\"']*tab-?bar[^\"']*[\"']",
+      "flags": "i",
+      "missingPattern": "href=|to=|NavLink|onClick|@click|NavigationBar",
+      "message": "假 tab bar（装饰性底栏，无路由/点击实体）",
+      "fix": "为 tab 项绑定真实路由或 onClick，或移除装饰栏"
+    },
+    {
+      "id": "NATIVE_ANDROID_M2_IMPORT",
+      "level": "Reflex",
+      "platforms": ["android"],
+      "extensions": [".kt"],
+      "pattern": "import\\s+androidx\\.compose\\.material\\.",
+      "message": "Android 使用 Material 2（androidx.compose.material）而非 Material 3",
+      "fix": "迁移到 androidx.compose.material3，并优先动态取色（dynamic color）"
+    },
+    {
+      "id": "NATIVE_IOS_IGNORE_SAFE_AREA",
+      "level": "Reflex",
+      "platforms": ["ios"],
+      "extensions": [".swift"],
+      "pattern": "\\.edgesIgnoringSafeArea\\(",
+      "message": "SwiftUI 使用已废弃的 edgesIgnoringSafeArea —— 忽略 Safe Area 与刘海/灵动岛",
+      "fix": "改用 .ignoresSafeArea(edges:) 并仅在背景层使用，内容尊重 Safe Area"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Jetpack 最新稳定版 / Compose BOM 2024.x / Kotlin 2.0
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   stack: ["android"]
   triggers:
     - "/compose"
@@ -85,6 +85,14 @@ UserListScreen(state = state, onRefresh = viewModel::load, onUserClick = navToDe
 - Room：DAO 返回 `Flow<List<T>>`；迁移用 `Migration` 对象 + `exportSchema=true`；主线程禁写
 - Navigation：路由常量集中定义（`Routes.kt`）；参数类型化（`navArgument("id") { type = NavType.LongType }`）；跨模块路由见 `expert-android` §4
 - WorkManager：周期任务最小 15 分钟；约束用 `Constraints`；重试策略 `BackoffPolicy.EXPONENTIAL`
+
+## 5.5 UI 生成前置门禁（方向协议）
+
+生成任何 Compose 页面前：
+
+1. 确认 `ui/DESIGN.md` 的 `direction` 4 问已回答（artifact 类型 / 用户与主任务 / 3–5 个形容词 / 反参考）；未回答先提问，不出 UI。
+2. 先给 3 个方向（或 hero 单屏方案）并排对比，经确认后再落整页代码。
+3. 移动端遵循 Material 3 / HIG：优先 Material 3 组件与动态取色、图标用 Material Symbols（禁止 emoji 当图标）、热区 ≥48dp、edge-to-edge + WindowInsets；禁止把 Web 式 hero/汉堡主导航搬进手机（反模式见 `lib/quality/ui-tells/native-mapping/android.json`）。
 
 ## 6. 与其他技能协作
 

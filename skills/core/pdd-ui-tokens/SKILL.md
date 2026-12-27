@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要 ui/DESIGN.md（含 YAML front matter 中的 colors / spacing / radius 等语义 token）
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   parent: pdd-main
   stack: ["web", "ios", "android"]
   triggers:
@@ -53,8 +53,13 @@ pdd run-skill-script pdd-ui-tokens scripts/export-tokens.js \
    - Web CSS：`colors.state-rejected` → `--color-state-rejected`
    - Android Compose：`colors.state-rejected` → `DesignTokens.Colors.stateRejected`（`Color(0xFF...)`）
    - iOS SwiftUI：`colors.state-rejected` → `DesignTokens.Colors.stateRejected`（`Color(hex: 0x...)`）
-3. **尺寸单位**：`spacing` / `radius` 中的 `px` 数值自动映射到 Web `px`、Android `.dp`、iOS `CGFloat`。
-4. **深色模式与动态字号提示**：若需支持 Dark Mode / Dynamic Type，请在 `ui/DESIGN.md` 中新增 `colors-dark` 语义组并保持键名一一对应。
+3. **尺寸单位**：`spacing` / `radius`（兼容 `rounded`）中的 `px` 数值自动映射到 Web `px`、Android `.dp`、iOS `CGFloat`。
+4. **深色模式**：`colors-dark` 语义组会同时导出到三端（Web `[data-theme="dark"]`、Android `ColorsDark`、iOS `ColorsDark`），键名与 `colors` 一一对应。
+5. **Token Model v2（可选组，存在才输出）**：
+   - `typography`：字阶（`size` / `lineHeight` / `weight` / `letterSpacing` / `family`）→ Web `--font-*` / Android `Typography` / iOS `Typography`
+   - `motion`：`duration-*`（ms）与 `ease-*` → Web `--motion-*` / Android `Motion` / iOS `Motion`
+   - `elevation`：阴影分级 → Web `--elevation-*` / Android `Elevation` / iOS `Elevation`
+6. **Parity 自检**：导出结果包含 `parity` 字段（`ok` / `parity` / `total` / `missing`），校验三端键集合一致率必须 100%；也可调用 `verifyTokenParity(tokens)` 单独校验。
 
 ## 4. 与其他技能协作
 

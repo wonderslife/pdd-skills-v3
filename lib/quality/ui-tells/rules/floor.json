@@ -1,0 +1,87 @@
+{
+  "level": "Floor",
+  "description": "P0 硬底线：无障碍与诚实性。error，CI 阻断；unverified 规则仅提示不计入阻断。",
+  "rules": [
+    {
+      "id": "FLOOR_FOCUS_OUTLINE_REMOVED",
+      "level": "Floor",
+      "platforms": ["web"],
+      "extensions": [".css", ".scss", ".vue", ".html", ".tsx", ".jsx"],
+      "scope": "file",
+      "pattern": "outline\\s*:\\s*(?:none|0)\\b",
+      "missingPattern": ":focus-visible",
+      "message": "移除了默认 outline 却未提供 :focus-visible 焦点环 —— 键盘用户将看不到焦点位置",
+      "fix": "保留 outline 或补充 :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }"
+    },
+    {
+      "id": "FLOOR_WEB_NO_REDUCED_MOTION",
+      "level": "Floor",
+      "platforms": ["web"],
+      "extensions": [".css", ".scss", ".vue", ".html", ".tsx", ".jsx"],
+      "scope": "file",
+      "pattern": "(?:animation|transition)\\s*:",
+      "missingPattern": "prefers-reduced-motion",
+      "message": "存在动画/过渡但未声明 @media (prefers-reduced-motion: reduce) —— 忽略了系统减弱动效设置",
+      "fix": "补充 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }"
+    },
+    {
+      "id": "FLOOR_TOUCH_TARGET_WEB",
+      "level": "Floor",
+      "platforms": ["web"],
+      "extensions": [".css", ".scss", ".vue", ".html", ".tsx", ".jsx"],
+      "pattern": "min-(?:height|width)\\s*:\\s*(\\d+(?:\\.\\d+)?)px",
+      "numeric": { "group": 1, "lt": 24 },
+      "message": "交互热区下限小于 24px（WCAG 2.2 最小目标尺寸）",
+      "fix": "将 min-height / min-width 提升至 ≥24px（推荐 44px）"
+    },
+    {
+      "id": "FLOOR_TOUCH_TARGET_ANDROID",
+      "level": "Floor",
+      "platforms": ["android"],
+      "extensions": [".kt"],
+      "pattern": "(?:minHeight|minWidth|minimumInteractiveComponentSize|defaultMinSize)[^\\n]{0,60}?(\\d+(?:\\.\\d+)?)\\.dp",
+      "numeric": { "group": 1, "lt": 48 },
+      "message": "Android 交互热区小于 48dp（Material 3 最小触控目标）",
+      "fix": "将交互元素最小尺寸提升至 ≥48.dp"
+    },
+    {
+      "id": "FLOOR_TOUCH_TARGET_IOS",
+      "level": "Floor",
+      "platforms": ["ios"],
+      "extensions": [".swift"],
+      "pattern": "\\.frame\\(\\s*min(?:Width|Height)\\s*:\\s*(\\d+(?:\\.\\d+)?)",
+      "numeric": { "group": 1, "lt": 44 },
+      "message": "iOS 交互热区小于 44pt（Apple HIG 最小触控目标）",
+      "fix": "将 .frame(minWidth:/minHeight:) 提升至 ≥44"
+    },
+    {
+      "id": "FLOOR_VUE_CLICK_DIV",
+      "level": "Floor",
+      "platforms": ["web"],
+      "extensions": [".vue"],
+      "pattern": "<div[^>]*@click(?![^>]*(?:role=|tabindex=))",
+      "message": "非交互 div 绑定 @click 且缺少 role/tabindex —— 键盘与读屏不可操作",
+      "fix": "改用 <button>，或补充 role=\"button\" tabindex=\"0\" 与键盘事件处理"
+    },
+    {
+      "id": "FLOOR_LOREM_PLACEHOLDER",
+      "level": "Floor",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "Lorem ipsum|John Doe|Jane Doe|张三.{0,12}(?:CEO|创始人)",
+      "flags": "i",
+      "message": "界面中存在 Lorem ipsum / John Doe / 张三 CEO 等占位内容 —— 不得作为成品交付",
+      "fix": "替换为真实业务文案；未就绪内容应显式走空状态而非占位假数据"
+    },
+    {
+      "id": "FLOOR_FAKE_KPI",
+      "level": "Floor",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "(?:99\\.9%|100%)\\s*(?:满意度|好评|客户满意|安全)|(?:10,?000|100,?000|1,?000,?000)\\+\\s*(?:用户|企业|客户|团队)",
+      "unverified": true,
+      "message": "疑似硬编码的营销式 KPI 数字（需人工/运行时确认是否真实绑定数据）",
+      "fix": "确认数字来自真实数据源；无法验证时不作为缺陷阻断，改为人工复核"
+    }
+  ]
+}

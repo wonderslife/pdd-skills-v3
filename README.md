@@ -1,4 +1,4 @@
-# PDD-Skills v3.6.5
+# PDD-Skills v3.7.0
 
 > 从需求文档到代码交付的全链路自动化平台 — **7 大 Phase**、**60 个技能**（58 个随 npm 分发）、**24 个 Bug 模式**、**30 条 PRD 规则**、**4 级质量门控**；新增 **跨端 UI 设计闭环**（`pdd-ui-tokens` / `pdd-ui-prototype` / `expert-ui-review`）与 **Swift 原生 iOS 支持**；**Token 优化与流式模型适配（v3.5.0）**：CAG 上下文装配、PSE 统一流式事件、MSSA 模型适配器、预算流式闭环
 >
@@ -11,7 +11,7 @@
 
 | 指标 | 值 | 来源 |
 |------|----|------|
-| 当前版本 | v3.6.5 | `package.json` |
+| 当前版本 | v3.7.0 | `package.json` |
 | 技能总数 | 58 | `skills/*/*/SKILL.md` |
 | core | 14 | `skills/core/*/SKILL.md` |
 | expert | 23 | `skills/expert/*/SKILL.md` |
@@ -98,11 +98,11 @@
 
 ### 🎯 七大能力矩阵 / Seven Capability Matrix
 
-> **English**: **PDD-Skills v3.6.5 Capability Panorama**
+> **English**: **PDD-Skills v3.7.0 Capability Panorama**
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
-│                       PDD-Skills v3.6.5 能力全景图 / Capability Panorama        │
+│                       PDD-Skills v3.7.0 能力全景图 / Capability Panorama        │
 ├─────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                 │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐                        │
@@ -135,7 +135,7 @@
 
 | 指标 / Metric                      | 数值 / Value                                                                                                      |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **版本 / Version**                 | **v3.6.5**                                                                                                      |
+| **版本 / Version**                 | **v3.7.0**                                                                                                      |
 | **核心技能 / Core Skills**           | 16 个（含跨端 UI 闭环：`pdd-design-spec` / `pdd-ui-tokens` / `pdd-ui-prototype`）                                                               |
 | **专家技能 / Expert Skills**         | **23 个**（安全/性能/MySQL/若依/若依权限/Activiti/Vue3/微服务/Bug修复/测试用例建模/测试执行/架构/工程/系统/**Kotlin/Android/Jetpack/Android测试/Swift/iOS/SwiftUI/iOS测试/UI审查**） |
 | **熵减技能 / Entropy Skills**        | 4 个（审计 + 架构约束 + 代码质量 + 自动重构）；扫描器支持 **JS/TS/Python/Java**，评分按 **KLOC 密度归一化**                                     |
@@ -1713,7 +1713,7 @@ pdd-skills-v3/
 │   ├── ruff.toml              # Python Ruff配置
 │   └── sqlfluff.cfg           # SQL SQLFluff配置
 ├── hooks/                      # Hook 配置 / Hook Configuration
-└── package.json                # v3.6.5
+└── package.json                # v3.7.0
 ```
 
 ***
@@ -1923,6 +1923,7 @@ python skills/core/pdd-entropy-reduction/scripts/entropy_scan.py \
 
 | 版本 / Version   | 日期 / Date  | 重要变更 / Major Changes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | -------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **v3.7.0**     | 2026-12-27 | **★ 跨平台 UI 去 AI 味升级 / Cross-Platform UI De-AI Upgrade**: DESIGN.md Schema v2 方向先行协议（`direction` 4 问 + 二阶默认警告 + v1 兼容）与 Token Model v2（typography/motion/elevation/dark 三端转译 + parity 自检）；新增 `lib/quality/ui-tells/` AI-Tell 规则引擎（44 条规则，Floor/Reflex/Finish 分级、行内与 direction 豁免、Tell Score 0-100、unverified 不计入 P0、只读审计与按编号确认修复）；三端原生映射 `native-mapping/{web,android,ios}.json` 与移动端反模式规则；`scripts/ui-parity-check.js` 三端一致率校验、`pdd-ui-prototype` 三端并排对比视图、`scripts/ui-evidence.js` 渲染证据包（320/768/1440/1920 + 移动视口 + 200% 缩放 + 焦点顺序 + before/after 接线保真，缺 Playwright 自动降级）；`audit-ui.js` 接入 ui-tells，`ci-eval-gate.js` 追加可选 UI 门禁（P0=0）。**兼容性红线**：58 技能触发语义、REST 端点、SDK 签名、TOKO 262 测试基线零变更。详见 [设计方案](docs/plans/08-cross-platform-ui-de-ai-upgrade.md) |
 | **v3.5.0**     | 2026-11-25 | **★ Token 优化与流式模型适配 / Token Optimization & Streaming Model Adaptation**: 新增 **CAG 上下文装配网关**（`lib/context-assembly/`）——Tier 0-3 四层装配模型、装配报价单 manifest（manifest\_version 1.0）、工件摘要化（结构化边界不破坏截断）、前缀稳定化（KV-Cache 友好排序 + 缓存命中观测）、阶段感知白名单（IMPL 阶段 expert 池 18→3-4，单会话装配压缩 ≥40%）、压实模板（长会话综合 ≥55%）；新增 **PSE 统一流式事件层**（`lib/streaming/pse-events.js`，11 类事件 + SSE 编解码 + `POST /v1/stream` 纯新增端点）；新增 **MSSA 模型流式适配器**（8 家族：openai/anthropic/gemini/deepseek/qwen/glm/kimi/doubao，独立版本 + tested\_at + upstream\_version 声明，tokenizer profile content\_hash 锁定，降级链 openai fallback）；预算流式闭环（usage 双轨计数、三级软熔断梯级、记账误差 ≤5%）；质量评分新增可选 cost 子项（默认关闭，权重 ≤0.10）。**兼容性红线**：53 技能触发语义、既有 17 REST 端点、MCP 协议、budget-manager 类接口零变更（发版核验 8 项全绿，报告见 docs/reviews/review-20261125-131444.md）；npm 包体积增幅 0.48%。详见 [设计方案](docs/plans/05-token-optimization-and-streaming-model-adaptation.md) |
 | **v3.4.0-dev** | 2026-11-21 | **★ Kotlin 原生 Android 支持 / Kotlin Native Android Support**: 新增工程类型探测器 `lib/project-type/detector.js`（spring-boot/ruoyi/vue3/android-kotlin/android-compose/mixed）；`lib/android/` 四模块（kotlin-parser / gradle-inspector / lifecycle-analyzer / contract-bridge）——Gradle 体检评分、5 类生命周期反模式审查、OpenAPI→Kotlin DTO+Retrofit 契约产物；新增 4 个专家技能（expert-kotlin / expert-android / expert-jetpack / expert-android-test），总技能数 49 → **53**；linter 注册 detekt/ktlint/android-lint（仅 Android 工程激活）；新增 `android-toolchain` 插件（pre-verify Gradle 体检）与 ADB 测试框架（`tests/framework/` adb\_executor / ui\_selector / android\_run，`adb.*` YAML 用例与 Web 用例同构）。**兼容性红线**：Java/RuoYi 工程契约输出与 3.3.x 零差异；顺带修复 plugin-sdk.js 两处预存注释语法错误。详见 [Android 支持](#-kotlin-原生-android-support--android-support-new-v340-dev) 与 [设计方案](docs/plans/04-kotlin-android-capability-enhancement.md) |
 | **v3.3.1**     | 2026-10-19 | **设计规范消费闭环 / Design Spec Consumption Loop**: `pdd-implement-feature` 升级至 v2.1 —— 流程新增 **Step 2「读取界面设计规范」**：前端编码前必须读取 `ui/DESIGN.md`（颜色 token、状态色板、4px 间距密度、组件模式），并输出第 9 条铁律「设计规范对齐」与新红旗 EXEC-IMPL-007；`ui/DESIGN.md` 缺失时输出 WARN 提示先运行 `/pdd-design-spec`（不阻塞后端实现）。同时修正 README/package.json 中的技能计数（41+ → **49**，core 14 / expert 14），补全核心技能列表。详见 [界面设计规范](#-界面设计规范--design-spec-new-v330)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
@@ -1954,7 +1955,7 @@ python skills/core/pdd-entropy-reduction/scripts/entropy_scan.py \
 ***
 
 <p align="center">
-  <b>PDD-Skills v3.6.5 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
+  <b>PDD-Skills v3.7.0 — 让 AI 成为你的全职结对编程伙伴 🤖</b>
   <br>
   <b>Let AI be your full-time pair programming partner 🤖</b>
 </p>

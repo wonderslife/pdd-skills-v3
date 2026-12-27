@@ -5,7 +5,7 @@ license: MIT
 compatibility: Vue 3 + Element Plus / Ant Design Vue 前端项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   triggers:
     - "/vue3"
     - "/前端"
@@ -133,6 +133,9 @@ const rules = reactive<FormRules>({
 
 ## 5. Guardrails
 
+- [ ] 生成任何页面/组件前，先确认 `ui/DESIGN.md` 的 `direction` 4 问（artifact 类型 / 用户与主任务 / 3–5 个形容词 / 反参考）已回答；未回答禁止直接出 UI
+- [ ] 先方案后代码：整页实现前先给 3 个方向（或 hero 单屏方案）并排对比，经确认后再落代码
+- [ ] 禁止 Inter/Roboto/Arial 作为主字体；禁止紫蓝渐变、emoji 当图标、卡片套卡片、空洞营销文案；Web 必须提供 `:focus-visible` 且 200% 缩放不裁切
 - [ ] 禁止在组件中硬编码状态映射，必须使用统一的 constants.js 或字典管理
 - [ ] 表单提交前必须调用 `formRef.value?.validate()`
 - [ ] 列表页必须实现 `onActivated()` 钩子用于 keep-alive 场景

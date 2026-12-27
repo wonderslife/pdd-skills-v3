@@ -5,7 +5,7 @@ license: MIT
 compatibility: 需要业务分析报告和PRD文档
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   parent: pdd-main
   triggers:
     - "提取功能点"

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Swift 5.9+ / 6.0，iOS 与 Swift Package 目标
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   stack: ["swift"]
   triggers:
     - "/swift"

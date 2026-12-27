@@ -5,7 +5,7 @@ license: MIT
 compatibility: 若依框架项目
 metadata:
   author: "neuqik@hotmail.com"
-  version: "3.6.5"
+  version: "3.7.0"
   triggers:
     - "/ruoyi"
     - "/若依"

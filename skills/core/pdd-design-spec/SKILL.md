@@ -4,7 +4,7 @@ description: 生成界面设计规范（DESIGN.md）。在 PRD 与 specs 生成�
 license: MIT
 compatibility: 需要 PRD（第4章界面原型）+ specs/spec.md（第4章前端页面设计、第6章前端实现约定）；两者缺一可降级生成，但需标注缺失来源
 metadata:
-  version: "3.6.5"
+  version: "3.7.0"
   parent: pdd-main
   triggers:
     - "生成界面规范"
@@ -71,6 +71,34 @@ PRD 第4章是**逐页列举**，DESIGN.md 是**横向收敛**。同一批信息
 
 ## 二、生成流程
 
+### Step -1. 方向先行（4 问拦截，Schema v2）
+
+在写任何 token 或页面之前，必须先回答 4 个问题；**未回答禁止进入 UI 生成**：
+
+1. **artifact 类型**：落地页 / dashboard / 电商 / 工具 / 内容…
+2. **用户与唯一主任务**：谁在用、进来第一件事做什么
+3. **3–5 个品牌形容词**：如 克制 / 可信 / 高密度
+4. **反参考**：明确「不要像什么」（如 不要像营销落地页 / 不要 Notion 风）
+
+把答案写进 `ui/DESIGN.md` front matter 的 `direction` 块（**全部字段可选**，缺省时行为与 3.6.5 完全一致，v1 文件继续通过校验）：
+
+```yaml
+direction:
+  artifact_type: "saas-dashboard"
+  audience: "企业财务分析师"
+  adjectives: ["克制", "可信", "高密度"]   # 3–5 个
+  essence: "安静的专业工具"
+  signature_move: "等宽数字栏 + 极细分隔线"  # 全项目唯一签名动作
+  anti_references: ["不要像营销落地页", "不要 Notion 风"]
+platforms: [web, android, ios]
+```
+
+配套纪律：
+- **先方案后代码**：生成整页前先给 3 个方向（或 hero 单屏方案）并排对比，经冷评审/用户确认后才进入整页实现；禁止直接输出整页后让用户「看着改」。
+- **二阶默认警告**：方向命中「奶油底+陶土 / 近黑+荧光绿 / broadsheet」时，`check-design.js` 输出 `DIRECTION_SECOND_ORDER_DEFAULT`，需确认这是 brief 的主动选择。
+- **Token 约束**：圆角全项目 ≤2 个值；阴影只选「明确描边」或「柔和浮起」一种策略；动效默认 <300ms ease-out 且尊重 `prefers-reduced-motion`；字体禁止以 Inter/Roboto/Arial 作为主字体；暗色模式重新设计而非简单反色。
+- **原生映射**：移动端遵循 Material 3 / HIG，Web 遵循 WCAG 2.2 AA；三端映射表见 `lib/quality/ui-tells/native-mapping/`。
+
 ### Step 0. 前置检查
 
 1. 定位 PRD：`*.prd` / `*PRD*.md` / `my-feature.prd`（与 `gen-spec.mjs` 的探测规则保持一致）
@@ -129,6 +157,7 @@ pdd run-skill-script pdd-design-spec scripts/gen-design-scaffold.js \
 - **引用式而非硬编码**：组件里写 `{colors.primary}`，不写 `#165DFF`
 - **角色命名而非外观命名**：写 `state-rejected`，不写 `red-2`
 - **状态色与品牌色分离**：`live` 必须是独立命名空间，不与 `primary` 混用
+- **Token Model v2（可选组）**：`typography`（字阶 size/lineHeight/weight/family）、`motion`（duration/ease-out）、`elevation`（阴影分级）、`colors-dark`（暗色语义组，键名与 `colors` 一一对应）；由 `pdd-ui-tokens` 确定性转译到三端
 
 ### Step 4. 定数据密度（后台项目必做）
 
@@ -169,7 +198,7 @@ Don'ts 必须是**可机器判定的**（"不要用 `primary` 填充按钮" 可�
 pdd run-skill-script pdd-design-spec scripts/check-design.js <项目根>/ui/DESIGN.md
 ```
 
-脚本检查 7 项：front matter 合法性 / 必需顶层键 / 裸 hex / token 引用完整性 / 状态色数量 / **状态色冲突（色相 × 明度双重判定）** / 对比度。退出码 0 通过、1 严重、2 有警告。
+脚本检查 7 项：front matter 合法性 / 必需顶层键 / 裸 hex / token 引用完整性 / 状态色数量 / **状态色冲突（色相 × 明度双重判定）** / 对比度；另有 Schema v2 可选校验（`direction` / `platforms` / 二阶默认组合 `DIRECTION_SECOND_ORDER_DEFAULT`，缺省时对 v1 文件零影响）。退出码 0 通过、1 严重、2 有警告。
 
 再把不通过项按 `references/audit-checklist.md` 的 12 项写入 `design-audit-report.md`。
 

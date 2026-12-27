@@ -5,7 +5,7 @@ license: MIT
 compatibility: iOS 16+ / SwiftUI（iOS 17+ 推荐 @Observable）
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   stack: ["ios", "swift", "swiftui"]
   triggers:
     - "/swiftui"
@@ -79,6 +79,14 @@ struct ItemListView: View {
     }
 }
 ```
+
+## 3.5 UI 生成前置门禁（方向协议）
+
+生成任何 SwiftUI 页面前：
+
+1. 确认 `ui/DESIGN.md` 的 `direction` 4 问已回答（artifact 类型 / 用户与主任务 / 3–5 个形容词 / 反参考）；未回答先提问，不出 UI。
+2. 先给 3 个方向（或 hero 单屏方案）并排对比，经确认后再落整页代码。
+3. 移动端遵循 Apple HIG：字体用 SF Pro（`.system`）、图标用 SF Symbols（禁止 emoji 当图标）、热区 ≥44pt、尊重 Safe Area 与 Dynamic Type；禁止把 Web 式 hero/汉堡主导航搬进手机（反模式见 `lib/quality/ui-tells/native-mapping/ios.json`）。
 
 ## 4. 与其他技能协作
 

@@ -1,0 +1,44 @@
+{
+  "platform": "ios",
+  "designSystem": "Apple Human Interface Guidelines (HIG)",
+  "typography": {
+    "stack": "SF Pro（.system）；支持 Dynamic Type，禁止把 Web 字体硬塞进移动端",
+    "scale": "系统 Text Style（largeTitle/title/headline/body/caption）+ @ScaledMetric 适配"
+  },
+  "navigation": {
+    "primary": "TabView（底部，≤5 项）/ NavigationStack + 系统返回",
+    "rules": ["大标题按信息层级使用，不滥用", "模态呈现方式与系统语义一致（sheet/fullScreenCover）", "禁止汉堡菜单承载主导航"]
+  },
+  "icons": {
+    "system": "SF Symbols",
+    "forbidden": ["emoji 当图标", "不同描边风格混搭"]
+  },
+  "feedback": {
+    "press": "按压态高亮（plain/bordered 语义清晰）",
+    "haptic": "关键操作使用 sensoryFeedback 提示"
+  },
+  "motion": {
+    "duration": "spring 默认参数；交互反馈快速克制",
+    "easing": "系统 spring / easeOut",
+    "reducedMotion": "尊重 accessibilityReduceMotion"
+  },
+  "darkMode": {
+    "strategy": "colorScheme 驱动 + system materials / vibrancy",
+    "rules": ["近黑非纯黑、近白非纯白", "语义色用系统语义或 DESIGN.md colors-dark", "重新设计而非反色"]
+  },
+  "safeArea": {
+    "rule": "内容尊重 Safe Area；仅背景层可 ignoresSafeArea；禁止使用已废弃的 edgesIgnoringSafeArea",
+    "dynamicType": "避免固定高度截断多行文本"
+  },
+  "touchTarget": {
+    "min": 44,
+    "recommended": 44,
+    "unit": "pt",
+    "ruleId": "FLOOR_TOUCH_TARGET_IOS"
+  },
+  "antiPatterns": [
+    "NATIVE_IOS_IGNORE_SAFE_AREA",
+    "NATIVE_WEBSITE_IN_PHONE",
+    "NATIVE_HAMBURGER_PRIMARY_NAV"
+  ]
+}

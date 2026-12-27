@@ -5,7 +5,7 @@ license: MIT
 compatibility: PDD-Skills v3.0+ 项目
 metadata:
   author: "PDD Team"
-  version: "3.6.5"
+  version: "3.7.0"
   triggers:
     - "/vm"
     - "/dashboard"

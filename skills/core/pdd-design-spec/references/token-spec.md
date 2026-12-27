@@ -158,6 +158,51 @@ full      头像、胶囊
 
 "已通过"和"已发布"都是终态-正，用**同一色相两个明度**（#00B42A / #237804），不要引入第二个绿色相。色相数量是有限资源。
 
+---
+
+## 六、Token Model v2 扩展（全部可选，3.7.0+）
+
+缺省时行为与旧版一致；存在时由 `pdd-ui-tokens` 确定性转译到 Web / Android / iOS 三端，并由 `verifyTokenParity()` 校验三端键集合一致率必须 100%。
+
+```yaml
+direction:                              # 方向先行协议（4 问答案）
+  artifact_type: "saas-dashboard"
+  audience: "企业财务分析师"
+  adjectives: ["克制", "可信", "高密度"]   # 3–5 个
+  essence: "安静的专业工具"
+  signature_move: "等宽数字栏 + 极细分隔线"  # 全项目唯一签名动作
+  anti_references: ["不要像营销落地页"]
+  waivers: []                           # 可选：全局豁免的 ui-tells 规则编号
+platforms: [web, android, ios]
+
+typography:                             # 字阶（display/body 配对 ≤3 家族，禁止 Inter/Roboto/Arial 主字体）
+  display:
+    size: 32px
+    lineHeight: 40px
+    weight: 700
+    family: "Satoshi, 'PingFang SC', sans-serif"
+  body:
+    size: 14px
+    lineHeight: 22px
+    weight: 400
+    family: "Source Han Sans, 'PingFang SC', sans-serif"
+
+motion:                                 # 默认 <300ms ease-out，尊重 prefers-reduced-motion
+  duration-fast: 120ms
+  duration-base: 200ms
+  ease-out: "cubic-bezier(0.16, 1, 0.3, 1)"
+
+elevation:                              # 描边或浮起二选一，禁止叠加与彩色发光阴影
+  none: none
+  sm: "0 1px 2px rgba(15, 23, 42, 0.08)"
+
+colors-dark:                            # 暗色语义组：重新设计而非反色，键名与 colors 一一对应
+  primary: "#4C8DFF"
+  canvas: "#0E1116"
+```
+
+约束：圆角全项目 ≤2 个值；色彩按约 60-30-10 分配（中性色 + 1 个强调色）；间距用基础单位 + 关系驱动节奏。
+
 ### Step 4. 检查冲突
 
 三个必须检查的冲突：

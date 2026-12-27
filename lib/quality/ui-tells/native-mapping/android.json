@@ -1,0 +1,45 @@
+{
+  "platform": "android",
+  "designSystem": "Material Design 3 / Material You",
+  "typography": {
+    "stack": "Roboto / FontFamily.Default（系统字体栈）；禁止把 Web 字体硬塞进移动端",
+    "scale": "Material 3 Type Scale（display/headline/title/body/label）"
+  },
+  "navigation": {
+    "primary": "NavigationBar（底部，3–5 项）/ NavigationRail（宽屏）+ 系统返回手势",
+    "rules": ["禁止汉堡抽屉承载主导航", "返回手势与系统一致", "大标题与 TopAppBar 二选一不滥用"]
+  },
+  "icons": {
+    "system": "Material Symbols",
+    "forbidden": ["emoji 当图标", "手绘图标风格混搭"]
+  },
+  "feedback": {
+    "touch": "ripple（indication）反馈，禁止移除交互涟漪",
+    "haptic": "关键操作可选触觉反馈提示"
+  },
+  "motion": {
+    "duration": "使用 MotionScheme 标准时长",
+    "easing": "Material 3 easing / spring 默认",
+    "reducedMotion": "尊重系统移除动画设置"
+  },
+  "darkMode": {
+    "strategy": "dynamic color 优先（Material You），isSystemInDarkTheme 驱动",
+    "rules": ["动态取色需有品牌色兜底", "近黑非纯黑", "语义 token 驱动而非反色"]
+  },
+  "safeArea": {
+    "edgeToEdge": true,
+    "insets": "WindowInsets / systemBarsPadding / imePadding",
+    "rule": "内容不得被状态栏、导航栏或输入法遮挡"
+  },
+  "touchTarget": {
+    "min": 48,
+    "recommended": 48,
+    "unit": "dp",
+    "ruleId": "FLOOR_TOUCH_TARGET_ANDROID"
+  },
+  "antiPatterns": [
+    "NATIVE_ANDROID_M2_IMPORT",
+    "NATIVE_WEBSITE_IN_PHONE",
+    "NATIVE_HAMBURGER_PRIMARY_NAV"
+  ]
+}

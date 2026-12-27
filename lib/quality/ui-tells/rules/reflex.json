@@ -1,0 +1,211 @@
+{
+  "level": "Reflex",
+  "description": "P1 反射性 AI 默认：warning，默认提示，可用行内 pdd-ui-ignore 或 DESIGN.md direction.waivers 豁免。",
+  "rules": [
+    {
+      "id": "REFLEX_PURPLE_GRADIENT",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "linear-gradient\\([^)]*(?:#(?:667eea|764ba2|7c3aed|8b5cf6|a855f7|6366f1|818cf8|3b82f6|2563eb)|purple|violet|indigo)",
+      "flags": "i",
+      "message": "紫/靛/蓝渐变是 AI 默认皮肤 —— 改用 DESIGN.md 语义色或单一强调色",
+      "fix": "移除渐变或替换为品牌语义 token；确有品牌渐变时加 pdd-ui-ignore 注明理由"
+    },
+    {
+      "id": "REFLEX_TAILWIND_PURPLE_GRADIENT",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "pattern": "\\b(?:from|via|to)-(?:purple|indigo|violet)-\\d{2,3}\\b|bg-gradient-to-[a-z]+[^\"']*\\bfrom-(?:purple|indigo|violet)-\\d",
+      "flags": "i",
+      "message": "Tailwind 紫蓝渐变默认皮肤（from-purple / indigo / violet）",
+      "fix": "使用语义色 token 或单一强调色；避免默认渐变皮肤"
+    },
+    {
+      "id": "REFLEX_AURORA_GLOW",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "radial-gradient\\([^)]*(?:purple|violet|indigo|#8b5cf6|#a855f7|#6366f1|#7c3aed)",
+      "flags": "i",
+      "message": "极光式紫蓝 radial-gradient 光晕 —— 典型 AI 落地页装饰",
+      "fix": "移除装饰性光晕；用真实产品画面或留白替代"
+    },
+    {
+      "id": "REFLEX_GRADIENT_TEXT",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "background-clip\\s*:\\s*text|text-fill-color\\s*:\\s*transparent|bg-clip-text",
+      "flags": "i",
+      "message": "渐变标题字（background-clip: text）—— AI 默认视觉把戏",
+      "fix": "改用单色文字 + 字重/字号层级建立层次"
+    },
+    {
+      "id": "REFLEX_INTER_FONT",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "font-family\\s*:\\s*[\"']?(?:Inter|Roboto|Arial)\\b|fonts\\.googleapis\\.com[^\"'\\s]*(?:Inter|Roboto)",
+      "flags": "i",
+      "message": "以 Inter / Roboto / Arial 作为主字体 —— AI 默认字体，缺乏品牌辨识度",
+      "fix": "按 DESIGN.md typography 使用品牌 display + body 字体配对（≤3 家族）"
+    },
+    {
+      "id": "REFLEX_EMOJI_ICON",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "\\p{Extended_Pictographic}",
+      "flags": "u",
+      "message": "用 emoji 充当图标 —— 三端渲染不一致且非专业图标体系",
+      "fix": "Web 用统一线性图标体系，Android 用 Material Symbols，iOS 用 SF Symbols"
+    },
+    {
+      "id": "REFLEX_TAILWIND_ROUNDED_2XL",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "pattern": "\\brounded-(?:2xl|3xl)\\b",
+      "message": "全站统一大圆角（rounded-2xl/3xl）—— Tailwind/shadcn 默认皮肤信号",
+      "fix": "按 DESIGN.md rounded 收敛为 ≤2 个圆角值（小 4–6 / 中 8–12 / 大容器 16–24）"
+    },
+    {
+      "id": "REFLEX_SHADCN_DEFAULT_SKIN",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx"],
+      "pattern": "@/components/ui/|components/ui/(?:button|card|dialog|input)",
+      "message": "直接使用 shadcn 默认皮肤 —— 需按 DESIGN.md 定制 token，避免千人一面",
+      "fix": "覆写 shadcn 主题变量（colors/radius/font）以匹配 DESIGN.md"
+    },
+    {
+      "id": "REFLEX_SAAS_HERO_TEMPLATE",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html"],
+      "scope": "file",
+      "pattern": "text-center[\\s\\S]{0,4000}(?:grid-cols-3|grid-template-columns:\\s*repeat\\(3)",
+      "flags": "i",
+      "message": "居中 hero + 三卡片布局 —— SaaS 八股模板",
+      "fix": "按 brief 设计非对称布局或信息优先布局，至少 1 个针对业务的布局动作"
+    },
+    {
+      "id": "REFLEX_HYPE_COPY_EN",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "\\b(?:Elevate|Seamless|Supercharge|Unlock|Revolutionize|Game-?changing|Cutting-edge)\\b",
+      "flags": "i",
+      "message": "空洞英文营销词（Elevate / Seamless / Unlock ...）",
+      "fix": "改为具体动作与可验证收益的表述"
+    },
+    {
+      "id": "REFLEX_HYPE_COPY_ZH",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "智能赋能|一站式|极致丝滑|开启.{0,4}之旅|重新定义|全流程闭环|颠覆式",
+      "message": "中文空洞营销词（智能赋能 / 一站式 / 极致丝滑 / 开启…之旅）",
+      "fix": "从用户视角写具体功能与结果；错误文案说明原因与修复方式"
+    },
+    {
+      "id": "REFLEX_GET_STARTED_CTA",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": ">\\s*(?:Get Started|Learn More|了解更多|立即体验|开启之旅)\\s*<",
+      "flags": "i",
+      "message": "泛化 CTA 文案（Get Started / 了解更多 / 立即体验）",
+      "fix": "按钮写具体动作（如「保存修改」「发布版本」），同一动作全流程同名"
+    },
+    {
+      "id": "REFLEX_DECORATIVE_NUMBER",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": ">\\s*0[1-9]\\s*[/／|·]|(?:0[1-9])\\s*//\\s*[A-Z]{3,}",
+      "message": "装饰性 01/02/03 编号或等宽 eyebrow —— 内容非序列时属零熵装饰",
+      "fix": "移除无信息量编号；保留真实步骤序号时确保其有顺序语义"
+    },
+    {
+      "id": "REFLEX_EYEBROW_MONO",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "font-mono[^\"']*uppercase|letter-spacing\\s*:\\s*0\\.\\d+em[^}]*text-transform\\s*:\\s*uppercase",
+      "flags": "i",
+      "message": "等宽大写 eyebrow 标签 —— AI 落地页高频装饰套路",
+      "fix": "用常规字重/字号层级表达分区，避免 mono + uppercase 组合"
+    },
+    {
+      "id": "REFLEX_CLICK_HINT",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "点击(?:下方|这里|按钮)?(?:查看|新建|进入|选择)|Click (?:here|to)",
+      "flags": "i",
+      "message": "自我解释的点击指引（「点击新建」「点击查看」）—— 按钮本身已自解释",
+      "fix": "删除冗余指引，让按钮文案直接表达动作"
+    },
+    {
+      "id": "REFLEX_ZERO_ENTROPY_PILL",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": ">\\s*(?:NEW|Beta|已装机|已认证|已上线)\\s*<",
+      "message": "零信息量装饰胶囊（NEW / Beta / 已装机 / 已认证）",
+      "fix": "移除无业务含义的胶囊；保留有真实状态语义的标签并配图标双编码"
+    },
+    {
+      "id": "REFLEX_PRD_LEAK",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": "AGENTS\\.md|PRD\\s*第?\\s*\\d|__ENUM__",
+      "message": "PRD / AGENTS.md / 原始枚举名泄漏到界面文案（上下文泄漏）",
+      "fix": "改写为用户视角的业务语言，不暴露内部文档与枚举名"
+    },
+    {
+      "id": "REFLEX_FAKE_TELEMETRY",
+      "level": "Reflex",
+      "platforms": ["all"],
+      "extensions": [".vue", ".tsx", ".jsx", ".html", ".kt", ".swift"],
+      "pattern": ">\\s*(?:READY|LIVE|ONLINE)\\s*<|(?:●|•)\\s*(?:READY|LIVE|ONLINE)",
+      "message": "静态假遥测状态（READY / LIVE / ONLINE 装饰点）",
+      "fix": "状态必须由真实数据驱动；无数据时不显示状态点"
+    },
+    {
+      "id": "REFLEX_GLASSMORPHISM",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "backdrop-filter\\s*:\\s*blur\\(|\\bbackdrop-blur(?:-sm|-md|-lg|-xl)?\\b",
+      "flags": "i",
+      "message": "毛玻璃（backdrop-filter blur）默认皮肤 —— AI 常见装饰",
+      "fix": "用实色表面 + 明确层级（描边或浮起二选一）替代"
+    },
+    {
+      "id": "REFLEX_GRADIENT_ORB",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".css", ".scss", ".tsx", ".jsx", ".html"],
+      "pattern": "\\bblur-(?:2xl|3xl)\\b|filter\\s*:\\s*blur\\(\\s*(?:[3-9]\\d|\\d{3,})px",
+      "flags": "i",
+      "message": "装饰性模糊光球（blur-2xl/3xl 或大半径 blur）",
+      "fix": "移除浮空 orb / 渐变球；用真实产品画面替代"
+    },
+    {
+      "id": "REFLEX_ICON_LIBRARY_MIX",
+      "level": "Reflex",
+      "platforms": ["web"],
+      "extensions": [".vue", ".tsx", ".jsx"],
+      "scope": "file",
+      "pattern": "(?=[\\s\\S]*lucide)(?=[\\s\\S]*(?:@heroicons|react-icons|@tabler|fontawesome|@mdi))",
+      "flags": "i",
+      "message": "同一文件混用多个图标库（lucide + 其他）—— 图标体系不统一",
+      "fix": "全项目统一一套图标网格/描边/圆角体系"
+    }
+  ]
+}

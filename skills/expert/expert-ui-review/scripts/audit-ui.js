@@ -6,11 +6,15 @@
  *  - 硬编码色值（绕过 DesignTokens / CSS 变量）
  *  - 基础无障碍属性缺失（Web img alt / Android contentDescription / iOS Button a11y）
  *  - WCAG AA 对比度计算（可选 --contrast "#fg:#bg"）
+ *  - AI-Tell 规则引擎（lib/quality/ui-tells）：分级 Floor/Reflex/Finish、Tell Score、豁免与 unverified
+ *
+ * 检测纪律：默认只读审计（不修改任何文件）；修复必须先按编号确认（--fix --confirm RULE_ID[,RULE_ID]）。
  */
 
 import fs from 'fs-extra';
 import path from 'path';
-import { pathToFileURL } from 'url';
+import { existsSync } from 'fs';
+import { pathToFileURL, fileURLToPath } from 'url';
 
 const SKIP_DIRS = new Set([
   'node_modules', '.git', 'dist', 'build', 'DerivedData', '.build', 'Pods', 'Carthage', '.pdd', '.gradle'
@@ -71,8 +75,43 @@ async function collectUiFiles(rootDir, maxFiles = 1500) {
   return files;
 }
 
+// ── ui-tells 模块加载（兼容仓库布局与 pdd init 拍平后的项目技能目录）──
+
+let uiTellsModule = null;
+
+async function loadUiTells() {
+  if (uiTellsModule) return uiTellsModule;
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    path.resolve(scriptDir, '../../../../lib/quality/ui-tells/index.js'),
+    path.resolve(scriptDir, '../../_shared/ui-tells/index.js')
+  ];
+  // 向上搜索 lib/quality/ui-tells/index.js
+  let dir = scriptDir;
+  for (let i = 0; i < 6; i++) {
+    dir = path.dirname(dir);
+    candidates.push(path.join(dir, 'lib', 'quality', 'ui-tells', 'index.js'));
+  }
+  for (const p of candidates) {
+    if (existsSync(p)) {
+      uiTellsModule = await import(pathToFileURL(p).href);
+      return uiTellsModule;
+    }
+  }
+  return null;
+}
+
 /** 执行跨端 UI 审计 */
-export async function auditUi(rootDir, { contrastPairs = [] } = {}) {
+export async function auditUi(rootDir, {
+  contrastPairs = [],
+  tells = true,
+  designPath,
+  levels,
+  platforms,
+  readonly = true,
+  fix = false,
+  confirmRules = []
+} = {}) {
   const files = await collectUiFiles(rootDir);
   const findings = [];
 
@@ -163,27 +202,73 @@ export async function auditUi(rootDir, { contrastPairs = [] } = {}) {
     }
   }
 
-  return {
+  const report = {
     scannedFiles: files.length,
     findingCount: findings.length,
     errorCount: findings.filter(f => f.severity === 'error').length,
     warningCount: findings.filter(f => f.severity === 'warning').length,
     infoCount: findings.filter(f => f.severity === 'info').length,
+    readonly,
     findings
   };
+
+  // AI-Tell 规则引擎（additive 字段，不影响既有 7 项规则输出）
+  if (tells) {
+    const mod = await loadUiTells();
+    if (!mod) {
+      report.tells = { error: 'ui-tells 模块未找到', score: null, findings: [], exempted: [] };
+    } else {
+      const resolvedDesign = designPath || (existsSync(path.join(rootDir, 'ui', 'DESIGN.md')) ? path.join(rootDir, 'ui', 'DESIGN.md') : undefined);
+      const result = mod.scanUiTells(rootDir, { designPath: resolvedDesign, levels, platforms, readonly });
+      report.tells = {
+        score: result.score,
+        counts: result.counts,
+        unverifiedCount: result.unverifiedCount,
+        rulesLoaded: result.rulesLoaded,
+        findings: result.findings,
+        exempted: result.exempted
+      };
+    }
+  }
+
+  if (fix) {
+    const tellFindings = report.tells?.findings || [];
+    const matched = tellFindings.filter(f => confirmRules.includes(f.rule));
+    report.fixPlan = {
+      confirmedRules: confirmRules,
+      autoApplied: [],
+      manual: matched.map(f => ({ rule: f.rule, file: f.file, line: f.line, fix: f.fix }))
+    };
+  }
+
+  return report;
 }
 
 function parseArgs(argv) {
-  const opts = { dir: '.', contrastPairs: [] };
+  const opts = {
+    dir: '.', contrastPairs: [], tells: true, designPath: undefined,
+    levels: undefined, platforms: undefined, readonly: true, fix: false, confirmRules: []
+  };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dir' && argv[i + 1]) opts.dir = argv[++i];
     else if (argv[i] === '--contrast' && argv[i + 1]) opts.contrastPairs.push(argv[++i]);
+    else if (argv[i] === '--design' && argv[i + 1]) opts.designPath = argv[++i];
+    else if (argv[i] === '--levels' && argv[i + 1]) opts.levels = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
+    else if (argv[i] === '--platforms' && argv[i + 1]) opts.platforms = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
+    else if (argv[i] === '--readonly') opts.readonly = true;
+    else if (argv[i] === '--no-tells') opts.tells = false;
+    else if (argv[i] === '--fix') opts.fix = true;
+    else if (argv[i] === '--confirm' && argv[i + 1]) opts.confirmRules = argv[++i].split(',').map(s => s.trim()).filter(Boolean);
   }
   return opts;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const opts = parseArgs(process.argv.slice(2));
-  const report = await auditUi(path.resolve(opts.dir), { contrastPairs: opts.contrastPairs });
+  if (opts.fix && opts.confirmRules.length === 0) {
+    console.error('[audit-ui] 修复必须先按编号确认：先执行只读审计获取规则编号，再执行 --fix --confirm RULE_ID[,RULE_ID]');
+    process.exit(2);
+  }
+  const report = await auditUi(path.resolve(opts.dir), opts);
   console.log(JSON.stringify(report, null, 2));
 }

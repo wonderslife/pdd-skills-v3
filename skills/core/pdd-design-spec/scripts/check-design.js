@@ -14,6 +14,7 @@
  *   5. 状态色数量合理
  *   6. 状态色冲突（色相 × 明度 双重判定）
  *   7. 状态色白底对比度
+ *   8. 方向协议 Schema v2（可选 direction/platforms，缺省时对 v1 文件行为不变）
  *
  * 退出码: 0 通过 / 1 有 CRITICAL 问题 / 2 只有 WARN
  */
@@ -70,6 +71,72 @@ try {
 const missing = REQUIRED_KEYS.filter(k => !tokens[k]);
 if (missing.length) crit(`缺少必需顶层键: ${missing.join(', ')}`);
 else ok('必需顶层键齐全');
+
+// ── 2b. 方向协议（Schema v2，全部可选；缺省时对 v1 文件行为完全不变）──
+const KNOWN_PLATFORMS = ['web', 'android', 'ios'];
+/** 二阶默认组合：这些不是错误，但需要确认是 brief 的主动选择而非 AI 默认滑落 */
+const SECOND_ORDER_DEFAULTS = [
+  { name: '奶油底 + 陶土色', re: /(cream|奶油|米白|暖白)[^\n]{0,24}(terracotta|陶土|赭石|赤陶)|(terracotta|陶土|赭石|赤陶)[^\n]{0,24}(cream|奶油|米白|暖白)/i },
+  { name: '近黑 + 荧光绿', re: /(near[- ]?black|近黑|纯黑)[^\n]{0,24}(neon|荧光|acid|lime|酸性)|(neon|荧光|acid|lime|酸性)[^\n]{0,24}(near[- ]?black|近黑)/i },
+  { name: 'broadsheet 报纸风', re: /broadsheet|报纸风|报刊风/i }
+];
+
+const direction = tokens.direction;
+if (direction !== undefined) {
+  if (!direction || typeof direction !== 'object' || Array.isArray(direction)) {
+    crit('direction 必须是对象（见 schema v2：artifact_type/audience/adjectives/essence/signature_move/anti_references）');
+  } else {
+    const strFields = ['artifact_type', 'audience', 'essence', 'signature_move'];
+    for (const f of strFields) {
+      if (direction[f] !== undefined && (typeof direction[f] !== 'string' || !direction[f].trim())) {
+        crit(`direction.${f} 必须是非空字符串`);
+      }
+    }
+    if (direction.adjectives === undefined) {
+      warn('direction.adjectives 缺失：方向协议要求 3–5 个品牌形容词');
+    } else if (!Array.isArray(direction.adjectives)) {
+      crit('direction.adjectives 必须是字符串数组');
+    } else {
+      const bad = direction.adjectives.filter(a => typeof a !== 'string' || !a.trim());
+      if (bad.length) crit('direction.adjectives 只能包含非空字符串');
+      if (direction.adjectives.length < 3 || direction.adjectives.length > 5) {
+        crit(`direction.adjectives 数量须为 3–5 个（当前 ${direction.adjectives.length} 个）`);
+      }
+    }
+    if (direction.anti_references === undefined) {
+      warn('direction.anti_references 缺失：方向协议要求至少 1 条反参考（不要像什么）');
+    } else if (!Array.isArray(direction.anti_references) || direction.anti_references.some(a => typeof a !== 'string' || !a.trim())) {
+      crit('direction.anti_references 必须是非空字符串数组');
+    }
+    const dirText = JSON.stringify(direction);
+    for (const combo of SECOND_ORDER_DEFAULTS) {
+      if (combo.re.test(dirText)) {
+        warn(`DIRECTION_SECOND_ORDER_DEFAULT: 方向命中二阶默认组合「${combo.name}」——请确认这是 brief 的主动选择，而非 AI 默认滑落`);
+      }
+    }
+    ok('direction 方向协议已声明');
+  }
+}
+if (tokens.platforms !== undefined) {
+  if (!Array.isArray(tokens.platforms) || tokens.platforms.length === 0) {
+    crit('platforms 必须是平台数组（web / android / ios）');
+  } else {
+    const unknown = tokens.platforms.filter(p => !KNOWN_PLATFORMS.includes(p));
+    if (unknown.length) crit(`platforms 含未知平台: ${unknown.join(', ')}（允许: ${KNOWN_PLATFORMS.join(', ')}）`);
+    else ok(`platforms: ${tokens.platforms.join(', ')}`);
+  }
+}
+// v2 新增 token 组（可选）类型检查
+for (const g of ['motion', 'elevation', 'colors-dark']) {
+  if (tokens[g] !== undefined && (typeof tokens[g] !== 'object' || Array.isArray(tokens[g]))) {
+    crit(`${g} 必须是对象（token 组）`);
+  }
+}
+if (tokens['colors-dark'] && typeof tokens['colors-dark'] === 'object' && tokens.colors) {
+  const lightKeys = new Set(Object.keys(tokens.colors));
+  const extraDark = Object.keys(tokens['colors-dark']).filter(k => !lightKeys.has(k));
+  if (extraDark.length) info(`colors-dark 有 ${extraDark.length} 个浅色模式不存在的键: ${extraDark.join(', ')}（建议语义组键名一一对应）`);
+}
 
 // ── 颜色工具 ──
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -223,13 +290,39 @@ function cleanVal(raw) {
   return v.trim();
 }
 
+/** 解析行内数组（如 ["克制", "可信", "高密度"]）；失败返回 null */
+function parseInlineArray(raw) {
+  const v = raw.trim();
+  if (!v.startsWith('[') || !v.endsWith(']')) return null;
+  try {
+    const parsed = JSON.parse(v);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch {
+    const inner = v.slice(1, -1).trim();
+    if (!inner) return [];
+    return inner.split(',').map(s => cleanVal(s.trim())).filter(Boolean);
+  }
+}
+
 function miniParse(text) {
   const root = {};
-  const stack = [{ obj: root, indent: -1 }];
+  const stack = [{ obj: root, indent: -1, key: null, parent: null }];
   for (const raw of text.split(/\r?\n/)) {
     if (!raw.trim() || raw.trim().startsWith('#')) continue;
     const indent = raw.search(/\S/);
     const line = raw.trim();
+    // 块级数组项（"- xxx"）
+    const listMatch = line.match(/^-\s+(.*)$/);
+    if (listMatch) {
+      while (stack.length > 1 && indent < stack[stack.length - 1].indent) stack.pop();
+      const top = stack[stack.length - 1];
+      if (top.parent && top.key && !Array.isArray(top.parent[top.key])) {
+        top.parent[top.key] = [];
+        top.obj = top.parent[top.key];
+      }
+      if (Array.isArray(top.obj)) top.obj.push(cleanVal(listMatch[1]));
+      continue;
+    }
     while (stack.length > 1 && indent <= stack[stack.length - 1].indent) stack.pop();
     const cur = stack[stack.length - 1].obj;
     const m = line.match(/^([\w-]+):\s*(.*)$/);
@@ -237,9 +330,10 @@ function miniParse(text) {
     const [, key, val] = m;
     if (val.trim() === '') {
       cur[key] = {};
-      stack.push({ obj: cur[key], indent });
+      stack.push({ obj: cur[key], indent, key, parent: cur });
     } else {
-      cur[key] = cleanVal(val);
+      const arr = parseInlineArray(val);
+      cur[key] = arr !== null ? arr : cleanVal(val);
     }
   }
   return root;
